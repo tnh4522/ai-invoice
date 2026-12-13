@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Delta Precision Hardware",
+  "supplier_tax_id": "TAX-DEV-104",
+  "invoice_number": "00130-A",
+  "invoice_date": "2026-11-05",
+  "due_date": "2026-12-05",
+  "currency": "USD",
+  "subtotal": "130.04",
+  "tax_total": "10.40",
+  "shipping_total": "12.50",
+  "total": "152.94",
+  "line_items": [
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "6",
+      "unit_price": "15.01",
+      "line_discount": "0.00",
+      "line_total": "90.06"
+    },
+    {
+      "description": "Laser Toner Cartridge Black",
+      "quantity": "2",
+      "unit_price": "19.99",
+      "line_discount": null,
+      "line_total": "39.98"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "00130-A"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 152.94"
+    }
+  ]
+}

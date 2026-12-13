@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Delta Precision Hardware",
+  "supplier_tax_id": "TAX-DEV-104",
+  "invoice_number": "INV-00139",
+  "invoice_date": "2026-10-08",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": "222.81",
+  "tax_total": "17.82",
+  "shipping_total": "12.50",
+  "total": "253.13",
+  "line_items": [
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "1.25",
+      "unit_price": "58.25",
+      "line_discount": null,
+      "line_total": "72.81"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "2",
+      "unit_price": "75.00",
+      "line_discount": null,
+      "line_total": "150.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00139"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 253.13"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Falcon Packaging Group",
+  "supplier_tax_id": "TAX-DEV-106",
+  "invoice_number": "INV-00123",
+  "invoice_date": "2026-10-15",
+  "due_date": "2026-11-14",
+  "currency": "USD",
+  "subtotal": "720.71",
+  "tax_total": "57.66",
+  "shipping_total": null,
+  "total": "778.37",
+  "line_items": [
+    {
+      "description": "USB-C Docking Adapter",
+      "quantity": "4",
+      "unit_price": "19.99",
+      "line_discount": null,
+      "line_total": "79.96"
+    },
+    {
+      "description": "Laser Toner Cartridge Black",
+      "quantity": "1",
+      "unit_price": "24.75",
+      "line_discount": null,
+      "line_total": "24.75"
+    },
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "15",
+      "unit_price": "32.40",
+      "line_discount": "5.00",
+      "line_total": "481.00"
+    },
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "3",
+      "unit_price": "45.00",
+      "line_discount": "0.00",
+      "line_total": "135.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00123"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 778.37"
+    }
+  ]
+}

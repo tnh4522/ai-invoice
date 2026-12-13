@@ -1,0 +1,36 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Northbridge Supply Corp.",
+  "supplier_tax_id": "TAX-DEMO-011",
+  "invoice_number": "INV-00111",
+  "invoice_date": "2026-11-11",
+  "due_date": "2026-12-11",
+  "currency": "USD",
+  "subtotal": "290.00",
+  "tax_total": "29.00",
+  "shipping_total": "0.00",
+  "total": "319.00",
+  "line_items": [
+    {
+      "description": "Heavy Duty Pallet Wrap",
+      "quantity": "4",
+      "unit_price": "45.00",
+      "line_discount": "0.00",
+      "line_total": "180.00"
+    },
+    {
+      "description": "Reinforced Kraft Tape",
+      "quantity": "5",
+      "unit_price": "22.00",
+      "line_discount": "0.00",
+      "line_total": "110.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 319.00"
+    }
+  ]
+}

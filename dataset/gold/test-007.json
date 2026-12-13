@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Northwind Packaging Ltd",
+  "supplier_tax_id": "TAX-TEST-202",
+  "invoice_number": "RC-00106",
+  "invoice_date": "2026-10-19",
+  "due_date": "2026-11-18",
+  "currency": "USD",
+  "subtotal": "503.50",
+  "tax_total": "40.28",
+  "shipping_total": "12.50",
+  "total": "556.28",
+  "line_items": [
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "8",
+      "unit_price": "58.25",
+      "line_discount": "0.00",
+      "line_total": "466.00"
+    },
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "0.5",
+      "unit_price": "75.00",
+      "line_discount": null,
+      "line_total": "37.50"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "RC-00106"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 556.28"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Eastgate Cloud Services",
+  "supplier_tax_id": null,
+  "invoice_number": "INV-00113",
+  "invoice_date": "2026-11-09",
+  "due_date": "2026-12-09",
+  "currency": "USD",
+  "subtotal": "882.25",
+  "tax_total": "70.58",
+  "shipping_total": "0.00",
+  "total": "952.83",
+  "line_items": [
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "15",
+      "unit_price": "45.00",
+      "line_discount": "5.00",
+      "line_total": "670.00"
+    },
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "3",
+      "unit_price": "58.25",
+      "line_discount": "0.00",
+      "line_total": "174.75"
+    },
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "0.5",
+      "unit_price": "75.00",
+      "line_discount": null,
+      "line_total": "37.50"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00113"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 952.83"
+    }
+  ]
+}

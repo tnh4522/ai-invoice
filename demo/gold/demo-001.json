@@ -1,0 +1,36 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Demo Supply Studio",
+  "supplier_tax_id": "DEMO-TAX-001",
+  "invoice_number": "DEMO-2026-001",
+  "invoice_date": "2026-11-01",
+  "due_date": "2026-11-30",
+  "currency": "USD",
+  "subtotal": "240.00",
+  "tax_total": "24.00",
+  "shipping_total": "10.00",
+  "total": "274.00",
+  "line_items": [
+    {
+      "description": "Demo service A",
+      "quantity": "2",
+      "unit_price": "75.00",
+      "line_discount": "0.00",
+      "line_total": "150.00"
+    },
+    {
+      "description": "Demo service B",
+      "quantity": "3",
+      "unit_price": "35.00",
+      "line_discount": "15.00",
+      "line_total": "90.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 274.00"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Ironworks Safety Gear Inc.",
+  "supplier_tax_id": "TAX-DEV-109",
+  "invoice_number": "INV-00108",
+  "invoice_date": "2026-10-25",
+  "due_date": "2026-11-24",
+  "currency": "USD",
+  "subtotal": "261.53",
+  "tax_total": null,
+  "shipping_total": null,
+  "total": "261.53",
+  "line_items": [
+    {
+      "description": "USB-C Docking Adapter",
+      "quantity": "1.5",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "15.05"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "2",
+      "unit_price": "19.99",
+      "line_discount": "5.00",
+      "line_total": "34.98"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "2",
+      "unit_price": "24.75",
+      "line_discount": "0.00",
+      "line_total": "49.50"
+    },
+    {
+      "description": "A4 Recycled Copy Paper Box",
+      "quantity": "5",
+      "unit_price": "32.40",
+      "line_discount": null,
+      "line_total": "162.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00108"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 261.53"
+    }
+  ]
+}

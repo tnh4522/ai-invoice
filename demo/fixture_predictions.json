@@ -1,0 +1,130 @@
+{
+  "entries": [
+    {
+      "doc_id": "demo-001",
+      "filename": "demo-001.png",
+      "sha256": "7948bc401e373165e0b92043bd82d0593aa391462da07acc6e401da677e74476",
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Demo Supply Studio",
+        "supplier_tax_id": "DEMO-TAX-001",
+        "invoice_number": "DEMO-2026-001",
+        "invoice_date": "2026-11-01",
+        "due_date": "2026-11-30",
+        "currency": "USD",
+        "subtotal": "240.00",
+        "tax_total": "24.00",
+        "shipping_total": "10.00",
+        "total": "274.00",
+        "line_items": [
+          {
+            "description": "Demo service A",
+            "quantity": "2",
+            "unit_price": "75.00",
+            "line_discount": "0.00",
+            "line_total": "150.00"
+          },
+          {
+            "description": "Demo service B",
+            "quantity": "3",
+            "unit_price": "35.00",
+            "line_discount": "15.00",
+            "line_total": "90.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 274.00"
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "demo-007",
+      "filename": "demo-007.pdf",
+      "sha256": "7f2da90ebab42140a378e4f409f24b77d5f186b5090895eb6e5a8a4f2cc200b5",
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Meridian Equipment LLC",
+        "supplier_tax_id": "TAX-DEMO-007",
+        "invoice_number": "INV-00707",
+        "invoice_date": "2026-11-07",
+        "due_date": "2026-12-07",
+        "currency": "USD",
+        "subtotal": "415.00",
+        "tax_total": "33.75",
+        "shipping_total": "10.00",
+        "total": "458.76",
+        "line_items": [
+          {
+            "description": "Warehouse Scanner Pro",
+            "quantity": "2",
+            "unit_price": "150.00",
+            "line_discount": "10.00",
+            "line_total": "290.00"
+          },
+          {
+            "description": "Thermal Printer Ribbon Pack",
+            "quantity": "5",
+            "unit_price": "25.00",
+            "line_discount": "0.00",
+            "line_total": "125.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 458.75"
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "demo-011",
+      "filename": "demo-011.pdf",
+      "sha256": "bdd84172a923f3b00638fe2681effb99e537b5a2bf06885db439c192113454c9",
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Northbridge Office Co.",
+        "supplier_tax_id": "TAX-DEMO-011",
+        "invoice_number": "INV-00111",
+        "invoice_date": "2026-11-11",
+        "due_date": "2026-12-11",
+        "currency": "USD",
+        "subtotal": "290.00",
+        "tax_total": "29.00",
+        "shipping_total": "0.00",
+        "total": "319.00",
+        "line_items": [
+          {
+            "description": "Heavy Duty Pallet Wrap",
+            "quantity": "4",
+            "unit_price": "45.00",
+            "line_discount": "0.00",
+            "line_total": "180.00"
+          },
+          {
+            "description": "Reinforced Kraft Tape",
+            "quantity": "5",
+            "unit_price": "22.00",
+            "line_discount": "0.00",
+            "line_total": "110.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 319.00"
+          }
+        ]
+      }
+    }
+  ]
+}

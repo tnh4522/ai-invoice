@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Westbrook Facility Depot",
+  "supplier_tax_id": "TAX-TEST-205",
+  "invoice_number": "RC-00104",
+  "invoice_date": "2026-10-13",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": "269.14",
+  "tax_total": "21.53",
+  "shipping_total": "0.00",
+  "total": "290.67",
+  "line_items": [
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "2",
+      "unit_price": "14.50",
+      "line_discount": null,
+      "line_total": "29.00"
+    },
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "15",
+      "unit_price": "15.01",
+      "line_discount": "5.00",
+      "line_total": "220.15"
+    },
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "1",
+      "unit_price": "19.99",
+      "line_discount": "0.00",
+      "line_total": "19.99"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "RC-00104"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 290.67"
+    }
+  ]
+}

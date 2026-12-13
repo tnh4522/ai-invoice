@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Silverpine Catering Supply",
+  "supplier_tax_id": null,
+  "invoice_number": "RC-00107",
+  "invoice_date": "2026-10-22",
+  "due_date": "2026-11-21",
+  "currency": "USD",
+  "subtotal": "380.06",
+  "tax_total": "30.40",
+  "shipping_total": "0.00",
+  "total": "410.46",
+  "line_items": [
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "3",
+      "unit_price": "112.00",
+      "line_discount": null,
+      "line_total": "336.00"
+    },
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "2",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "20.06"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "2",
+      "unit_price": "14.50",
+      "line_discount": "5.00",
+      "line_total": "24.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "RC-00107"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 410.46"
+    }
+  ]
+}

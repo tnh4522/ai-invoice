@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Bluewater Logistics LLC",
+  "supplier_tax_id": "TAX-DEV-102",
+  "invoice_number": "INV-00128",
+  "invoice_date": "2026-10-30",
+  "due_date": "2026-11-29",
+  "currency": "USD",
+  "subtotal": "426.00",
+  "tax_total": "34.08",
+  "shipping_total": "0.00",
+  "total": "460.08",
+  "line_items": [
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "2",
+      "unit_price": "58.25",
+      "line_discount": null,
+      "line_total": "116.50"
+    },
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "3",
+      "unit_price": "75.00",
+      "line_discount": "5.00",
+      "line_total": "220.00"
+    },
+    {
+      "description": "Laser Toner Cartridge Black",
+      "quantity": "1",
+      "unit_price": "89.50",
+      "line_discount": "0.00",
+      "line_total": "89.50"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00128"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 460.08"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+# AI Invoice Intake & Review
+
+Bản demo chạy cục bộ tiếp nhận hóa đơn mua hàng (PDF, PNG, JPEG), trích xuất có cấu trúc (mô phỏng mặc định bằng `fixture` hoặc gọi Gemini Developer API qua REST), kiểm tra quy tắc nghiệp vụ bằng `Decimal`, hỗ trợ người duyệt đối chiếu/chỉnh sửa có phiên bản và audit, chống trùng hai lớp và xuất bản nháp ERP cục bộ idempotent.
+
+## Phạm vi & Giới hạn hiện tại
+
+- **Đầu vào:** PDF (`<= 10 trang`), PNG, JPEG (`<= 20,000,000` pixel), tối đa `10 MiB`. Xác thực theo magic bytes và decode thực tế (không tin phần mở rộng hay `Content-Type` từ client).
+- **Chứng từ MVP:** Hóa đơn mua hàng dương (`document_type = "invoice"`), đơn vị tiền tệ `USD`. Chưa hỗ trợ credit note, số âm, đa tiền tệ (như VND), chiết khấu toàn hóa đơn, nhiều mức thuế trên dòng hàng hoặc làm tròn khác `ROUND_HALF_UP`.
+- **Trích xuất AI:** Mặc định dùng `fixture` (offline, có lỗi cố ý để kiểm thử quy trình). Chế độ `gemini` gọi REST `generateContent` khi cấu hình `GEMINI_API_KEY` và `GEMINI_MODEL`. Không tự động fallback sang `fixture` khi Gemini lỗi.
+- **Đích đến:** Bản nháp ERP mô phỏng cục bộ (`erp_drafts` trong SQLite); chưa tích hợp ERP bên ngoài, email/Drive, phân quyền đa người dùng hay hàng đợi xử lý nền.
+- **Đánh giá:** Bộ 60 chứng từ hoàn toàn giả lập (`52 PDF + 8 PNG`, 4 nhóm layout: `classic`, `banded`, `compact` cho `dev`; `receipt` và nhà cung cấp tách biệt cho `test`). Kết quả `fixture` là kiểm thử bộ chấm điểm, **không** đại diện cho độ chính xác của mô hình AI thật.
+
+## Cấu trúc thư mục
+
+- `invoice_intake/schema.py` — Hợp đồng dữ liệu Pydantic `strict=True`, `extra="forbid"` và `gemini_response_schema()`.
+- `invoice_intake/validation.py` — Quy tắc nghiệp vụ, tính toán `Decimal` (`ROUND_HALF_UP`) và tính `business_key`.
+- `invoice_intake/provider.py` — `FixtureProvider` và `GeminiProvider` (REST HTTPS, retry 3 lần cho timeout/transport/429/5xx, không retry HTTP 400).
+- `invoice_intake/store.py` — SQLite (`documents`, `extraction_runs`, `audit_log`, `erp_drafts`), transaction ngắn `BEGIN IMMEDIATE`, `expected_revision`, `recover`, idempotent export.
+- `invoice_intake/api.py` — FastAPI endpoints (`/api/documents...`, `/api/erp-drafts`, `/docs`) và static UI.
+- `static/` — Giao diện duyệt tiếng Việt (`index.html`, `styles.css`, `app.js`).
+- `invoice_intake/dataset.py` — Trình sinh 60 chứng từ giả lập (`dataset/`) và 3 mẫu demo (`demo/`).
+- `invoice_intake/run_batch.py` — Chạy trích xuất batch độc lập với UI (không ghi đè file cũ).
+- `invoice_intake/evaluate.py` — Bộ chấm điểm raw predictions với gold labels (không loại lỗi khỏi mẫu số).
+- `tests/` — Bộ kiểm thử offline (`unittest` + `FastAPI TestClient` + `httpx.MockTransport`).
+- `reports/` — Báo cáo đánh giá và `reports/verification.json`.
+
+## Cài đặt và chạy cục bộ
+
+### Windows PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m invoice_intake
+```
+
+Mở trình duyệt tại `http://127.0.0.1:8000` (tài liệu API tương tác tại `http://127.0.0.1:8000/docs`).
+
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m invoice_intake
+```
+
+### Tùy chọn cấu hình Gemini REST API
+
+Cấu hình các biến môi trường trước khi chạy batch hoặc chọn provider `gemini` (chọn model hỗ trợ đầu vào PDF/ảnh và JSON structured output):
+
+```powershell
+$env:GEMINI_API_KEY = "your-api-key"
+$env:GEMINI_MODEL = "your-compatible-gemini-model"
+```
+
+Xem thêm `.env.example`.
+
+## Kiểm thử và Đánh giá
+
+Chạy toàn bộ unit & integration tests offline:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Chạy batch mô phỏng và chấm điểm trên tập `test` (15 tài liệu layout `receipt`):
+
+```powershell
+.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider fixture --split test --output reports/my-fixture-predictions.json
+.\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions reports/my-fixture-predictions.json --split test --simulated --output reports/my-fixture-evaluation.json
+```
+
+Khi đã cấu hình Gemini API, kiểm tra kết nối 1 file trước rồi mới chạy toàn split:
+
+```powershell
+.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --limit 1 --output reports/live-connection-check.json
+.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --output reports/live-dev-v1.json
+.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split test --output reports/live-test-v1.json
+.\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions reports/live-test-v1.json --split test --output reports/live-test-v1-evaluation.json
+```
+
+> Lưu ý: `run_batch` và `evaluate` từ chối ghi đè file báo cáo đã tồn tại. Luôn đặt tên run mới để giữ lịch sử.

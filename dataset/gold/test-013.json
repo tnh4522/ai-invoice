@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Silverpine Catering Supply",
+  "supplier_tax_id": null,
+  "invoice_number": "RC-00112",
+  "invoice_date": "2026-11-06",
+  "due_date": "2026-12-06",
+  "currency": "USD",
+  "subtotal": "163.49",
+  "tax_total": "13.08",
+  "shipping_total": "12.50",
+  "total": "189.07",
+  "line_items": [
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1",
+      "unit_price": "19.99",
+      "line_discount": null,
+      "line_total": "19.99"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "6",
+      "unit_price": "24.75",
+      "line_discount": "5.00",
+      "line_total": "143.50"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "RC-00112"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 189.07"
+    }
+  ]
+}

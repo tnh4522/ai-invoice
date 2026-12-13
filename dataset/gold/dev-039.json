@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Cedar Grove Stationery",
+  "supplier_tax_id": "TAX-DEV-103",
+  "invoice_number": "INV-00138",
+  "invoice_date": "2026-10-05",
+  "due_date": "2026-11-04",
+  "currency": "USD",
+  "subtotal": "977.40",
+  "tax_total": "78.19",
+  "shipping_total": null,
+  "total": "1055.59",
+  "line_items": [
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "1.5",
+      "unit_price": "10.03",
+      "line_discount": "0.00",
+      "line_total": "15.05"
+    },
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "1.5",
+      "unit_price": "32.40",
+      "line_discount": null,
+      "line_total": "48.60"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1",
+      "unit_price": "45.00",
+      "line_discount": null,
+      "line_total": "45.00"
+    },
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "15",
+      "unit_price": "58.25",
+      "line_discount": "5.00",
+      "line_total": "868.75"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00138"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 1055.59"
+    }
+  ]
+}

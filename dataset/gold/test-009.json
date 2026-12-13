@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Veridian Tech Components",
+  "supplier_tax_id": "TAX-TEST-204",
+  "invoice_number": "RC-00108",
+  "invoice_date": "2026-10-25",
+  "due_date": "2026-11-24",
+  "currency": "USD",
+  "subtotal": "181.74",
+  "tax_total": null,
+  "shipping_total": null,
+  "total": "181.74",
+  "line_items": [
+    {
+      "description": "A4 Recycled Copy Paper Box",
+      "quantity": "1.5",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "15.05"
+    },
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "1",
+      "unit_price": "19.99",
+      "line_discount": "0.00",
+      "line_total": "19.99"
+    },
+    {
+      "description": "USB-C Docking Adapter",
+      "quantity": "2",
+      "unit_price": "24.75",
+      "line_discount": "0.00",
+      "line_total": "49.50"
+    },
+    {
+      "description": "Laser Toner Cartridge Black",
+      "quantity": "3",
+      "unit_price": "32.40",
+      "line_discount": null,
+      "line_total": "97.20"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "RC-00108"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 181.74"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Falcon Packaging Group",
+  "supplier_tax_id": "TAX-DEV-106",
+  "invoice_number": "INV-00114",
+  "invoice_date": "2026-11-12",
+  "due_date": "2026-12-12",
+  "currency": "USD",
+  "subtotal": "223.64",
+  "tax_total": "17.89",
+  "shipping_total": null,
+  "total": "241.53",
+  "line_items": [
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "1.5",
+      "unit_price": "10.03",
+      "line_discount": "0.00",
+      "line_total": "15.05"
+    },
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "1.25",
+      "unit_price": "112.00",
+      "line_discount": null,
+      "line_total": "140.00"
+    },
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "3",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "30.09"
+    },
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "3",
+      "unit_price": "14.50",
+      "line_discount": "5.00",
+      "line_total": "38.50"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00114"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 241.53"
+    }
+  ]
+}

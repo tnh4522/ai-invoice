@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Silverpine Catering Supply",
+  "supplier_tax_id": null,
+  "invoice_number": "RC-00102",
+  "invoice_date": "2026-10-07",
+  "due_date": "2026-11-06",
+  "currency": "USD",
+  "subtotal": "1646.55",
+  "tax_total": "131.72",
+  "shipping_total": null,
+  "total": "1778.27",
+  "line_items": [
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "1.5",
+      "unit_price": "10.03",
+      "line_discount": "0.00",
+      "line_total": "15.05"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "6",
+      "unit_price": "58.25",
+      "line_discount": null,
+      "line_total": "349.50"
+    },
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "10",
+      "unit_price": "75.00",
+      "line_discount": null,
+      "line_total": "750.00"
+    },
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "6",
+      "unit_price": "89.50",
+      "line_discount": "5.00",
+      "line_total": "532.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "RC-00102"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 1778.27"
+    }
+  ]
+}

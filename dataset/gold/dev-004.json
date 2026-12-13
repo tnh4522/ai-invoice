@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Delta Precision Hardware",
+  "supplier_tax_id": "TAX-DEV-104",
+  "invoice_number": "INV-00103",
+  "invoice_date": "2026-10-10",
+  "due_date": "2026-11-09",
+  "currency": "USD",
+  "subtotal": "582.00",
+  "tax_total": "46.56",
+  "shipping_total": "12.50",
+  "total": "641.06",
+  "line_items": [
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "4",
+      "unit_price": "89.50",
+      "line_discount": null,
+      "line_total": "358.00"
+    },
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "2",
+      "unit_price": "112.00",
+      "line_discount": null,
+      "line_total": "224.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00103"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 641.06"
+    }
+  ]
+}

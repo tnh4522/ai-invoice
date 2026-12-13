@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Cedar Grove Stationery",
+  "supplier_tax_id": "TAX-DEV-103",
+  "invoice_number": "INV-00102",
+  "invoice_date": "2026-10-07",
+  "due_date": "2026-11-06",
+  "currency": "USD",
+  "subtotal": "397.30",
+  "tax_total": "31.78",
+  "shipping_total": null,
+  "total": "429.08",
+  "line_items": [
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1.5",
+      "unit_price": "10.03",
+      "line_discount": "0.00",
+      "line_total": "15.05"
+    },
+    {
+      "description": "Laser Toner Cartridge Black",
+      "quantity": "1",
+      "unit_price": "58.25",
+      "line_discount": null,
+      "line_total": "58.25"
+    },
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "2",
+      "unit_price": "75.00",
+      "line_discount": null,
+      "line_total": "150.00"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "2",
+      "unit_price": "89.50",
+      "line_discount": "5.00",
+      "line_total": "174.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00102"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 429.08"
+    }
+  ]
+}

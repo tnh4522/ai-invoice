@@ -1,0 +1,28 @@
+{
+  "documents": [
+    {
+      "doc_id": "demo-001",
+      "filename": "demo-001.png",
+      "file_path": "demo/demo-001.png",
+      "sha256": "7948bc401e373165e0b92043bd82d0593aa391462da07acc6e401da677e74476",
+      "mime_type": "image/png",
+      "demo_note": "Trích xuất chuẩn — chờ đối chiếu và duyệt."
+    },
+    {
+      "doc_id": "demo-007",
+      "filename": "demo-007.pdf",
+      "file_path": "demo/demo-007.pdf",
+      "sha256": "7f2da90ebab42140a378e4f409f24b77d5f186b5090895eb6e5a8a4f2cc200b5",
+      "mime_type": "application/pdf",
+      "demo_note": "Bản gốc 458.75, fixture trả 458.76 — hệ thống chặn duyệt."
+    },
+    {
+      "doc_id": "demo-011",
+      "filename": "demo-011.pdf",
+      "file_path": "demo/demo-011.pdf",
+      "sha256": "bdd84172a923f3b00638fe2681effb99e537b5a2bf06885db439c192113454c9",
+      "mime_type": "application/pdf",
+      "demo_note": "Tổng tiền đúng nhưng sai tên supplier — chứng minh cần người duyệt đối chiếu bản gốc."
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Invoice Intake &amp; Review</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232563eb'/><text x='16' y='21' text-anchor='middle' font-size='14' font-family='sans-serif' font-weight='bold' fill='white'>AI</text></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark">AI</div>
+      <div>
+        <h1>AI Invoice Intake &amp; Review</h1>
+        <p class="subtitle">Tiếp nhận hóa đơn mua hàng USD • Kiểm tra số học Decimal • Đối chiếu &amp; Xuất ERP Draft</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <label class="provider-picker">
+        <span>Provider:</span>
+        <select id="provider-select">
+          <option value="fixture">fixture (mô phỏng mặc định)</option>
+          <option value="gemini">gemini (REST API)</option>
+        </select>
+      </label>
+      <span id="gemini-status-pill" class="pill pill-muted">Đang kiểm tra cấu hình...</span>
+      <a class="btn btn-ghost" href="/docs" target="_blank" rel="noopener">API Docs</a>
+    </div>
+  </header>
+
+  <section class="upload-bar">
+    <form id="upload-form" class="upload-form">
+      <label class="file-input-label" for="file-input">
+        <input id="file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg">
+        <span id="file-label-text">Chọn hóa đơn PDF / PNG / JPEG (tối đa 10 MiB, 10 trang)</span>
+      </label>
+      <button id="upload-btn" type="submit" class="btn btn-primary">Tải lên chứng từ</button>
+    </form>
+    <div class="demo-samples">
+      <span class="demo-label">Mẫu demo nhanh:</span>
+      <div id="demo-sample-buttons" class="demo-btn-group"></div>
+    </div>
+  </section>
+
+  <div id="toast-banner" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <main class="workspace">
+    <aside class="panel sidebar-panel">
+      <div class="panel-header">
+        <h2>Danh sách chứng từ (<span id="doc-count">0</span>)</h2>
+        <select id="status-filter" aria-label="Lọc theo trạng thái">
+          <option value="">Tất cả trạng thái</option>
+          <option value="uploaded">uploaded</option>
+          <option value="processing">processing</option>
+          <option value="needs_review">needs_review</option>
+          <option value="failed">failed</option>
+          <option value="approved">approved</option>
+          <option value="exported">exported</option>
+          <option value="rejected">rejected</option>
+        </select>
+      </div>
+      <div id="document-list" class="doc-list"></div>
+    </aside>
+
+    <section class="panel preview-panel">
+      <div class="panel-header">
+        <h2>Chứng từ gốc</h2>
+        <span id="preview-meta" class="meta-text">Chưa chọn chứng từ</span>
+      </div>
+      <div id="preview-container" class="preview-body">
+        <div class="empty-state">Chọn hoặc tải lên một hóa đơn để xem bản gốc.</div>
+      </div>
+      <div id="doc-technical-meta" class="tech-meta hidden"></div>
+    </section>
+
+    <section class="panel review-panel">
+      <div class="panel-header">
+        <div>
+          <h2>Biểu mẫu đối chiếu &amp; duyệt</h2>
+          <p id="selected-doc-subtitle" class="meta-text">Chọn một chứng từ ở danh sách bên trái</p>
+        </div>
+        <div id="selected-status-badges" class="badge-group"></div>
+      </div>
+
+      <div id="workflow-actions" class="action-bar hidden">
+        <button id="btn-extract" type="button" class="btn btn-primary">Trích xuất AI</button>
+        <button id="btn-recover" type="button" class="btn btn-warning hidden">Khôi phục (Recover)</button>
+        <button id="btn-save-review" type="button" class="btn btn-secondary">Lưu chỉnh sửa</button>
+        <button id="btn-approve" type="button" class="btn btn-success">Duyệt (Approve)</button>
+        <button id="btn-export" type="button" class="btn btn-primary">Xuất ERP Draft</button>
+        <button id="btn-reject" type="button" class="btn btn-danger">Từ chối</button>
+      </div>
+
+      <div id="dirty-banner" class="alert alert-warning hidden">
+        Bạn có chỉnh sửa chưa lưu — nút Duyệt đang bị khóa. Hãy nhập lý do và bấm <strong>Lưu chỉnh sửa</strong> để kiểm tra lại.
+      </div>
+
+      <div id="issues-panel" class="issues-panel hidden"></div>
+
+      <div id="review-form-wrap" class="review-form-wrap hidden">
+        <div class="review-confirmation-box" id="confirm-wrap">
+          <label class="checkbox-label">
+            <input type="checkbox" id="confirm-source-checkbox">
+            <span>Tôi đã đối chiếu trực tiếp dữ liệu trên biểu mẫu với chứng từ gốc</span>
+          </label>
+        </div>
+
+        <div class="reason-box">
+          <label for="action-reason">Lý do chỉnh sửa / từ chối / khôi phục</label>
+          <input id="action-reason" type="text" placeholder="Ví dụ: Đối chiếu total với trang 1 hoặc sai tên nhà cung cấp...">
+        </div>
+
+        <h3 class="section-title">Thông tin chung (Header)</h3>
+        <div class="form-grid">
+          <label>
+            <span>document_type</span>
+            <input data-field="document_type" type="text" placeholder="invoice">
+          </label>
+          <label>
+            <span>currency</span>
+            <input data-field="currency" type="text" placeholder="USD">
+          </label>
+          <label class="span-2">
+            <span>supplier_name</span>
+            <input data-field="supplier_name" type="text" placeholder="Tên nhà cung cấp">
+          </label>
+          <label>
+            <span>supplier_tax_id</span>
+            <input data-field="supplier_tax_id" type="text" placeholder="null">
+          </label>
+          <label>
+            <span>invoice_number</span>
+            <input data-field="invoice_number" type="text" placeholder="Số hóa đơn (giữ số 0 đầu)">
+          </label>
+          <label>
+            <span>invoice_date</span>
+            <input data-field="invoice_date" type="text" placeholder="YYYY-MM-DD">
+          </label>
+          <label>
+            <span>due_date</span>
+            <input data-field="due_date" type="text" placeholder="YYYY-MM-DD hoặc null">
+          </label>
+          <label>
+            <span>subtotal</span>
+            <input data-field="subtotal" type="text" placeholder="0.00">
+          </label>
+          <label>
+            <span>tax_total</span>
+            <input data-field="tax_total" type="text" placeholder="null">
+          </label>
+          <label>
+            <span>shipping_total</span>
+            <input data-field="shipping_total" type="text" placeholder="null">
+          </label>
+          <label>
+            <span>total</span>
+            <input data-field="total" type="text" placeholder="0.00">
+          </label>
+        </div>
+
+        <div class="line-items-header">
+          <h3 class="section-title">Dòng hàng (Line Items)</h3>
+          <button id="btn-add-line" type="button" class="btn btn-sm btn-ghost">+ Thêm dòng</button>
+        </div>
+        <div class="table-scroll">
+          <table class="line-items-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>description</th>
+                <th>quantity</th>
+                <th>unit_price</th>
+                <th>line_discount</th>
+                <th>line_total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="line-items-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="evidence-section" class="evidence-section">
+          <h3 class="section-title">Evidence (đề xuất từ AI — chưa xác minh tọa độ ảnh)</h3>
+          <ul id="evidence-list" class="evidence-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel inspector-panel">
+    <div class="tabs-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="audit">Lịch sử Audit</button>
+      <button type="button" class="tab-btn" data-tab="original">Dữ liệu AI gốc &amp; Runs</button>
+      <button type="button" class="tab-btn" data-tab="erp">ERP Drafts</button>
+      <button type="button" class="tab-btn" data-tab="reports">Báo cáo đánh giá</button>
+    </div>
+
+    <div id="tab-audit" class="tab-content active">
+      <div id="audit-content" class="empty-state">Chưa có dữ liệu audit.</div>
+    </div>
+
+    <div id="tab-original" class="tab-content">
+      <div id="original-content" class="empty-state">Chưa có lần trích xuất nào.</div>
+    </div>
+
+    <div id="tab-erp" class="tab-content">
+      <div class="erp-toolbar">
+        <button id="btn-refresh-erp" type="button" class="btn btn-sm btn-ghost">Làm mới ERP Drafts</button>
+      </div>
+      <div id="erp-content" class="empty-state">Chưa có bản nháp ERP nào.</div>
+    </div>
+
+    <div id="tab-reports" class="tab-content">
+      <div class="reports-toolbar">
+        <label>
+          <span>Chọn báo cáo đánh giá:</span>
+          <select id="report-select"></select>
+        </label>
+        <button id="btn-refresh-reports" type="button" class="btn btn-sm btn-ghost">Tải lại danh sách</button>
+      </div>
+      <div id="reports-content" class="empty-state">Chọn một file báo cáo JSON trong thư mục reports/.</div>
+    </div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

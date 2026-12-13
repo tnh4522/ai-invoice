@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Granite Office Furnishings",
+  "supplier_tax_id": "TAX-DEV-107",
+  "invoice_number": "00115-A",
+  "invoice_date": "2026-11-15",
+  "due_date": "2026-12-15",
+  "currency": "USD",
+  "subtotal": "164.60",
+  "tax_total": "13.17",
+  "shipping_total": "12.50",
+  "total": "190.27",
+  "line_items": [
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "1",
+      "unit_price": "14.50",
+      "line_discount": null,
+      "line_total": "14.50"
+    },
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "10",
+      "unit_price": "15.01",
+      "line_discount": null,
+      "line_total": "150.10"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "00115-A"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 190.27"
+    }
+  ]
+}

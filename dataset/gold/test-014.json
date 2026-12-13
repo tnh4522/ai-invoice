@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Veridian Tech Components",
+  "supplier_tax_id": "TAX-TEST-204",
+  "invoice_number": "RC-00113",
+  "invoice_date": "2026-11-09",
+  "due_date": "2026-12-09",
+  "currency": "USD",
+  "subtotal": "379.75",
+  "tax_total": "30.38",
+  "shipping_total": "0.00",
+  "total": "410.13",
+  "line_items": [
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "3",
+      "unit_price": "45.00",
+      "line_discount": "5.00",
+      "line_total": "130.00"
+    },
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "3",
+      "unit_price": "58.25",
+      "line_discount": "0.00",
+      "line_total": "174.75"
+    },
+    {
+      "description": "USB-C Docking Adapter",
+      "quantity": "1",
+      "unit_price": "75.00",
+      "line_discount": null,
+      "line_total": "75.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "RC-00113"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 410.13"
+    }
+  ]
+}

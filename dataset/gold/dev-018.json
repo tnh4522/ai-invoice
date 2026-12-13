@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Ironworks Safety Gear Inc.",
+  "supplier_tax_id": "TAX-DEV-109",
+  "invoice_number": "INV-00117",
+  "invoice_date": "2026-11-21",
+  "due_date": "2026-12-21",
+  "currency": "USD",
+  "subtotal": "862.50",
+  "tax_total": null,
+  "shipping_total": null,
+  "total": "862.50",
+  "line_items": [
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "4",
+      "unit_price": "58.25",
+      "line_discount": "5.00",
+      "line_total": "228.00"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1",
+      "unit_price": "75.00",
+      "line_discount": "0.00",
+      "line_total": "75.00"
+    },
+    {
+      "description": "A4 Recycled Copy Paper Box",
+      "quantity": "5",
+      "unit_price": "89.50",
+      "line_discount": null,
+      "line_total": "447.50"
+    },
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "1",
+      "unit_price": "112.00",
+      "line_discount": null,
+      "line_total": "112.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00117"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 862.50"
+    }
+  ]
+}

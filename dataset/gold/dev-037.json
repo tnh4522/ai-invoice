@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Apex Industrial Supply Co.",
+  "supplier_tax_id": "TAX-DEV-101",
+  "invoice_number": "INV-00136",
+  "invoice_date": "2026-11-23",
+  "due_date": "2026-12-23",
+  "currency": "USD",
+  "subtotal": "308.50",
+  "tax_total": "24.68",
+  "shipping_total": "12.50",
+  "total": "345.68",
+  "line_items": [
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "1",
+      "unit_price": "89.50",
+      "line_discount": null,
+      "line_total": "89.50"
+    },
+    {
+      "description": "Laser Toner Cartridge Black",
+      "quantity": "2",
+      "unit_price": "112.00",
+      "line_discount": "5.00",
+      "line_total": "219.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00136"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 345.68"
+    }
+  ]
+}

@@ -1,0 +1,3246 @@
+{
+  "dataset_version": "synthetic-v1.0",
+  "entries": [
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Apex Industrial Supply Co.",
+        "supplier_tax_id": "TAX-DEV-101",
+        "invoice_number": "00100-A",
+        "invoice_date": "2026-10-01",
+        "due_date": "2026-10-31",
+        "currency": "USD",
+        "subtotal": "48.53",
+        "tax_total": "3.88",
+        "shipping_total": "12.50",
+        "total": "64.91",
+        "line_items": [
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "1",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "10.03"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "3",
+            "unit_price": "14.50",
+            "line_discount": "5.00",
+            "line_total": "38.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00100-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 64.91"
+          }
+        ]
+      },
+      "doc_id": "dev-001",
+      "filename": "dev-001.png",
+      "sha256": "9b05cdf9700539cda3906690e1fbcfba5df47220f5cfddbeec99027006026ebd"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Bluewater Logistics LLC",
+        "supplier_tax_id": "TAX-DEV-102",
+        "invoice_number": "INV-00101",
+        "invoice_date": "2026-10-04",
+        "due_date": "2026-11-03",
+        "currency": "USD",
+        "subtotal": "215.88",
+        "tax_total": "17.27",
+        "shipping_total": "0.00",
+        "total": "233.15",
+        "line_items": [
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "2",
+            "unit_price": "19.99",
+            "line_discount": "5.00",
+            "line_total": "34.98"
+          },
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "6",
+            "unit_price": "24.75",
+            "line_discount": "0.00",
+            "line_total": "148.50"
+          },
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "1",
+            "unit_price": "32.40",
+            "line_discount": null,
+            "line_total": "32.40"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00101"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 233.15"
+          }
+        ]
+      },
+      "doc_id": "dev-002",
+      "filename": "dev-002.pdf",
+      "sha256": "1792eaaeff596f6c704b55ff8654eb43c6a77356a1cc90a4ae79e75baf5506ba"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Cedar Grove Stationery",
+        "supplier_tax_id": "TAX-DEV-103",
+        "invoice_number": "INV-00102",
+        "invoice_date": "2026-10-07",
+        "due_date": "2026-11-06",
+        "currency": "USD",
+        "subtotal": "397.30",
+        "tax_total": "31.78",
+        "shipping_total": null,
+        "total": "429.08",
+        "line_items": [
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": "0.00",
+            "line_total": "15.05"
+          },
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "1",
+            "unit_price": "58.25",
+            "line_discount": null,
+            "line_total": "58.25"
+          },
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "2",
+            "unit_price": "75.00",
+            "line_discount": null,
+            "line_total": "150.00"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "2",
+            "unit_price": "89.50",
+            "line_discount": "5.00",
+            "line_total": "174.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00102"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 429.08"
+          }
+        ]
+      },
+      "doc_id": "dev-003",
+      "filename": "dev-003.pdf",
+      "sha256": "ce1709a219486c12dac21b6ba3c958e6b30efacebc075f545e5ec890898bc313"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Delta Precision Hardware",
+        "supplier_tax_id": "TAX-DEV-104",
+        "invoice_number": "INV-00103",
+        "invoice_date": "2026-10-10",
+        "due_date": "2026-11-09",
+        "currency": "USD",
+        "subtotal": "582.00",
+        "tax_total": "46.56",
+        "shipping_total": "12.50",
+        "total": "641.06",
+        "line_items": [
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "4",
+            "unit_price": "89.50",
+            "line_discount": null,
+            "line_total": "358.00"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "2",
+            "unit_price": "112.00",
+            "line_discount": null,
+            "line_total": "224.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00103"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 641.06"
+          }
+        ]
+      },
+      "doc_id": "dev-004",
+      "filename": "dev-004.pdf",
+      "sha256": "811f94e86c9006b5b1b708c656d9c16c75d38d38408bae46068b0c45ae591578"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Eastgate Cloud Services",
+        "supplier_tax_id": null,
+        "invoice_number": "INV-00104",
+        "invoice_date": "2026-10-13",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": "89.02",
+        "tax_total": "7.12",
+        "shipping_total": "0.00",
+        "total": 96.14,
+        "line_items": [
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "2",
+            "unit_price": "14.50",
+            "line_discount": null,
+            "line_total": "29.00"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "3",
+            "unit_price": "15.01",
+            "line_discount": "5.00",
+            "line_total": "40.03"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "19.99",
+            "line_discount": "0.00",
+            "line_total": "19.99"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00104"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 96.14"
+          }
+        ]
+      },
+      "doc_id": "dev-005",
+      "filename": "dev-005.pdf",
+      "sha256": "ebec29d3a3e7b2d8b0e5c076c2d7abb1c3ff1c9c159feeea73af0c221277ed08"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Falcon Packaging Group",
+        "supplier_tax_id": "TAX-DEV-106",
+        "invoice_number": "00105-A",
+        "invoice_date": "2026-10-16",
+        "due_date": "2026-11-15",
+        "currency": "USD",
+        "subtotal": "223.80",
+        "tax_total": "17.90",
+        "shipping_total": null,
+        "total": "241.70",
+        "line_items": [
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "2",
+            "unit_price": "24.75",
+            "line_discount": "5.00",
+            "line_total": "44.50"
+          },
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "2",
+            "unit_price": "32.40",
+            "line_discount": "0.00",
+            "line_total": "64.80"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "1.25",
+            "unit_price": "45.00",
+            "line_discount": null,
+            "line_total": "56.25"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "58.25",
+            "line_discount": null,
+            "line_total": "58.25"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00105-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 241.70"
+          }
+        ]
+      },
+      "doc_id": "dev-006",
+      "filename": "dev-006.pdf",
+      "sha256": "ad55230c0e33bef3fb43b352b06ebeffec09508bb1640d879b53337475796e50"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Granite Office Furnishings",
+        "supplier_tax_id": "TAX-DEV-107",
+        "invoice_number": "INV-00106",
+        "invoice_date": "2026-10-19",
+        "due_date": "2026-11-18",
+        "currency": "USD",
+        "subtotal": "383.00",
+        "tax_total": "30.64",
+        "shipping_total": "12.50",
+        "total": "426.14",
+        "line_items": [
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "4",
+            "unit_price": "58.25",
+            "line_discount": "0.00",
+            "line_total": "233.00"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "2",
+            "unit_price": "75.00",
+            "line_discount": null,
+            "line_total": "150.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00106"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 426.14"
+          }
+        ]
+      },
+      "doc_id": "dev-007",
+      "filename": "dev-007.pdf",
+      "sha256": "a014d46e23eeb176ed26e751f14da3eb28b64d7ac567e2fba3d54667b3e1f2ec"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Harborview Janitorial Supply",
+        "supplier_tax_id": null,
+        "invoice_number": "INV-00107",
+        "invoice_date": "2026-10-22",
+        "due_date": "2026-11-21",
+        "currency": "USD",
+        "subtotal": "298.84",
+        "tax_total": "23.91",
+        "shipping_total": "0.00",
+        "total": "322.75",
+        "line_items": [
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "2.25",
+            "unit_price": "112.00",
+            "line_discount": null,
+            "line_total": "252.00"
+          },
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "3",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "30.09"
+          },
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "1.5",
+            "unit_price": "14.50",
+            "line_discount": "5.00",
+            "line_total": "16.75"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00107"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 322.75"
+          }
+        ]
+      },
+      "doc_id": "dev-008",
+      "filename": "dev-008.png",
+      "sha256": "09ac4cb51cf46630d47664dec5c54d6db72181958ff53869f9e1ad613c4a5a44"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Ironworks Safety Gear Inc.",
+        "supplier_tax_id": "TAX-DEV-109",
+        "invoice_number": "INV-00108",
+        "invoice_date": "2026-10-25",
+        "due_date": "2026-11-24",
+        "currency": "USD",
+        "subtotal": "261.53",
+        "tax_total": null,
+        "shipping_total": null,
+        "total": "261.54",
+        "line_items": [
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "15.05"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "2",
+            "unit_price": "19.99",
+            "line_discount": "5.00",
+            "line_total": "34.98"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "2",
+            "unit_price": "24.75",
+            "line_discount": "0.00",
+            "line_total": "49.50"
+          },
+          {
+            "description": "A4 Recycled Copy Paper Box",
+            "quantity": "5",
+            "unit_price": "32.40",
+            "line_discount": null,
+            "line_total": "162.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00108"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 261.53"
+          }
+        ]
+      },
+      "doc_id": "dev-009",
+      "filename": "dev-009.pdf",
+      "sha256": "c84585dea06fefa11aa7f07f086cc9828b2d25d91912ea3f74749d6da1a59392"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Apex Industrial Supply Co.",
+        "supplier_tax_id": "TAX-DEV-101",
+        "invoice_number": "INV-00109",
+        "invoice_date": "2026-10-28",
+        "due_date": "2026-11-27",
+        "currency": "USD",
+        "subtotal": "313.60",
+        "tax_total": "25.09",
+        "shipping_total": "12.50",
+        "total": "351.19",
+        "line_items": [
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "1.5",
+            "unit_price": "32.40",
+            "line_discount": "5.00",
+            "line_total": "43.60"
+          },
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "6",
+            "unit_price": "45.00",
+            "line_discount": "0.00",
+            "line_total": "270.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00109"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 351.19"
+          }
+        ]
+      },
+      "doc_id": "dev-010",
+      "filename": "dev-010.pdf",
+      "sha256": "2b3b81fa5690b115b4c31ddbc94c08a0d228a4a6dc5185f601de3562d1131d05"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Bluewater Logistics LLC",
+        "supplier_tax_id": "TAX-DEV-102",
+        "invoice_number": "00110-A",
+        "invoice_date": "2026-10-31",
+        "due_date": "2026-11-30",
+        "currency": "USD",
+        "subtotal": "769.25",
+        "tax_total": "61.54",
+        "shipping_total": "0.00",
+        "total": "830.79",
+        "line_items": [
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "75.00",
+            "line_discount": "0.00",
+            "line_total": "75.00"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "1.5",
+            "unit_price": "89.50",
+            "line_discount": null,
+            "line_total": "134.25"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "5",
+            "unit_price": "112.00",
+            "line_discount": null,
+            "line_total": "560.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00110-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 830.79"
+          }
+        ]
+      },
+      "doc_id": "dev-011",
+      "filename": "dev-011.pdf",
+      "sha256": "2689eb23ba121c548195a8a20f70418ef31cafe07364f3ffa95832b48d5a5107"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Cedar Grove Stationery",
+        "supplier_tax_id": "TAX-DEV-103",
+        "invoice_number": "INV-00111",
+        "invoice_date": "2026-11-03",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": "280.01",
+        "tax_total": "22.40",
+        "shipping_total": null,
+        "total": "302.41",
+        "line_items": [
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "2.25",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "22.57"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "5",
+            "unit_price": "14.50",
+            "line_discount": null,
+            "line_total": "72.50"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "2",
+            "unit_price": "15.01",
+            "line_discount": "5.00",
+            "line_total": "25.02"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "8",
+            "unit_price": "19.99",
+            "line_discount": "0.00",
+            "line_total": "159.92"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00111"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 302.41"
+          }
+        ]
+      },
+      "doc_id": "dev-012",
+      "filename": "dev-012.pdf",
+      "sha256": "c0a70f0a5a0cc08f87d28f8f4ee4195470ea5e86ca02abc1d2aac9658b8c8885"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Delta Precision Hardware",
+        "supplier_tax_id": "TAX-DEV-104",
+        "invoice_number": "INV-00112",
+        "invoice_date": "2026-11-06",
+        "due_date": "2026-12-06",
+        "currency": "USD",
+        "subtotal": "104.47",
+        "tax_total": "8.36",
+        "shipping_total": "12.50",
+        "total": "125.33",
+        "line_items": [
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "3",
+            "unit_price": "19.99",
+            "line_discount": null,
+            "line_total": "59.97"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "2",
+            "unit_price": "24.75",
+            "line_discount": "5.00",
+            "line_total": "44.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00112"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 125.33"
+          }
+        ]
+      },
+      "doc_id": "dev-013",
+      "filename": "dev-013.pdf",
+      "sha256": "192b0fd53ff3334e4cdc24f536ca68c30d82838b52d1d02f92a65120d3a37e99"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Eastgate Cloud Services",
+        "supplier_tax_id": null,
+        "invoice_number": "INV-00113",
+        "invoice_date": "2026-11-09",
+        "due_date": "2026-12-09",
+        "currency": "USD",
+        "subtotal": "882.25",
+        "tax_total": "70.58",
+        "shipping_total": "0.00",
+        "total": "952.83",
+        "line_items": [
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "15",
+            "unit_price": "45.00",
+            "line_discount": "5.00",
+            "line_total": "670.00"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "3",
+            "unit_price": "58.25",
+            "line_discount": "0.00",
+            "line_total": "174.75"
+          },
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "0.5",
+            "unit_price": "75.00",
+            "line_discount": null,
+            "line_total": "37.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00113"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 952.83"
+          }
+        ]
+      },
+      "doc_id": "dev-014",
+      "filename": "dev-014.pdf",
+      "sha256": "6d6ac76398d293cfa98bda18b33c9a15e119e0b6a09ed8c354d08f83e2bb0cd1"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Falcon Packaging Group",
+        "supplier_tax_id": "TAX-DEV-106",
+        "invoice_number": "INV-00114",
+        "invoice_date": "2026-11-12",
+        "due_date": "2026-12-15",
+        "currency": "USD",
+        "subtotal": "223.64",
+        "tax_total": "17.89",
+        "shipping_total": null,
+        "total": "241.53",
+        "line_items": [
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": "0.00",
+            "line_total": "15.05"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "1.25",
+            "unit_price": "112.00",
+            "line_discount": null,
+            "line_total": "140.00"
+          },
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "3",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "30.09"
+          },
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "3",
+            "unit_price": "14.50",
+            "line_discount": "5.00",
+            "line_total": "38.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00114"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 241.53"
+          }
+        ]
+      },
+      "doc_id": "dev-015",
+      "filename": "dev-015.pdf",
+      "sha256": "4a14ccb8e557dbf57dee8ea8a0414fb66df92fa60f4da2dc3c28bc51039155ab"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Granite Office Furnishings",
+        "supplier_tax_id": "TAX-DEV-107",
+        "invoice_number": "00115-A",
+        "invoice_date": "2026-11-15",
+        "due_date": "2026-12-15",
+        "currency": "USD",
+        "subtotal": "164.60",
+        "tax_total": "13.17",
+        "shipping_total": "12.50",
+        "total": "190.27",
+        "line_items": [
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "1",
+            "unit_price": "14.50",
+            "line_discount": null,
+            "line_total": "14.50"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "10",
+            "unit_price": "15.01",
+            "line_discount": null,
+            "line_total": "150.10"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00115-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 190.27"
+          }
+        ]
+      },
+      "doc_id": "dev-016",
+      "filename": "dev-016.png",
+      "sha256": "2e74c1135b1d5e4bb7ad0db280f571e449cd3d8db2c5075283680ea6696aecdb"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Harborview Janitorial Supply",
+        "supplier_tax_id": null,
+        "invoice_number": "INV-00116",
+        "invoice_date": "2026-11-18",
+        "due_date": "2026-12-18",
+        "currency": "USD",
+        "subtotal": "186.70",
+        "tax_total": "14.94",
+        "shipping_total": "0.00",
+        "total": "201.64",
+        "line_items": [
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "2",
+            "unit_price": "24.75",
+            "line_discount": null,
+            "line_total": "49.50"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "3",
+            "unit_price": "32.40",
+            "line_discount": "5.00",
+            "line_total": "92.20"
+          },
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "1",
+            "unit_price": "45.00",
+            "line_discount": "0.00",
+            "line_total": "45.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00116"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 201.64"
+          }
+        ]
+      },
+      "doc_id": "dev-017",
+      "filename": "dev-017.pdf",
+      "sha256": "5f5a96f1521b204c718c250a0152028d40fc1e9dd5d89fc4bddd149273ef55e9"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Ironworks Safety Gear Inc.",
+        "supplier_tax_id": "TAX-DEV-109",
+        "invoice_number": "INV-00117",
+        "invoice_date": "2026-11-21",
+        "due_date": "2026-12-21",
+        "currency": "USD",
+        "subtotal": "862.50",
+        "tax_total": null,
+        "shipping_total": null,
+        "total": "862.50",
+        "line_items": [
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "4",
+            "unit_price": "58.25",
+            "line_discount": "5.00",
+            "line_total": "228.00"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "75.00",
+            "line_discount": "0.00",
+            "line_total": "75.00"
+          },
+          {
+            "description": "A4 Recycled Copy Paper Box",
+            "quantity": "5",
+            "unit_price": "89.50",
+            "line_discount": null,
+            "line_total": "447.50"
+          },
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "1",
+            "unit_price": "112.00",
+            "line_discount": null,
+            "line_total": "112.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00117"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 862.50"
+          }
+        ]
+      },
+      "doc_id": "dev-018",
+      "filename": "dev-018.pdf",
+      "sha256": "e9b0f70f3c2b836dbea752a8211b6ebe566320da508a47fb2ad2acba2350a976"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Apex Industrial Supply Co.",
+        "supplier_tax_id": "TAX-DEV-101",
+        "invoice_number": "INV-00118",
+        "invoice_date": "2026-11-24",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": "687.05",
+        "tax_total": "54.96",
+        "shipping_total": "12.50",
+        "total": "754.51",
+        "line_items": [
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "6",
+            "unit_price": "112.00",
+            "line_discount": "0.00",
+            "line_total": "672.00"
+          },
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "15.05"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00118"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 754.51"
+          }
+        ]
+      },
+      "doc_id": "dev-019",
+      "filename": "dev-019.pdf",
+      "sha256": "a60335da6b218794e56e050cbec7f0e037d0359a28ca0ed426bcbc060ebbabd7"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Bluewater Logistics LLC",
+        "supplier_tax_id": "TAX-DEV-102",
+        "invoice_number": "INV-00119",
+        "invoice_date": "2026-10-03",
+        "due_date": "2026-11-02",
+        "currency": "USD",
+        "subtotal": "139.25",
+        "tax_total": "11.14",
+        "shipping_total": "0.00",
+        "total": "150.39",
+        "line_items": [
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "2",
+            "unit_price": "15.01",
+            "line_discount": null,
+            "line_total": "30.02"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "2",
+            "unit_price": "19.99",
+            "line_discount": null,
+            "line_total": "39.98"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "3",
+            "unit_price": "24.75",
+            "line_discount": "5.00",
+            "line_total": "69.25"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00119"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 150.39"
+          }
+        ],
+        "extra_note": "unexpected field"
+      },
+      "doc_id": "dev-020",
+      "filename": "dev-020.pdf",
+      "sha256": "326d38130a89ed896fa9c974df30f129f847e44f520ae84b71d87286587c255e"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Cedar Grove Stationery",
+        "supplier_tax_id": "TAX-DEV-103",
+        "invoice_number": "00120-A",
+        "invoice_date": "2026-10-06",
+        "due_date": "2026-11-05",
+        "currency": "USD",
+        "subtotal": "895.30",
+        "tax_total": "71.62",
+        "shipping_total": null,
+        "total": "966.92",
+        "line_items": [
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "15.05"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "15",
+            "unit_price": "45.00",
+            "line_discount": "5.00",
+            "line_total": "670.00"
+          },
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "2",
+            "unit_price": "58.25",
+            "line_discount": "0.00",
+            "line_total": "116.50"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "1.25",
+            "unit_price": "75.00",
+            "line_discount": null,
+            "line_total": "93.75"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00120-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 966.92"
+          }
+        ]
+      },
+      "doc_id": "dev-021",
+      "filename": "dev-021.pdf",
+      "sha256": "675224db664af8475f5046c9428c981ad465fa4695845344c897b1dde25b96aa"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Delta Precision Hardware",
+        "supplier_tax_id": "TAX-DEV-104",
+        "invoice_number": "INV-00121",
+        "invoice_date": "2026-10-09",
+        "due_date": "2026-11-08",
+        "currency": "USD",
+        "subtotal": "338.50",
+        "tax_total": "27.08",
+        "shipping_total": "12.50",
+        "total": "378.08",
+        "line_items": [
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "1",
+            "unit_price": "75.00",
+            "line_discount": "5.00",
+            "line_total": "70.00"
+          },
+          {
+            "description": "A4 Recycled Copy Paper Box",
+            "quantity": "3",
+            "unit_price": "89.50",
+            "line_discount": "0.00",
+            "line_total": "268.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00121"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 378.08"
+          }
+        ]
+      },
+      "doc_id": "dev-022",
+      "filename": "dev-022.pdf",
+      "sha256": "f7743e3565e50e66a78d629e0a6995e8503271ce1eaf8ff0dec8cc8125e943a6"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Eastgate Cloud Services",
+        "supplier_tax_id": null,
+        "invoice_number": "INV-00122",
+        "invoice_date": "2026-10-12",
+        "due_date": "2026-11-11",
+        "currency": "USD",
+        "subtotal": "104.45",
+        "tax_total": "8.36",
+        "shipping_total": "0.00",
+        "total": "112.81",
+        "line_items": [
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "6",
+            "unit_price": "10.03",
+            "line_discount": "0.00",
+            "line_total": "60.18"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "1.5",
+            "unit_price": "14.50",
+            "line_discount": null,
+            "line_total": "21.75"
+          },
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "1.5",
+            "unit_price": "15.01",
+            "line_discount": null,
+            "line_total": "22.52"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00122"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 112.81"
+          }
+        ]
+      },
+      "doc_id": "dev-023",
+      "filename": "dev-023.png",
+      "sha256": "7586d1bd8d7685aaa85fd5f3d8b98d6fbed287aee1e86d4ed73bf61ab853d681"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Wrong Supplier Alias Inc.",
+        "supplier_tax_id": "TAX-DEV-106",
+        "invoice_number": "INV-00123",
+        "invoice_date": "2026-10-15",
+        "due_date": "2026-11-14",
+        "currency": "USD",
+        "subtotal": "720.71",
+        "tax_total": "57.66",
+        "shipping_total": null,
+        "total": "778.37",
+        "line_items": [
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "4",
+            "unit_price": "19.99",
+            "line_discount": null,
+            "line_total": "79.96"
+          },
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "1",
+            "unit_price": "24.75",
+            "line_discount": null,
+            "line_total": "24.75"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "15",
+            "unit_price": "32.40",
+            "line_discount": "5.00",
+            "line_total": "481.00"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "3",
+            "unit_price": "45.00",
+            "line_discount": "0.00",
+            "line_total": "135.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00123"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 778.37"
+          }
+        ]
+      },
+      "doc_id": "dev-024",
+      "filename": "dev-024.pdf",
+      "sha256": "ea1173d8ec8706bcdb0daec39d8c073077629e95b69d7c5d690052e858590ba7"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Granite Office Furnishings",
+        "supplier_tax_id": "TAX-DEV-107",
+        "invoice_number": "INV-00124",
+        "invoice_date": "2026-10-18",
+        "due_date": "2026-11-17",
+        "currency": "USD",
+        "subtotal": "561.50",
+        "tax_total": "44.92",
+        "shipping_total": "12.50",
+        "total": "618.92",
+        "line_items": [
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "10",
+            "unit_price": "45.00",
+            "line_discount": null,
+            "line_total": "450.00"
+          },
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "2",
+            "unit_price": "58.25",
+            "line_discount": "5.00",
+            "line_total": "111.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00124"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 618.92"
+          }
+        ]
+      },
+      "doc_id": "dev-025",
+      "filename": "dev-025.pdf",
+      "sha256": "01d40f66d623161072ae258a85ee6611ba8933af97e1fa541014edc0a5720b71"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Harborview Janitorial Supply",
+        "supplier_tax_id": null,
+        "invoice_number": "00125-A",
+        "invoice_date": "2026-10-21",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": "477.54",
+        "tax_total": "38.20",
+        "shipping_total": "0.00",
+        "total": "515.74",
+        "line_items": [
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "4",
+            "unit_price": "89.50",
+            "line_discount": "5.00",
+            "line_total": "353.00"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "112.00",
+            "line_discount": "0.00",
+            "line_total": "112.00"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "1.25",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "12.54"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00125-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 515.74"
+          }
+        ]
+      },
+      "doc_id": "dev-026",
+      "filename": "dev-026.pdf",
+      "sha256": "fabff713a32f4f1660dc51c16fc612e9adb006ef5f58b668c5d18931024f2964"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Ironworks Safety Gear Inc.",
+        "supplier_tax_id": "TAX-DEV-109",
+        "invoice_number": "INV-00126",
+        "invoice_date": "2026-10-24",
+        "due_date": "2026-11-23",
+        "currency": "USD",
+        "subtotal": "162.81",
+        "tax_total": null,
+        "shipping_total": null,
+        "total": "162.81",
+        "line_items": [
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": "0.00",
+            "line_total": "15.05"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "2.25",
+            "unit_price": "15.01",
+            "line_discount": null,
+            "line_total": "33.77"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "19.99",
+            "line_discount": null,
+            "line_total": "19.99"
+          },
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "4",
+            "unit_price": "24.75",
+            "line_discount": "5.00",
+            "line_total": "94.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00126"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 162.81"
+          }
+        ]
+      },
+      "doc_id": "dev-027",
+      "filename": "dev-027.pdf",
+      "sha256": "5cae851f85f6e6ea9fb7bd080b1b512ce92e3f46788dcdb0a33998bf4a6142a7"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Apex Industrial Supply Co.",
+        "supplier_tax_id": "TAX-DEV-101",
+        "invoice_number": "INV-00127",
+        "invoice_date": "2026-10-27",
+        "due_date": "2026-11-26",
+        "currency": "USD",
+        "subtotal": "114.30",
+        "tax_total": "9.14",
+        "shipping_total": "12.50",
+        "total": "135.94",
+        "line_items": [
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "2",
+            "unit_price": "24.75",
+            "line_discount": null,
+            "line_total": "49.50"
+          },
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "2",
+            "unit_price": "32.40",
+            "line_discount": null,
+            "line_total": "64.80"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00127"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 135.94"
+          }
+        ]
+      },
+      "doc_id": "dev-028",
+      "filename": "dev-028.pdf",
+      "sha256": "074cbc14488392017e1fe5be81adc21604b7726611584c8a5b190f4cc8a8b438"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Bluewater Logistics LLC",
+        "supplier_tax_id": "TAX-DEV-102",
+        "invoice_number": "INV-00128",
+        "invoice_date": "2026-10-30",
+        "due_date": "2026-11-29",
+        "currency": "USD",
+        "subtotal": "426.00",
+        "tax_total": "34.08",
+        "shipping_total": "0.00",
+        "total": "460.08",
+        "line_items": [
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "2",
+            "unit_price": "58.25",
+            "line_discount": null,
+            "line_total": "116.50"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "3",
+            "unit_price": "75.00",
+            "line_discount": "5.00",
+            "line_total": "220.00"
+          },
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "1",
+            "unit_price": "89.50",
+            "line_discount": "0.00",
+            "line_total": "89.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00128"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 460.08"
+          }
+        ]
+      },
+      "doc_id": "dev-029",
+      "filename": "dev-029.pdf",
+      "sha256": "146b0ff49af44092c431f91c717b25c93d10196e3f865d2609f31e702c1ff248"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Cedar Grove Stationery",
+        "supplier_tax_id": "TAX-DEV-103",
+        "invoice_number": "INV-00129",
+        "invoice_date": "2026-11-02",
+        "due_date": "2026-12-02",
+        "currency": "USD",
+        "subtotal": "384.20",
+        "tax_total": "30.74",
+        "shipping_total": null,
+        "total": "414.94",
+        "line_items": [
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "3",
+            "unit_price": "112.00",
+            "line_discount": "5.00",
+            "line_total": "331.00"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "2",
+            "unit_price": "10.03",
+            "line_discount": "0.00",
+            "line_total": "20.06"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "1.25",
+            "unit_price": "14.50",
+            "line_discount": null,
+            "line_total": "18.13"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "15.01",
+            "line_discount": null,
+            "line_total": "15.01"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00129"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 414.94"
+          }
+        ]
+      },
+      "doc_id": "dev-030",
+      "filename": "dev-030.pdf",
+      "sha256": "d3e26b71a5a2184edeadc6fe14fbfd2c0ec58cae6508803c1894d988db7835b2"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Delta Precision Hardware",
+        "supplier_tax_id": "TAX-DEV-104",
+        "invoice_number": "130-A",
+        "invoice_date": "2026-11-05",
+        "due_date": "2026-12-05",
+        "currency": "USD",
+        "subtotal": "130.04",
+        "tax_total": "10.40",
+        "shipping_total": "12.50",
+        "total": "152.94",
+        "line_items": [
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "6",
+            "unit_price": "15.01",
+            "line_discount": "0.00",
+            "line_total": "90.06"
+          },
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "2",
+            "unit_price": "19.99",
+            "line_discount": null,
+            "line_total": "39.98"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00130-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 152.94"
+          }
+        ]
+      },
+      "doc_id": "dev-031",
+      "filename": "dev-031.png",
+      "sha256": "b82b55c557b39c71b4da2ecf151e1601e4e0b9c8b18edfea7ac4b2ee8a548067"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Eastgate Cloud Services",
+        "supplier_tax_id": null,
+        "invoice_number": "INV-00131",
+        "invoice_date": "2026-11-08",
+        "due_date": "2026-12-08",
+        "currency": "USD",
+        "subtotal": "350.25",
+        "tax_total": "28.02",
+        "shipping_total": "0.00",
+        "total": "378.27",
+        "line_items": [
+          {
+            "description": "A4 Recycled Copy Paper Box",
+            "quantity": "5",
+            "unit_price": "32.40",
+            "line_discount": null,
+            "line_total": "162.00"
+          },
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "3",
+            "unit_price": "45.00",
+            "line_discount": null,
+            "line_total": "135.00"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "1",
+            "unit_price": "58.25",
+            "line_discount": "5.00",
+            "line_total": "53.25"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00131"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 378.27"
+          }
+        ]
+      },
+      "doc_id": "dev-032",
+      "filename": "dev-032.pdf",
+      "sha256": "24ab574e7772f0c7ad40e5bc5ead203d5a4ddd7a6b04c22fb7ed528eb0ff12b6"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Falcon Packaging Group",
+        "supplier_tax_id": "TAX-DEV-106",
+        "invoice_number": "INV-00132",
+        "invoice_date": "2026-11-11",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": "811.17",
+        "tax_total": "64.89",
+        "shipping_total": null,
+        "total": "876.06",
+        "line_items": [
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "15.05"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "6",
+            "unit_price": "89.50",
+            "line_discount": "5.00",
+            "line_total": "532.00"
+          },
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "2",
+            "unit_price": "112.00",
+            "line_discount": "0.00",
+            "line_total": "224.00"
+          },
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "4",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "40.12"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00132"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 876.06"
+          }
+        ]
+      },
+      "doc_id": "dev-033",
+      "filename": "dev-033.pdf",
+      "sha256": "50f8a4d82cb803af6d7f9a936281e963a0e056119614517f24684b4c010424d3"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Granite Office Furnishings",
+        "supplier_tax_id": "TAX-DEV-107",
+        "invoice_number": "INV-00133",
+        "invoice_date": "2026-11-14",
+        "due_date": "2026-12-14",
+        "currency": "USD",
+        "subtotal": "98.68",
+        "tax_total": "7.89",
+        "shipping_total": "12.50",
+        "total": "119.07",
+        "line_items": [
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "6",
+            "unit_price": "10.03",
+            "line_discount": "5.00",
+            "line_total": "55.18"
+          },
+          {
+            "description": "A4 Recycled Copy Paper Box",
+            "quantity": "3",
+            "unit_price": "14.50",
+            "line_discount": "0.00",
+            "line_total": "43.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00133"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 119.07"
+          }
+        ]
+      },
+      "doc_id": "dev-034",
+      "filename": "dev-034.pdf",
+      "sha256": "ed410a0f5a0ea19d1d3c50f4fbdcfd166626c8b394ca5caf14d26440b16e8349"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Harborview Janitorial Supply",
+        "supplier_tax_id": null,
+        "invoice_number": "INV-00134",
+        "invoice_date": "2026-11-17",
+        "due_date": "2026-12-17",
+        "currency": "USD",
+        "subtotal": "199.02",
+        "tax_total": "15.92",
+        "shipping_total": "0.00",
+        "total": "214.94",
+        "line_items": [
+          {
+            "description": "A4 Recycled Copy Paper Box",
+            "quantity": "3",
+            "unit_price": "19.99",
+            "line_discount": "0.00",
+            "line_total": "59.97"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "3",
+            "unit_price": "24.75",
+            "line_discount": null,
+            "line_total": "74.25"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "2",
+            "unit_price": "32.40",
+            "line_discount": null,
+            "line_total": "64.80"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00134"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 214.94"
+          }
+        ]
+      },
+      "doc_id": "dev-035",
+      "filename": "dev-035.pdf",
+      "sha256": "eba453313ed0fa4f2484afbf26e6fa12e1316da36c363844164095919e3205da"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Ironworks Safety Gear Inc.",
+        "supplier_tax_id": "TAX-DEV-109",
+        "invoice_number": "00135-A",
+        "invoice_date": "2026-11-20",
+        "due_date": "2026-12-20",
+        "currency": "USD",
+        "subtotal": "1009.25",
+        "tax_total": null,
+        "shipping_total": null,
+        "total": "1009.25",
+        "line_items": [
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "2",
+            "unit_price": "45.00",
+            "line_discount": null,
+            "line_total": "90.00"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "58.25",
+            "line_discount": null,
+            "line_total": "58.25"
+          },
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "2",
+            "unit_price": "75.00",
+            "line_discount": "5.00",
+            "line_total": "145.00"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "8",
+            "unit_price": "89.50",
+            "line_discount": "0.00",
+            "line_total": "716.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00135-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 1009.25"
+          }
+        ]
+      },
+      "doc_id": "dev-036",
+      "filename": "dev-036.pdf",
+      "sha256": "00f65f08f843030e6933af2c8a49dc31a5404c94abe871f1d8222151261aecd3"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Apex Industrial Supply Co.",
+        "supplier_tax_id": "TAX-DEV-101",
+        "invoice_number": "INV-00136",
+        "invoice_date": "2026-11-23",
+        "due_date": "2026-12-23",
+        "currency": "USD",
+        "subtotal": "308.50",
+        "tax_total": "24.68",
+        "shipping_total": "12.50",
+        "total": "345.68",
+        "line_items": [
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "1",
+            "unit_price": "89.50",
+            "line_discount": null,
+            "line_total": "89.50"
+          },
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "2",
+            "unit_price": "112.00",
+            "line_discount": "5.00",
+            "line_total": "219.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00136"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 345.68"
+          }
+        ]
+      },
+      "doc_id": "dev-037",
+      "filename": "dev-037.pdf",
+      "sha256": "a6d3363ba0c4f1f6fa06197e51872e8539e21e3a1835d1a98cd363b761c0975b"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Bluewater Logistics LLC",
+        "supplier_tax_id": "TAX-DEV-102",
+        "invoice_number": "INV-00137",
+        "invoice_date": "2026-10-02",
+        "due_date": "2026-11-01",
+        "currency": "USD",
+        "subtotal": "277.49",
+        "tax_total": "22.20",
+        "shipping_total": "0.00",
+        "total": "299.69",
+        "line_items": [
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "15",
+            "unit_price": "15.50",
+            "line_discount": "5.00",
+            "line_total": "212.50"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "15.01",
+            "line_discount": "0.00",
+            "line_total": "15.01"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "2.5",
+            "unit_price": "19.99",
+            "line_discount": null,
+            "line_total": "49.98"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00137"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 299.69"
+          }
+        ]
+      },
+      "doc_id": "dev-038",
+      "filename": "dev-038.png",
+      "sha256": "2b13e34491749634cefd83285a96f0e02ee9993763f621eea0ff85f0e62750a0"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Cedar Grove Stationery",
+        "supplier_tax_id": "TAX-DEV-103",
+        "invoice_number": "INV-00138",
+        "invoice_date": "2026-10-05",
+        "due_date": "2026-11-04",
+        "currency": "USD",
+        "subtotal": "977.40",
+        "tax_total": "78.19",
+        "shipping_total": null,
+        "total": "1055.59",
+        "line_items": [
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": "0.00",
+            "line_total": "15.05"
+          },
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "1.5",
+            "unit_price": "32.40",
+            "line_discount": null,
+            "line_total": "48.60"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "45.00",
+            "line_discount": null,
+            "line_total": "45.00"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "15",
+            "unit_price": "58.25",
+            "line_discount": "5.00",
+            "line_total": "868.75"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00138"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 1055.59"
+          }
+        ]
+      },
+      "doc_id": "dev-039",
+      "filename": "dev-039.pdf",
+      "sha256": "31694acd67c5dcbc6bec562ac5336f8f4a2ec59672c4715b3cfd458dc422b5aa"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Delta Precision Hardware",
+        "supplier_tax_id": "TAX-DEV-104",
+        "invoice_number": "INV-00139",
+        "invoice_date": "2026-10-08",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": "222.81",
+        "tax_total": "17.82",
+        "shipping_total": "12.50",
+        "total": "253.13",
+        "line_items": [
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "1.25",
+            "unit_price": "58.25",
+            "line_discount": null,
+            "line_total": "72.81"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "2",
+            "unit_price": "75.00",
+            "line_discount": null,
+            "line_total": "150.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00139"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 253.13"
+          }
+        ]
+      },
+      "doc_id": "dev-040",
+      "filename": "dev-040.pdf",
+      "sha256": "1443e33833f0cd933e2e68d7d349fbff0bcab003b1771589e20d42e895b6e12c"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Eastgate Cloud Services",
+        "supplier_tax_id": null,
+        "invoice_number": "00140-A",
+        "invoice_date": "2026-10-11",
+        "due_date": "2026-11-10",
+        "currency": "USD",
+        "subtotal": "681.18",
+        "tax_total": "54.49",
+        "shipping_total": "0.00",
+        "total": "735.67",
+        "line_items": [
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "3",
+            "unit_price": "112.00",
+            "line_discount": null,
+            "line_total": "336.00"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "6",
+            "unit_price": "10.03",
+            "line_discount": "5.00",
+            "line_total": "55.18"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "20",
+            "unit_price": "14.50",
+            "line_discount": "0.00",
+            "line_total": "290.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00140-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 735.67"
+          }
+        ]
+      },
+      "doc_id": "dev-041",
+      "filename": "dev-041.pdf",
+      "sha256": "54ab9e5b943bf2da2d8a46388afa60cc66d2340249945f22d027041aadc7c9d0"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Falcon Packaging Group",
+        "supplier_tax_id": "TAX-DEV-106",
+        "invoice_number": "INV-00141",
+        "invoice_date": "2026-10-14",
+        "due_date": "2026-11-13",
+        "currency": "USD",
+        "subtotal": "340.87",
+        "tax_total": "27.27",
+        "shipping_total": "9.99",
+        "total": "368.14",
+        "line_items": [
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "3",
+            "unit_price": "15.01",
+            "line_discount": "5.00",
+            "line_total": "40.03"
+          },
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "6",
+            "unit_price": "19.99",
+            "line_discount": "0.00",
+            "line_total": "119.94"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "6",
+            "unit_price": "24.75",
+            "line_discount": null,
+            "line_total": "148.50"
+          },
+          {
+            "description": "A4 Recycled Copy Paper Box",
+            "quantity": "1",
+            "unit_price": "32.40",
+            "line_discount": null,
+            "line_total": "32.40"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00141"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 368.14"
+          }
+        ]
+      },
+      "doc_id": "dev-042",
+      "filename": "dev-042.pdf",
+      "sha256": "f90772c7ed2e24eb73291333543bff8f68a6a8ac312bc3fa1555a83c156fcea4"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Granite Office Furnishings",
+        "supplier_tax_id": "TAX-DEV-107",
+        "invoice_number": "INV-00142",
+        "invoice_date": "2026-10-17",
+        "due_date": "2026-11-16",
+        "currency": "USD",
+        "subtotal": "257.40",
+        "tax_total": "20.59",
+        "shipping_total": "12.50",
+        "total": "290.49",
+        "line_items": [
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "1",
+            "unit_price": "32.40",
+            "line_discount": "0.00",
+            "line_total": "32.40"
+          },
+          {
+            "description": "A4 Recycled Copy Paper Box",
+            "quantity": "5",
+            "unit_price": "45.00",
+            "line_discount": null,
+            "line_total": "225.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00142"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 290.49"
+          }
+        ]
+      },
+      "doc_id": "dev-043",
+      "filename": "dev-043.pdf",
+      "sha256": "2b1c5848fedca8541afedb96cd6df1109627b2176e782c866b2df3e5e770cd67"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Harborview Janitorial Supply",
+        "supplier_tax_id": null,
+        "invoice_number": "INV-00143",
+        "invoice_date": "2026-10-20",
+        "due_date": "2026-11-19",
+        "currency": "USD",
+        "subtotal": "727.00",
+        "tax_total": "58.16",
+        "shipping_total": "0.00",
+        "total": "785.16",
+        "line_items": [
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "2",
+            "unit_price": "75.00",
+            "line_discount": null,
+            "line_total": "150.00"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "4",
+            "unit_price": "89.50",
+            "line_discount": null,
+            "line_total": "358.00"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "2",
+            "unit_price": "112.00",
+            "line_discount": "5.00",
+            "line_total": "219.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00143"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 785.16"
+          }
+        ]
+      },
+      "doc_id": "dev-044",
+      "filename": "dev-044.pdf",
+      "sha256": "030db3b8aa2e53e5943f8c0c3159ccb1c3a8e5585f8f12927e7e0d472e8eac5d"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Ironworks Safety Gear Inc.",
+        "supplier_tax_id": "TAX-DEV-109",
+        "invoice_number": "INV-00144",
+        "invoice_date": "2026-10-23",
+        "due_date": "2026-11-22",
+        "currency": "USD",
+        "subtotal": "389.72",
+        "tax_total": null,
+        "shipping_total": null,
+        "total": "389.72",
+        "line_items": [
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "15.05"
+          },
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "1",
+            "unit_price": "14.50",
+            "line_discount": "0.00",
+            "line_total": "14.50"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "20",
+            "unit_price": "15.01",
+            "line_discount": "0.00",
+            "line_total": "300.20"
+          },
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "3",
+            "unit_price": "19.99",
+            "line_discount": null,
+            "line_total": "59.97"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "INV-00144"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 389.72"
+          }
+        ]
+      },
+      "doc_id": "dev-045",
+      "filename": "dev-045.pdf",
+      "sha256": "ceff06b374536152db3a464660587f496c754854b41a25f771c37f8fc3a49e2d"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Kestrel Office Systems",
+        "supplier_tax_id": "TAX-TEST-201",
+        "invoice_number": "00100-A",
+        "invoice_date": "2026-10-01",
+        "due_date": "2026-10-31",
+        "currency": "USD",
+        "subtotal": "34.03",
+        "tax_total": "2.72",
+        "shipping_total": "12.50",
+        "total": "49.25",
+        "line_items": [
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "1",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "10.03"
+          },
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "2",
+            "unit_price": "14.50",
+            "line_discount": "5.00",
+            "line_total": "24.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00100-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 49.25"
+          }
+        ]
+      },
+      "doc_id": "test-001",
+      "filename": "test-001.png",
+      "sha256": "d3b68439473c92ca58971d5e456d15f0f118e6a083e299c792eb463c332decb2"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Northwind Packaging Ltd",
+        "supplier_tax_id": "TAX-TEST-202",
+        "invoice_number": "RC-00101",
+        "invoice_date": "2026-10-04",
+        "due_date": "2026-11-03",
+        "currency": "USD",
+        "subtotal": "182.58",
+        "tax_total": "14.61",
+        "shipping_total": "0.00",
+        "total": "197.19",
+        "line_items": [
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "2",
+            "unit_price": "19.99",
+            "line_discount": "5.00",
+            "line_total": "34.98"
+          },
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "4",
+            "unit_price": "24.75",
+            "line_discount": "0.00",
+            "line_total": "99.00"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "1.5",
+            "unit_price": "32.40",
+            "line_discount": null,
+            "line_total": "48.60"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00101"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 197.19"
+          }
+        ]
+      },
+      "doc_id": "test-002",
+      "filename": "test-002.pdf",
+      "sha256": "d967e4205e014e1e1b5b14007f43f5de06a2422f053d6b4cee94cbf712253dcd"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Silverpine Catering Supply",
+        "supplier_tax_id": null,
+        "invoice_number": "RC-00102",
+        "invoice_date": "2026-10-07",
+        "due_date": "2026-11-06",
+        "currency": "USD",
+        "subtotal": "1646.55",
+        "tax_total": "131.72",
+        "shipping_total": null,
+        "total": "1778.27",
+        "line_items": [
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": "0.00",
+            "line_total": "15.05"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "6",
+            "unit_price": "58.25",
+            "line_discount": null,
+            "line_total": "349.50"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "10",
+            "unit_price": "75.00",
+            "line_discount": null,
+            "line_total": "750.00"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "6",
+            "unit_price": "89.50",
+            "line_discount": "5.00",
+            "line_total": "532.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00102"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 1778.27"
+          }
+        ]
+      },
+      "doc_id": "test-003",
+      "filename": "test-003.pdf",
+      "sha256": "597f67f130361b3f2327849e53a4e2ede313a7d9d0753d503fa898e22d33269f"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Veridian Tech Components",
+        "supplier_tax_id": "TAX-TEST-204",
+        "invoice_number": "RC-00103",
+        "invoice_date": "2026-10-10",
+        "due_date": "2026-11-09",
+        "currency": "USD",
+        "subtotal": "649.38",
+        "tax_total": "51.95",
+        "shipping_total": "12.50",
+        "total": "713.83",
+        "line_items": [
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "2.25",
+            "unit_price": "89.50",
+            "line_discount": null,
+            "line_total": "201.38"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "4",
+            "unit_price": "112.00",
+            "line_discount": null,
+            "line_total": "448.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00103"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 713.83"
+          }
+        ]
+      },
+      "doc_id": "test-004",
+      "filename": "test-004.pdf",
+      "sha256": "edbcdab00f17839afea7ecc6569cab89c288c32fce3855106f3a57856e70c83f"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Westbrook Facility Depot",
+        "supplier_tax_id": "TAX-TEST-205",
+        "invoice_number": "RC-00104",
+        "invoice_date": "2026-10-13",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": "269.14",
+        "tax_total": "21.53",
+        "shipping_total": "0.00",
+        "total": "290.67",
+        "line_items": [
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "2",
+            "unit_price": "14.50",
+            "line_discount": null,
+            "line_total": "29.00"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "15",
+            "unit_price": "15.01",
+            "line_discount": "5.00",
+            "line_total": "220.15"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "1",
+            "unit_price": "19.99",
+            "line_discount": "0.00",
+            "line_total": "19.99"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00104"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 290.67"
+          }
+        ]
+      },
+      "doc_id": "test-005",
+      "filename": "test-005.pdf",
+      "sha256": "a6c13d4a770a6113cada2790391615bfaa386f6346582c24d37befbb82ce8ff1"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Kestrel Office Systems",
+        "supplier_tax_id": "TAX-TEST-201",
+        "invoice_number": "00105-A",
+        "invoice_date": "2026-10-16",
+        "due_date": "2026-11-15",
+        "currency": "USD",
+        "subtotal": "533.10",
+        "tax_total": "42.65",
+        "shipping_total": null,
+        "total": "575.75",
+        "line_items": [
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "3",
+            "unit_price": "24.75",
+            "line_discount": "5.00",
+            "line_total": "69.25"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "4",
+            "unit_price": "32.40",
+            "line_discount": "0.00",
+            "line_total": "129.60"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "2.25",
+            "unit_price": "45.00",
+            "line_discount": null,
+            "line_total": "101.25"
+          },
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "4",
+            "unit_price": "58.25",
+            "line_discount": null,
+            "line_total": "233.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00105-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 575.75"
+          }
+        ]
+      },
+      "doc_id": "test-006",
+      "filename": "test-006.pdf",
+      "sha256": "2ac13eac8695cd8ec94b0f8fe40df6ae1171e5a4d893439145db91475b9d6edb"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Northwind Packaging Ltd",
+        "supplier_tax_id": "TAX-TEST-202",
+        "invoice_number": "RC-00106",
+        "invoice_date": "2026-10-19",
+        "due_date": "2026-11-18",
+        "currency": "USD",
+        "subtotal": "503.50",
+        "tax_total": "40.28",
+        "shipping_total": "12.50",
+        "total": "556.28",
+        "line_items": [
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "8",
+            "unit_price": "58.25",
+            "line_discount": "0.00",
+            "line_total": "466.00"
+          },
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "0.5",
+            "unit_price": "75.00",
+            "line_discount": null,
+            "line_total": "37.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00106"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 556.28"
+          }
+        ]
+      },
+      "doc_id": "test-007",
+      "filename": "test-007.pdf",
+      "sha256": "4d201b443c29d6ade43de1cd410e86c433c02522359937e14e97e50783b2bbfd"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Silverpine Catering Supply",
+        "supplier_tax_id": null,
+        "invoice_number": "RC-00107",
+        "invoice_date": "2026-10-22",
+        "due_date": "2026-11-21",
+        "currency": "USD",
+        "subtotal": "380.06",
+        "tax_total": "30.40",
+        "shipping_total": "0.00",
+        "total": "410.46",
+        "line_items": [
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "3",
+            "unit_price": "112.00",
+            "line_discount": null,
+            "line_total": "336.01"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "2",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "20.06"
+          },
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "2",
+            "unit_price": "14.50",
+            "line_discount": "5.00",
+            "line_total": "24.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00107"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 410.46"
+          }
+        ]
+      },
+      "doc_id": "test-008",
+      "filename": "test-008.png",
+      "sha256": "1847f230efe0650181d353b693bb509ed6068bba89842b50998536da6ab9e4d5"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Veridian Tech Components",
+        "supplier_tax_id": "TAX-TEST-204",
+        "invoice_number": "RC-00108",
+        "invoice_date": "2026-10-25",
+        "due_date": "2026-11-24",
+        "currency": "USD",
+        "subtotal": "181.74",
+        "tax_total": "5.00",
+        "shipping_total": null,
+        "total": "181.74",
+        "line_items": [
+          {
+            "description": "A4 Recycled Copy Paper Box",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "15.05"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "1",
+            "unit_price": "19.99",
+            "line_discount": "0.00",
+            "line_total": "19.99"
+          },
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "2",
+            "unit_price": "24.75",
+            "line_discount": "0.00",
+            "line_total": "49.50"
+          },
+          {
+            "description": "Laser Toner Cartridge Black",
+            "quantity": "3",
+            "unit_price": "32.40",
+            "line_discount": null,
+            "line_total": "97.20"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00108"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 181.74"
+          }
+        ]
+      },
+      "doc_id": "test-009",
+      "filename": "test-009.pdf",
+      "sha256": "b15bc67d7d9ac33d984d926485520f1653f28d71e5a9f2c486235b11f58a4e3c"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Westbrook Facility Depot",
+        "supplier_tax_id": "TAX-TEST-205",
+        "invoice_number": "RC-00109",
+        "invoice_date": "2026-10-28",
+        "due_date": "2026-11-27",
+        "currency": "USD",
+        "subtotal": "182.20",
+        "tax_total": "14.58",
+        "shipping_total": "12.50",
+        "total": "209.28",
+        "line_items": [
+          {
+            "description": "Industrial Nitrile Gloves (100ct) (typo)",
+            "quantity": "3",
+            "unit_price": "32.40",
+            "line_discount": "5.00",
+            "line_total": "92.20"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "2",
+            "unit_price": "45.00",
+            "line_discount": "0.00",
+            "line_total": "90.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00109"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 209.28"
+          }
+        ]
+      },
+      "doc_id": "test-010",
+      "filename": "test-010.pdf",
+      "sha256": "345eb26b3843f03dd2e4031dbb7d695e764ea8430e32fdca453e842cdac19f97"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Kestrel Office Systems",
+        "supplier_tax_id": "TAX-TEST-201",
+        "invoice_number": "00110-A",
+        "invoice_date": "2026-10-31",
+        "due_date": "2026-11-30",
+        "currency": "USD",
+        "subtotal": "567.50",
+        "tax_total": "45.40",
+        "shipping_total": "0.00",
+        "total": "612.91",
+        "line_items": [
+          {
+            "description": "Thermal Label Roll 4x6 (Case)",
+            "quantity": "1",
+            "unit_price": "75.00",
+            "line_discount": "0.00",
+            "line_total": "75.00"
+          },
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "3",
+            "unit_price": "89.50",
+            "line_discount": null,
+            "line_total": "268.50"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "2",
+            "unit_price": "112.00",
+            "line_discount": null,
+            "line_total": "224.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "00110-A"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 612.90"
+          }
+        ]
+      },
+      "doc_id": "test-011",
+      "filename": "test-011.pdf",
+      "sha256": "c9fa1e9170b19e1c998e8af4662ca67dda5df9f7b3c76678c83e366b0d23b18e"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Mismatched Vendor Name LLC",
+        "supplier_tax_id": "TAX-TEST-202",
+        "invoice_number": "RC-00111",
+        "invoice_date": "2026-11-03",
+        "due_date": null,
+        "currency": "USD",
+        "subtotal": "504.38",
+        "tax_total": "40.35",
+        "shipping_total": null,
+        "total": "544.73",
+        "line_items": [
+          {
+            "description": "Stainless Cable Ties Pack",
+            "quantity": "0.5",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "5.02"
+          },
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "1",
+            "unit_price": "14.50",
+            "line_discount": null,
+            "line_total": "14.50"
+          },
+          {
+            "description": "Microfiber Cleaning Cloths",
+            "quantity": "6",
+            "unit_price": "15.01",
+            "line_discount": "5.00",
+            "line_total": "85.06"
+          },
+          {
+            "description": "Corrugated Shipping Cartons",
+            "quantity": "20",
+            "unit_price": "19.99",
+            "line_discount": "0.00",
+            "line_total": "399.80"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00111"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 544.73"
+          }
+        ]
+      },
+      "doc_id": "test-012",
+      "filename": "test-012.pdf",
+      "sha256": "74e896d81463077c122447fe89757d2b91e2ba3299f93c882435ca4482d536cd"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Silverpine Catering Supply",
+        "supplier_tax_id": null,
+        "invoice_number": "RC-112",
+        "invoice_date": "2026-11-06",
+        "due_date": "2026-12-06",
+        "currency": "USD",
+        "subtotal": "163.49",
+        "tax_total": "13.08",
+        "shipping_total": "12.50",
+        "total": "189.07",
+        "line_items": [
+          {
+            "description": "Warehouse Barcode Scanner",
+            "quantity": "1",
+            "unit_price": "19.99",
+            "line_discount": null,
+            "line_total": "19.99"
+          },
+          {
+            "description": "Heavy Duty Packing Tape",
+            "quantity": "6",
+            "unit_price": "24.75",
+            "line_discount": "5.00",
+            "line_total": "143.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00112"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 189.07"
+          }
+        ]
+      },
+      "doc_id": "test-013",
+      "filename": "test-013.pdf",
+      "sha256": "816429243b4afc049eb983afcf4585f4a9bd8a22f8374566213c7195c03622da"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Veridian Tech Components",
+        "supplier_tax_id": "TAX-TEST-204",
+        "invoice_number": "RC-00113",
+        "invoice_date": "2026-11-10",
+        "due_date": "2026-12-09",
+        "currency": "USD",
+        "subtotal": "379.75",
+        "tax_total": "30.38",
+        "shipping_total": "0.00",
+        "total": "410.13",
+        "line_items": [
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "3",
+            "unit_price": "45.00",
+            "line_discount": "5.00",
+            "line_total": "130.00"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "3",
+            "unit_price": "58.25",
+            "line_discount": "0.00",
+            "line_total": "174.75"
+          },
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "1",
+            "unit_price": "75.00",
+            "line_discount": null,
+            "line_total": "75.00"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00113"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 410.13"
+          }
+        ]
+      },
+      "doc_id": "test-014",
+      "filename": "test-014.pdf",
+      "sha256": "9cb8f7c6f1c9cda18d2e1c4c6560e8178553b605930db965d498444cf9308842"
+    },
+    {
+      "model": "fixture-sim-v1",
+      "prediction": {
+        "document_type": "invoice",
+        "supplier_name": "Westbrook Facility Depot",
+        "supplier_tax_id": "TAX-TEST-205",
+        "invoice_number": "RC-00114",
+        "invoice_date": "2026-11-12",
+        "due_date": "2026-12-12",
+        "currency": "EUR",
+        "subtotal": "325.61",
+        "tax_total": "26.05",
+        "shipping_total": null,
+        "total": "351.66",
+        "line_items": [
+          {
+            "description": "Anti-Fatigue Floor Mat",
+            "quantity": "1.5",
+            "unit_price": "10.03",
+            "line_discount": "0.00",
+            "line_total": "15.05"
+          },
+          {
+            "description": "Industrial Nitrile Gloves (100ct)",
+            "quantity": "2.25",
+            "unit_price": "112.00",
+            "line_discount": null,
+            "line_total": "252.00"
+          },
+          {
+            "description": "USB-C Docking Adapter",
+            "quantity": "2",
+            "unit_price": "10.03",
+            "line_discount": null,
+            "line_total": "20.06"
+          },
+          {
+            "description": "Ergonomic Desk Lamp LED",
+            "quantity": "3",
+            "unit_price": "14.50",
+            "line_discount": "5.00",
+            "line_total": "38.50"
+          }
+        ],
+        "evidence": [
+          {
+            "field": "invoice_number",
+            "page": 1,
+            "quote": "RC-00114"
+          },
+          {
+            "field": "total",
+            "page": 1,
+            "quote": "Total USD 351.66"
+          }
+        ]
+      },
+      "doc_id": "test-015",
+      "filename": "test-015.pdf",
+      "sha256": "f76aa50819faecc45e2e729ba49f1ef2863dc3e77dc50bfd754c4418b73e957a"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Harborview Janitorial Supply",
+  "supplier_tax_id": null,
+  "invoice_number": "INV-00134",
+  "invoice_date": "2026-11-17",
+  "due_date": "2026-12-17",
+  "currency": "USD",
+  "subtotal": "199.02",
+  "tax_total": "15.92",
+  "shipping_total": "0.00",
+  "total": "214.94",
+  "line_items": [
+    {
+      "description": "A4 Recycled Copy Paper Box",
+      "quantity": "3",
+      "unit_price": "19.99",
+      "line_discount": "0.00",
+      "line_total": "59.97"
+    },
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "3",
+      "unit_price": "24.75",
+      "line_discount": null,
+      "line_total": "74.25"
+    },
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "2",
+      "unit_price": "32.40",
+      "line_discount": null,
+      "line_total": "64.80"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00134"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 214.94"
+    }
+  ]
+}

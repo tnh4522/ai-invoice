@@ -1,0 +1,36 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Meridian Equipment LLC",
+  "supplier_tax_id": "TAX-DEMO-007",
+  "invoice_number": "INV-00707",
+  "invoice_date": "2026-11-07",
+  "due_date": "2026-12-07",
+  "currency": "USD",
+  "subtotal": "415.00",
+  "tax_total": "33.75",
+  "shipping_total": "10.00",
+  "total": "458.75",
+  "line_items": [
+    {
+      "description": "Warehouse Scanner Pro",
+      "quantity": "2",
+      "unit_price": "150.00",
+      "line_discount": "10.00",
+      "line_total": "290.00"
+    },
+    {
+      "description": "Thermal Printer Ribbon Pack",
+      "quantity": "5",
+      "unit_price": "25.00",
+      "line_discount": "0.00",
+      "line_total": "125.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 458.75"
+    }
+  ]
+}

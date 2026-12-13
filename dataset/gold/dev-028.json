@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Apex Industrial Supply Co.",
+  "supplier_tax_id": "TAX-DEV-101",
+  "invoice_number": "INV-00127",
+  "invoice_date": "2026-10-27",
+  "due_date": "2026-11-26",
+  "currency": "USD",
+  "subtotal": "114.30",
+  "tax_total": "9.14",
+  "shipping_total": "12.50",
+  "total": "135.94",
+  "line_items": [
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "2",
+      "unit_price": "24.75",
+      "line_discount": null,
+      "line_total": "49.50"
+    },
+    {
+      "description": "Laser Toner Cartridge Black",
+      "quantity": "2",
+      "unit_price": "32.40",
+      "line_discount": null,
+      "line_total": "64.80"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00127"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 135.94"
+    }
+  ]
+}

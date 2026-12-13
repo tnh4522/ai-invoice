@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Cedar Grove Stationery",
+  "supplier_tax_id": "TAX-DEV-103",
+  "invoice_number": "INV-00129",
+  "invoice_date": "2026-11-02",
+  "due_date": "2026-12-02",
+  "currency": "USD",
+  "subtotal": "384.20",
+  "tax_total": "30.74",
+  "shipping_total": null,
+  "total": "414.94",
+  "line_items": [
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "3",
+      "unit_price": "112.00",
+      "line_discount": "5.00",
+      "line_total": "331.00"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "2",
+      "unit_price": "10.03",
+      "line_discount": "0.00",
+      "line_total": "20.06"
+    },
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "1.25",
+      "unit_price": "14.50",
+      "line_discount": null,
+      "line_total": "18.13"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1",
+      "unit_price": "15.01",
+      "line_discount": null,
+      "line_total": "15.01"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00129"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 414.94"
+    }
+  ]
+}

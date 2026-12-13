@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Eastgate Cloud Services",
+  "supplier_tax_id": null,
+  "invoice_number": "INV-00122",
+  "invoice_date": "2026-10-12",
+  "due_date": "2026-11-11",
+  "currency": "USD",
+  "subtotal": "104.45",
+  "tax_total": "8.36",
+  "shipping_total": "0.00",
+  "total": "112.81",
+  "line_items": [
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "6",
+      "unit_price": "10.03",
+      "line_discount": "0.00",
+      "line_total": "60.18"
+    },
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "1.5",
+      "unit_price": "14.50",
+      "line_discount": null,
+      "line_total": "21.75"
+    },
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "1.5",
+      "unit_price": "15.01",
+      "line_discount": null,
+      "line_total": "22.52"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00122"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 112.81"
+    }
+  ]
+}

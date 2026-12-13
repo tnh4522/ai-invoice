@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Eastgate Cloud Services",
+  "supplier_tax_id": null,
+  "invoice_number": "INV-00131",
+  "invoice_date": "2026-11-08",
+  "due_date": "2026-12-08",
+  "currency": "USD",
+  "subtotal": "350.25",
+  "tax_total": "28.02",
+  "shipping_total": "0.00",
+  "total": "378.27",
+  "line_items": [
+    {
+      "description": "A4 Recycled Copy Paper Box",
+      "quantity": "5",
+      "unit_price": "32.40",
+      "line_discount": null,
+      "line_total": "162.00"
+    },
+    {
+      "description": "Laser Toner Cartridge Black",
+      "quantity": "3",
+      "unit_price": "45.00",
+      "line_discount": null,
+      "line_total": "135.00"
+    },
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "1",
+      "unit_price": "58.25",
+      "line_discount": "5.00",
+      "line_total": "53.25"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00131"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 378.27"
+    }
+  ]
+}

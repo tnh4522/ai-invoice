@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Bluewater Logistics LLC",
+  "supplier_tax_id": "TAX-DEV-102",
+  "invoice_number": "INV-00137",
+  "invoice_date": "2026-10-02",
+  "due_date": "2026-11-01",
+  "currency": "USD",
+  "subtotal": "277.49",
+  "tax_total": "22.20",
+  "shipping_total": "0.00",
+  "total": "299.69",
+  "line_items": [
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "15",
+      "unit_price": "14.50",
+      "line_discount": "5.00",
+      "line_total": "212.50"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1",
+      "unit_price": "15.01",
+      "line_discount": "0.00",
+      "line_total": "15.01"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "2.5",
+      "unit_price": "19.99",
+      "line_discount": null,
+      "line_total": "49.98"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00137"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 299.69"
+    }
+  ]
+}

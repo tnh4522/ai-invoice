@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Falcon Packaging Group",
+  "supplier_tax_id": "TAX-DEV-106",
+  "invoice_number": "INV-00141",
+  "invoice_date": "2026-10-14",
+  "due_date": "2026-11-13",
+  "currency": "USD",
+  "subtotal": "340.87",
+  "tax_total": "27.27",
+  "shipping_total": null,
+  "total": "368.14",
+  "line_items": [
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "3",
+      "unit_price": "15.01",
+      "line_discount": "5.00",
+      "line_total": "40.03"
+    },
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "6",
+      "unit_price": "19.99",
+      "line_discount": "0.00",
+      "line_total": "119.94"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "6",
+      "unit_price": "24.75",
+      "line_discount": null,
+      "line_total": "148.50"
+    },
+    {
+      "description": "A4 Recycled Copy Paper Box",
+      "quantity": "1",
+      "unit_price": "32.40",
+      "line_discount": null,
+      "line_total": "32.40"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00141"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 368.14"
+    }
+  ]
+}

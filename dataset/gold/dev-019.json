@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Apex Industrial Supply Co.",
+  "supplier_tax_id": "TAX-DEV-101",
+  "invoice_number": "INV-00118",
+  "invoice_date": "2026-11-24",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": "687.05",
+  "tax_total": "54.96",
+  "shipping_total": "12.50",
+  "total": "754.51",
+  "line_items": [
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "6",
+      "unit_price": "112.00",
+      "line_discount": "0.00",
+      "line_total": "672.00"
+    },
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "1.5",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "15.05"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00118"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 754.51"
+    }
+  ]
+}

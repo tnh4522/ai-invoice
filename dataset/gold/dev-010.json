@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Apex Industrial Supply Co.",
+  "supplier_tax_id": "TAX-DEV-101",
+  "invoice_number": "INV-00109",
+  "invoice_date": "2026-10-28",
+  "due_date": "2026-11-27",
+  "currency": "USD",
+  "subtotal": "313.60",
+  "tax_total": "25.09",
+  "shipping_total": "12.50",
+  "total": "351.19",
+  "line_items": [
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "1.5",
+      "unit_price": "32.40",
+      "line_discount": "5.00",
+      "line_total": "43.60"
+    },
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "6",
+      "unit_price": "45.00",
+      "line_discount": "0.00",
+      "line_total": "270.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00109"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 351.19"
+    }
+  ]
+}

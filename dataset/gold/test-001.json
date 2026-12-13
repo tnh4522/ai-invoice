@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Kestrel Office Systems",
+  "supplier_tax_id": "TAX-TEST-201",
+  "invoice_number": "00100-A",
+  "invoice_date": "2026-10-01",
+  "due_date": "2026-10-31",
+  "currency": "USD",
+  "subtotal": "34.03",
+  "tax_total": "2.72",
+  "shipping_total": "12.50",
+  "total": "49.25",
+  "line_items": [
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "1",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "10.03"
+    },
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "2",
+      "unit_price": "14.50",
+      "line_discount": "5.00",
+      "line_total": "24.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "00100-A"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 49.25"
+    }
+  ]
+}

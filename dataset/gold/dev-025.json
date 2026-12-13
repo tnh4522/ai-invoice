@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Granite Office Furnishings",
+  "supplier_tax_id": "TAX-DEV-107",
+  "invoice_number": "INV-00124",
+  "invoice_date": "2026-10-18",
+  "due_date": "2026-11-17",
+  "currency": "USD",
+  "subtotal": "561.50",
+  "tax_total": "44.92",
+  "shipping_total": "12.50",
+  "total": "618.92",
+  "line_items": [
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "10",
+      "unit_price": "45.00",
+      "line_discount": null,
+      "line_total": "450.00"
+    },
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "2",
+      "unit_price": "58.25",
+      "line_discount": "5.00",
+      "line_total": "111.50"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00124"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 618.92"
+    }
+  ]
+}

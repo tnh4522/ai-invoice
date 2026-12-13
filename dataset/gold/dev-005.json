@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Eastgate Cloud Services",
+  "supplier_tax_id": null,
+  "invoice_number": "INV-00104",
+  "invoice_date": "2026-10-13",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": "89.02",
+  "tax_total": "7.12",
+  "shipping_total": "0.00",
+  "total": "96.14",
+  "line_items": [
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "2",
+      "unit_price": "14.50",
+      "line_discount": null,
+      "line_total": "29.00"
+    },
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "3",
+      "unit_price": "15.01",
+      "line_discount": "5.00",
+      "line_total": "40.03"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1",
+      "unit_price": "19.99",
+      "line_discount": "0.00",
+      "line_total": "19.99"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00104"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 96.14"
+    }
+  ]
+}

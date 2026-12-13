@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Falcon Packaging Group",
+  "supplier_tax_id": "TAX-DEV-106",
+  "invoice_number": "00105-A",
+  "invoice_date": "2026-10-16",
+  "due_date": "2026-11-15",
+  "currency": "USD",
+  "subtotal": "223.80",
+  "tax_total": "17.90",
+  "shipping_total": null,
+  "total": "241.70",
+  "line_items": [
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "2",
+      "unit_price": "24.75",
+      "line_discount": "5.00",
+      "line_total": "44.50"
+    },
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "2",
+      "unit_price": "32.40",
+      "line_discount": "0.00",
+      "line_total": "64.80"
+    },
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "1.25",
+      "unit_price": "45.00",
+      "line_discount": null,
+      "line_total": "56.25"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1",
+      "unit_price": "58.25",
+      "line_discount": null,
+      "line_total": "58.25"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "00105-A"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 241.70"
+    }
+  ]
+}

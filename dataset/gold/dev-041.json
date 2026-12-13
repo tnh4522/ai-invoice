@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Eastgate Cloud Services",
+  "supplier_tax_id": null,
+  "invoice_number": "00140-A",
+  "invoice_date": "2026-10-11",
+  "due_date": "2026-11-10",
+  "currency": "USD",
+  "subtotal": "681.18",
+  "tax_total": "54.49",
+  "shipping_total": "0.00",
+  "total": "735.67",
+  "line_items": [
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "3",
+      "unit_price": "112.00",
+      "line_discount": null,
+      "line_total": "336.00"
+    },
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "6",
+      "unit_price": "10.03",
+      "line_discount": "5.00",
+      "line_total": "55.18"
+    },
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "20",
+      "unit_price": "14.50",
+      "line_discount": "0.00",
+      "line_total": "290.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "00140-A"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 735.67"
+    }
+  ]
+}

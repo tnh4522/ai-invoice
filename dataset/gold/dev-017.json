@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Harborview Janitorial Supply",
+  "supplier_tax_id": null,
+  "invoice_number": "INV-00116",
+  "invoice_date": "2026-11-18",
+  "due_date": "2026-12-18",
+  "currency": "USD",
+  "subtotal": "186.70",
+  "tax_total": "14.94",
+  "shipping_total": "0.00",
+  "total": "201.64",
+  "line_items": [
+    {
+      "description": "USB-C Docking Adapter",
+      "quantity": "2",
+      "unit_price": "24.75",
+      "line_discount": null,
+      "line_total": "49.50"
+    },
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "3",
+      "unit_price": "32.40",
+      "line_discount": "5.00",
+      "line_total": "92.20"
+    },
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "1",
+      "unit_price": "45.00",
+      "line_discount": "0.00",
+      "line_total": "45.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00116"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 201.64"
+    }
+  ]
+}

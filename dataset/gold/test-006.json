@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Kestrel Office Systems",
+  "supplier_tax_id": "TAX-TEST-201",
+  "invoice_number": "00105-A",
+  "invoice_date": "2026-10-16",
+  "due_date": "2026-11-15",
+  "currency": "USD",
+  "subtotal": "533.10",
+  "tax_total": "42.65",
+  "shipping_total": null,
+  "total": "575.75",
+  "line_items": [
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "3",
+      "unit_price": "24.75",
+      "line_discount": "5.00",
+      "line_total": "69.25"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "4",
+      "unit_price": "32.40",
+      "line_discount": "0.00",
+      "line_total": "129.60"
+    },
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "2.25",
+      "unit_price": "45.00",
+      "line_discount": null,
+      "line_total": "101.25"
+    },
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "4",
+      "unit_price": "58.25",
+      "line_discount": null,
+      "line_total": "233.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "00105-A"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 575.75"
+    }
+  ]
+}

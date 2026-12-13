@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Delta Precision Hardware",
+  "supplier_tax_id": "TAX-DEV-104",
+  "invoice_number": "INV-00112",
+  "invoice_date": "2026-11-06",
+  "due_date": "2026-12-06",
+  "currency": "USD",
+  "subtotal": "104.47",
+  "tax_total": "8.36",
+  "shipping_total": "12.50",
+  "total": "125.33",
+  "line_items": [
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "3",
+      "unit_price": "19.99",
+      "line_discount": null,
+      "line_total": "59.97"
+    },
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "2",
+      "unit_price": "24.75",
+      "line_discount": "5.00",
+      "line_total": "44.50"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00112"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 125.33"
+    }
+  ]
+}

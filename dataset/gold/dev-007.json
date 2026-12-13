@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Granite Office Furnishings",
+  "supplier_tax_id": "TAX-DEV-107",
+  "invoice_number": "INV-00106",
+  "invoice_date": "2026-10-19",
+  "due_date": "2026-11-18",
+  "currency": "USD",
+  "subtotal": "383.00",
+  "tax_total": "30.64",
+  "shipping_total": "12.50",
+  "total": "426.14",
+  "line_items": [
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "4",
+      "unit_price": "58.25",
+      "line_discount": "0.00",
+      "line_total": "233.00"
+    },
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "2",
+      "unit_price": "75.00",
+      "line_discount": null,
+      "line_total": "150.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00106"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 426.14"
+    }
+  ]
+}

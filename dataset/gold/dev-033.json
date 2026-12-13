@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Falcon Packaging Group",
+  "supplier_tax_id": "TAX-DEV-106",
+  "invoice_number": "INV-00132",
+  "invoice_date": "2026-11-11",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": "811.17",
+  "tax_total": "64.89",
+  "shipping_total": null,
+  "total": "876.06",
+  "line_items": [
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "1.5",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "15.05"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "6",
+      "unit_price": "89.50",
+      "line_discount": "5.00",
+      "line_total": "532.00"
+    },
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "2",
+      "unit_price": "112.00",
+      "line_discount": "0.00",
+      "line_total": "224.00"
+    },
+    {
+      "description": "USB-C Docking Adapter",
+      "quantity": "4",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "40.12"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00132"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 876.06"
+    }
+  ]
+}

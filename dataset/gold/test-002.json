@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Northwind Packaging Ltd",
+  "supplier_tax_id": "TAX-TEST-202",
+  "invoice_number": "RC-00101",
+  "invoice_date": "2026-10-04",
+  "due_date": "2026-11-03",
+  "currency": "USD",
+  "subtotal": "182.58",
+  "tax_total": "14.61",
+  "shipping_total": "0.00",
+  "total": "197.19",
+  "line_items": [
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "2",
+      "unit_price": "19.99",
+      "line_discount": "5.00",
+      "line_total": "34.98"
+    },
+    {
+      "description": "USB-C Docking Adapter",
+      "quantity": "4",
+      "unit_price": "24.75",
+      "line_discount": "0.00",
+      "line_total": "99.00"
+    },
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "1.5",
+      "unit_price": "32.40",
+      "line_discount": null,
+      "line_total": "48.60"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "RC-00101"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 197.19"
+    }
+  ]
+}

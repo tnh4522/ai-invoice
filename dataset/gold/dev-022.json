@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Delta Precision Hardware",
+  "supplier_tax_id": "TAX-DEV-104",
+  "invoice_number": "INV-00121",
+  "invoice_date": "2026-10-09",
+  "due_date": "2026-11-08",
+  "currency": "USD",
+  "subtotal": "338.50",
+  "tax_total": "27.08",
+  "shipping_total": "12.50",
+  "total": "378.08",
+  "line_items": [
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "1",
+      "unit_price": "75.00",
+      "line_discount": "5.00",
+      "line_total": "70.00"
+    },
+    {
+      "description": "A4 Recycled Copy Paper Box",
+      "quantity": "3",
+      "unit_price": "89.50",
+      "line_discount": "0.00",
+      "line_total": "268.50"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00121"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 378.08"
+    }
+  ]
+}

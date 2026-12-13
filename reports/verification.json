@@ -1,0 +1,64 @@
+{
+  "verified_at": "2026-12-13T14:35:46+07:00",
+  "project": "AI Invoice Intake & Review",
+  "python_environment": {
+    "virtualenv": ".venv",
+    "python_version": "3.14.5",
+    "dependencies_source": "requirements.txt"
+  },
+  "checks": {
+    "offline_unit_and_integration_tests": {
+      "command": ".venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+      "passed": 68,
+      "failed": 0,
+      "status": "passed",
+      "scope": [
+        "strict Pydantic schema and Gemini responseSchema contract",
+        "Decimal ROUND_HALF_UP monetary/quantity validation and business rules",
+        "FixtureProvider and GeminiProvider HTTP MockTransport (retries, 400 non-retry, MAX_TOKENS, SAFETY block, invalid JSON, schema errors)",
+        "SQLite BEGIN IMMEDIATE transactions, optimistic revision 409 conflicts, recover/discarded late attempt, Layer-1 SHA-256 and Layer-2 business key deduplication, idempotent ERP draft export and rollback",
+        "FastAPI file inspection (PDF/PNG/JPEG magic bytes, <= 10 MiB, <= 10 PDF pages, <= 20M pixels) and HTTP endpoints",
+        "60-file synthetic dataset, run_batch non-overwrite, and evaluate metrics"
+      ]
+    },
+    "dataset_integrity": {
+      "total_documents": 60,
+      "pdf_count": 52,
+      "png_count": 8,
+      "dev_count": 45,
+      "dev_layouts": ["classic", "banded", "compact"],
+      "test_count": 15,
+      "test_layouts": ["receipt"],
+      "supplier_overlap_between_dev_and_test": 0,
+      "gold_records_validated": 60
+    },
+    "simulated_evaluation": {
+      "test_split_report": "reports/fixture-test-evaluation.json",
+      "test_critical_header_all_correct": "10/15",
+      "test_all_scored_fields_correct": "7/15",
+      "dev_split_report": "reports/fixture-dev-evaluation.json",
+      "dev_schema_pass": "43/45",
+      "note": "Kết quả fixture kiểm tra quy trình phát hiện lỗi và bộ chấm điểm; không phải độ chính xác của mô hình AI thật."
+    },
+    "javascript_syntax": {
+      "command": "node --check static/app.js",
+      "status": "passed"
+    },
+    "browser_e2e_verification": {
+      "engine": "Playwright + Chrome headless",
+      "console_errors": 0,
+      "page_errors": 0,
+      "status": "passed",
+      "verified_flows": [
+        "demo-001.png upload -> extract -> confirm -> approve -> export",
+        "demo-007.pdf upload -> extract -> 0.01 USD mismatch block -> edit -> dirty approve lock -> save with reason -> approve -> export -> idempotent replay -> SHA-256 duplicate upload",
+        "demo-011.pdf upload -> extract -> wrong supplier corrected with reason while original_data preserved",
+        "Evaluation reports viewer tab displaying fixture-test-evaluation.json (10/15 and 7/15)"
+      ]
+    }
+  },
+  "honest_boundaries_not_tested_live": [
+    "Chưa gọi trực tiếp Gemini API thật (do chưa cấu hình GEMINI_API_KEY và GEMINI_MODEL trong môi trường); adapter Gemini mới được kiểm chứng offline qua httpx.MockTransport.",
+    "Chưa tích hợp ERP bên ngoài, email/Drive, phân quyền tài khoản hay hàng đợi nền."
+  ]
+}

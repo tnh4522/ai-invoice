@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Harborview Janitorial Supply",
+  "supplier_tax_id": null,
+  "invoice_number": "00125-A",
+  "invoice_date": "2026-10-21",
+  "due_date": null,
+  "currency": "USD",
+  "subtotal": "477.54",
+  "tax_total": "38.20",
+  "shipping_total": "0.00",
+  "total": "515.74",
+  "line_items": [
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "4",
+      "unit_price": "89.50",
+      "line_discount": "5.00",
+      "line_total": "353.00"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1",
+      "unit_price": "112.00",
+      "line_discount": "0.00",
+      "line_total": "112.00"
+    },
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "1.25",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "12.54"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "00125-A"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 515.74"
+    }
+  ]
+}

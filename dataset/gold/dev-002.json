@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Bluewater Logistics LLC",
+  "supplier_tax_id": "TAX-DEV-102",
+  "invoice_number": "INV-00101",
+  "invoice_date": "2026-10-04",
+  "due_date": "2026-11-03",
+  "currency": "USD",
+  "subtotal": "215.88",
+  "tax_total": "17.27",
+  "shipping_total": "0.00",
+  "total": "233.15",
+  "line_items": [
+    {
+      "description": "USB-C Docking Adapter",
+      "quantity": "2",
+      "unit_price": "19.99",
+      "line_discount": "5.00",
+      "line_total": "34.98"
+    },
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "6",
+      "unit_price": "24.75",
+      "line_discount": "0.00",
+      "line_total": "148.50"
+    },
+    {
+      "description": "Laser Toner Cartridge Black",
+      "quantity": "1",
+      "unit_price": "32.40",
+      "line_discount": null,
+      "line_total": "32.40"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00101"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 233.15"
+    }
+  ]
+}

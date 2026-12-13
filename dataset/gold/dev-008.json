@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Harborview Janitorial Supply",
+  "supplier_tax_id": null,
+  "invoice_number": "INV-00107",
+  "invoice_date": "2026-10-22",
+  "due_date": "2026-11-21",
+  "currency": "USD",
+  "subtotal": "298.84",
+  "tax_total": "23.91",
+  "shipping_total": "0.00",
+  "total": "322.75",
+  "line_items": [
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "2.25",
+      "unit_price": "112.00",
+      "line_discount": null,
+      "line_total": "252.00"
+    },
+    {
+      "description": "Stainless Cable Ties Pack",
+      "quantity": "3",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "30.09"
+    },
+    {
+      "description": "Thermal Label Roll 4x6 (Case)",
+      "quantity": "1.5",
+      "unit_price": "14.50",
+      "line_discount": "5.00",
+      "line_total": "16.75"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00107"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 322.75"
+    }
+  ]
+}

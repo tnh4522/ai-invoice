@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Ironworks Safety Gear Inc.",
+  "supplier_tax_id": "TAX-DEV-109",
+  "invoice_number": "00135-A",
+  "invoice_date": "2026-11-20",
+  "due_date": "2026-12-20",
+  "currency": "USD",
+  "subtotal": "1009.25",
+  "tax_total": null,
+  "shipping_total": null,
+  "total": "1009.25",
+  "line_items": [
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "2",
+      "unit_price": "45.00",
+      "line_discount": null,
+      "line_total": "90.00"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1",
+      "unit_price": "58.25",
+      "line_discount": null,
+      "line_total": "58.25"
+    },
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "2",
+      "unit_price": "75.00",
+      "line_discount": "5.00",
+      "line_total": "145.00"
+    },
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "8",
+      "unit_price": "89.50",
+      "line_discount": "0.00",
+      "line_total": "716.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "00135-A"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 1009.25"
+    }
+  ]
+}

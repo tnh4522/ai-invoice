@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Ironworks Safety Gear Inc.",
+  "supplier_tax_id": "TAX-DEV-109",
+  "invoice_number": "INV-00144",
+  "invoice_date": "2026-10-23",
+  "due_date": "2026-11-22",
+  "currency": "USD",
+  "subtotal": "389.72",
+  "tax_total": null,
+  "shipping_total": null,
+  "total": "389.72",
+  "line_items": [
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1.5",
+      "unit_price": "10.03",
+      "line_discount": null,
+      "line_total": "15.05"
+    },
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "1",
+      "unit_price": "14.50",
+      "line_discount": "0.00",
+      "line_total": "14.50"
+    },
+    {
+      "description": "Corrugated Shipping Cartons",
+      "quantity": "20",
+      "unit_price": "15.01",
+      "line_discount": "0.00",
+      "line_total": "300.20"
+    },
+    {
+      "description": "Laser Toner Cartridge Black",
+      "quantity": "3",
+      "unit_price": "19.99",
+      "line_discount": null,
+      "line_total": "59.97"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00144"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 389.72"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Westbrook Facility Depot",
+  "supplier_tax_id": "TAX-TEST-205",
+  "invoice_number": "RC-00109",
+  "invoice_date": "2026-10-28",
+  "due_date": "2026-11-27",
+  "currency": "USD",
+  "subtotal": "182.20",
+  "tax_total": "14.58",
+  "shipping_total": "12.50",
+  "total": "209.28",
+  "line_items": [
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "3",
+      "unit_price": "32.40",
+      "line_discount": "5.00",
+      "line_total": "92.20"
+    },
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "2",
+      "unit_price": "45.00",
+      "line_discount": "0.00",
+      "line_total": "90.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "RC-00109"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 209.28"
+    }
+  ]
+}

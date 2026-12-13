@@ -1,0 +1,55 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Ironworks Safety Gear Inc.",
+  "supplier_tax_id": "TAX-DEV-109",
+  "invoice_number": "INV-00126",
+  "invoice_date": "2026-10-24",
+  "due_date": "2026-11-23",
+  "currency": "USD",
+  "subtotal": "162.81",
+  "tax_total": null,
+  "shipping_total": null,
+  "total": "162.81",
+  "line_items": [
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "1.5",
+      "unit_price": "10.03",
+      "line_discount": "0.00",
+      "line_total": "15.05"
+    },
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "2.25",
+      "unit_price": "15.01",
+      "line_discount": null,
+      "line_total": "33.77"
+    },
+    {
+      "description": "Warehouse Barcode Scanner",
+      "quantity": "1",
+      "unit_price": "19.99",
+      "line_discount": null,
+      "line_total": "19.99"
+    },
+    {
+      "description": "USB-C Docking Adapter",
+      "quantity": "4",
+      "unit_price": "24.75",
+      "line_discount": "5.00",
+      "line_total": "94.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00126"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 162.81"
+    }
+  ]
+}

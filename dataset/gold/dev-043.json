@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Granite Office Furnishings",
+  "supplier_tax_id": "TAX-DEV-107",
+  "invoice_number": "INV-00142",
+  "invoice_date": "2026-10-17",
+  "due_date": "2026-11-16",
+  "currency": "USD",
+  "subtotal": "257.40",
+  "tax_total": "20.59",
+  "shipping_total": "12.50",
+  "total": "290.49",
+  "line_items": [
+    {
+      "description": "Anti-Fatigue Floor Mat",
+      "quantity": "1",
+      "unit_price": "32.40",
+      "line_discount": "0.00",
+      "line_total": "32.40"
+    },
+    {
+      "description": "A4 Recycled Copy Paper Box",
+      "quantity": "5",
+      "unit_price": "45.00",
+      "line_discount": null,
+      "line_total": "225.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00142"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 290.49"
+    }
+  ]
+}

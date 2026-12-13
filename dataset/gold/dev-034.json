@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Granite Office Furnishings",
+  "supplier_tax_id": "TAX-DEV-107",
+  "invoice_number": "INV-00133",
+  "invoice_date": "2026-11-14",
+  "due_date": "2026-12-14",
+  "currency": "USD",
+  "subtotal": "98.68",
+  "tax_total": "7.89",
+  "shipping_total": "12.50",
+  "total": "119.07",
+  "line_items": [
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "6",
+      "unit_price": "10.03",
+      "line_discount": "5.00",
+      "line_total": "55.18"
+    },
+    {
+      "description": "A4 Recycled Copy Paper Box",
+      "quantity": "3",
+      "unit_price": "14.50",
+      "line_discount": "0.00",
+      "line_total": "43.50"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00133"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 119.07"
+    }
+  ]
+}

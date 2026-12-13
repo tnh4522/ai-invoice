@@ -1,0 +1,48 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Harborview Janitorial Supply",
+  "supplier_tax_id": null,
+  "invoice_number": "INV-00143",
+  "invoice_date": "2026-10-20",
+  "due_date": "2026-11-19",
+  "currency": "USD",
+  "subtotal": "727.00",
+  "tax_total": "58.16",
+  "shipping_total": "0.00",
+  "total": "785.16",
+  "line_items": [
+    {
+      "description": "Ergonomic Desk Lamp LED",
+      "quantity": "2",
+      "unit_price": "75.00",
+      "line_discount": null,
+      "line_total": "150.00"
+    },
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "4",
+      "unit_price": "89.50",
+      "line_discount": null,
+      "line_total": "358.00"
+    },
+    {
+      "description": "Heavy Duty Packing Tape",
+      "quantity": "2",
+      "unit_price": "112.00",
+      "line_discount": "5.00",
+      "line_total": "219.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "INV-00143"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 785.16"
+    }
+  ]
+}

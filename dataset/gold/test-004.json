@@ -1,0 +1,41 @@
+{
+  "document_type": "invoice",
+  "supplier_name": "Veridian Tech Components",
+  "supplier_tax_id": "TAX-TEST-204",
+  "invoice_number": "RC-00103",
+  "invoice_date": "2026-10-10",
+  "due_date": "2026-11-09",
+  "currency": "USD",
+  "subtotal": "649.38",
+  "tax_total": "51.95",
+  "shipping_total": "12.50",
+  "total": "713.83",
+  "line_items": [
+    {
+      "description": "Industrial Nitrile Gloves (100ct)",
+      "quantity": "2.25",
+      "unit_price": "89.50",
+      "line_discount": null,
+      "line_total": "201.38"
+    },
+    {
+      "description": "Microfiber Cleaning Cloths",
+      "quantity": "4",
+      "unit_price": "112.00",
+      "line_discount": null,
+      "line_total": "448.00"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "invoice_number",
+      "page": 1,
+      "quote": "RC-00103"
+    },
+    {
+      "field": "total",
+      "page": 1,
+      "quote": "Total USD 713.83"
+    }
+  ]
+}
