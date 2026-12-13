@@ -226,7 +226,7 @@ và quy trình xử lý duplicate candidate; không quảng cáo chống trùng 
 | Kết quả đúng schema | processing | needs_review |
 | Lỗi provider/schema | processing | failed |
 | Lưu chỉnh sửa | needs_review | needs_review, tăng revision |
-| Approve | needs_review và không còn lỗi chặn | approved |
+| Approve | needs_review, đã đối chiếu (`confirmed: true`) và không còn lỗi chặn | approved |
 | Export | approved | exported |
 | Export lại | exported | Trả cùng draft |
 | Reject | uploaded, needs_review, failed | rejected |
@@ -316,7 +316,7 @@ Luồng tương tác: sửa → nhập lý do → lưu → hệ thống kiểm t
 | GET /api/documents/{id}/file | Preview chứng từ gốc |
 | POST /api/documents/{id}/extract | Trích xuất / retry |
 | PATCH /api/documents/{id}/review | Lưu bản sửa cùng lý do |
-| POST /api/documents/{id}/approve | Duyệt dữ liệu hiện tại |
+| POST /api/documents/{id}/approve | Duyệt với `expected_revision` và `confirmed: true` bắt buộc |
 | POST /api/documents/{id}/reject | Từ chối có lý do |
 | POST /api/documents/{id}/recover | Đánh dấu attempt bị treo để thử lại |
 | POST /api/documents/{id}/export | Tạo/replay một bản nháp |
@@ -554,12 +554,12 @@ xếp hạng nhu cầu thị trường cập nhật.
 
 ## 17. Kiểm chứng và giới hạn của starter
 
-- 68 kiểm thử offline về schema, số tiền, provider HTTP mock, scorer và workflow đã đạt trên Windows với Python 3.14.5 và các phiên bản trong `constraints.txt`.
+- 73 kiểm thử offline về schema, số tiền, provider HTTP mock, scorer và workflow đã đạt trên Windows với Python 3.14.5 và các phiên bản trong `constraints.txt`.
 - 60 gold records qua validator; 52 PDF và 8 PNG đọc được.
 - Batch fixture và evaluator đã chạy; lỗi cố ý được phản ánh trong báo cáo.
 - HTML, JavaScript, CSS được phục vụ qua FastAPI; JavaScript qua kiểm tra cú pháp.
-- Đã chạy đạt 4 ca Playwright trên Chromium với dữ liệu tạm. Các ca bao phủ duyệt/xuất `demo-001`, sửa lệch tiền/xuất lại/tải trùng `demo-007`, sửa nhà cung cấp `demo-011` và xem báo cáo fixture. [Hướng dẫn chạy lại](README.md#kiểm-thử-offline-và-trên-trình-duyệt)
-- Workflow [Invoice checks](.github/workflows/ci.yml) cấu hình chạy unittest, kiểm tra cú pháp JS và bốn ca trình duyệt trên Ubuntu. Xem kết quả từng commit cùng báo cáo Playwright trong tab Actions của repository.
+- Đã chạy đạt 6 ca Playwright trên Chromium với dữ liệu tạm. Các ca bao phủ duyệt/xuất `demo-001`, sửa lệch tiền/xuất lại/tải trùng `demo-007`, sửa nhà cung cấp `demo-011`, xem báo cáo fixture, sửa trang trích dẫn và đối chiếu bản sửa từ hai tab. [Hướng dẫn chạy lại](README.md#kiểm-thử-offline-và-trên-trình-duyệt)
+- Workflow [Invoice checks](.github/workflows/ci.yml) cấu hình chạy unittest, kiểm tra cú pháp JS và các ca trình duyệt trên Ubuntu. Xem kết quả từng commit cùng báo cáo Playwright trong tab Actions của repository.
 - Chưa gọi Gemini thật; chưa có model accuracy/cost/latency thực tế.
 - Chưa tích hợp ERP bên ngoài hoặc triển khai public.
 

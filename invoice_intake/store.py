@@ -825,11 +825,11 @@ class InvoiceStore:
         document_id: str,
         *,
         expected_revision: int,
-        confirmed: bool = True,
+        confirmed: bool,
         reason: str | None = None,
         actor: str = "reviewer",
     ) -> dict[str, Any]:
-        if not confirmed:
+        if confirmed is not True:
             raise StoreError(
                 400,
                 "confirmation_required",

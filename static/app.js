@@ -20,6 +20,8 @@
     selectedDoc: null,
     draftFormData: null,
     isDirty: false,
+    filter: "",
+    selectionRequest: 0,
     activeTab: "audit",
     health: null,
   };
@@ -135,6 +137,9 @@
         line_discount: getVal("line_discount"),
         line_total: getVal("line_total"),
       };
+    });
+    els.evidenceList.querySelectorAll("input").forEach((input, index) => {
+      next.evidence[index].page = input.valueAsNumber;
     });
     return next;
   }
@@ -372,7 +377,9 @@
     });
   }
 
-  function renderReviewForm(doc) {
+  function renderReviewForm(doc, draft = doc?.current_data) {
+    els.actionReason.value = "";
+    els.confirmCheckbox.checked = false;
     if (!doc) {
       els.selectedSubtitle.textContent = "Chọn một chứng từ ở danh sách bên trái";
       els.selectedBadges.innerHTML = "";
@@ -413,34 +420,35 @@
     }
 
     els.reviewFormWrap.classList.remove("hidden");
-    state.draftFormData = cloneData(doc.current_data);
-    state.isDirty = false;
-    els.confirmCheckbox.checked = false;
+    state.draftFormData = cloneData(draft);
+    state.isDirty = !deepEqual(draft, doc.current_data);
 
     HEADER_FIELDS.forEach((field) => {
       const input = els.reviewFormWrap.querySelector('[data-field="' + field + '"]');
       if (input) {
-        const val = doc.current_data[field];
+        const val = draft[field];
         input.value = val === null || val === undefined ? "" : String(val);
       }
     });
 
-    renderLineItems(doc.current_data.line_items || []);
+    renderLineItems(draft.line_items);
 
-    const evList = doc.current_data.evidence || [];
+    const evList = draft.evidence;
     if (evList.length === 0) {
       els.evidenceList.innerHTML = "<li>Không có evidence.</li>";
     } else {
       els.evidenceList.innerHTML = evList
         .map(
-          (ev) =>
-            "<li><strong>" +
-            escapeHtml(ev.field) +
-            "</strong> (trang " +
-            escapeHtml(ev.page) +
-            '): "' +
-            escapeHtml(ev.quote) +
-            '"</li>'
+          (ev, index) => `
+            <li>
+              <label>Trang
+                <input type="number" required min="1" max="${doc.page_count}" step="1"
+                  aria-label="Trang trích dẫn ${index + 1} cho ${escapeHtml(ev.field)}"
+                  value="${escapeHtml(ev.page)}">
+                / ${doc.page_count}
+              </label>
+              <span><strong>${escapeHtml(ev.field)}</strong> “${escapeHtml(ev.quote)}”</span>
+            </li>`
         )
         .join("");
     }
@@ -679,35 +687,111 @@
     }
   }
 
+  function showDocument(doc, draft) {
+    state.selectedDoc = doc;
+    if (doc) {
+      state.documents = state.documents.map((item) => item.id === doc.id ? doc : item);
+    }
+    renderDocumentList();
+    renderPreview(doc);
+    renderReviewForm(doc, draft);
+    renderInspectorTabs(doc);
+    refreshErpDrafts();
+  }
+
+  function confirmDiscard() {
+    return !state.isDirty || window.confirm("Bỏ các chỉnh sửa chưa lưu? Chọn Hủy để tiếp tục sửa.");
+  }
+
   async function refreshDocuments(selectDocId) {
+    const request = ++state.selectionRequest;
     const filter = els.statusFilter.value;
     const url = filter
       ? "/api/documents?status=" + encodeURIComponent(filter)
       : "/api/documents";
     const res = await apiJson(url);
-    state.documents = res.documents || [];
-    renderDocumentList();
+    if (request !== state.selectionRequest) return;
+    const documents = res.documents;
+    const desiredId = selectDocId || state.selectedDoc?.id;
+    const target = documents.find((doc) => doc.id === desiredId) || documents[0];
+    if (state.isDirty && target?.id === state.selectedDoc.id) {
+      state.filter = filter;
+      state.documents = documents;
+      renderDocumentList();
+      return;
+    }
+    await selectDocument(target?.id, { documents, filter, request });
+  }
 
-    const targetId = selectDocId || (state.selectedDoc && state.selectedDoc.id);
-    if (targetId) {
-      await selectDocument(targetId);
-    } else if (state.documents.length > 0 && !state.selectedDoc) {
-      await selectDocument(state.documents[0].id);
+  async function selectDocument(docId, {
+    documents = state.documents,
+    filter = state.filter,
+    request = ++state.selectionRequest,
+  } = {}) {
+    try {
+      const res = docId ? await apiJson("/api/documents/" + encodeURIComponent(docId)) : null;
+      if (request !== state.selectionRequest) return;
+      if (!confirmDiscard()) {
+        els.statusFilter.value = state.filter;
+        return;
+      }
+      state.filter = filter;
+      els.statusFilter.value = filter;
+      state.documents = documents;
+      showDocument(res?.document || null);
+    } catch (err) {
+      if (request !== state.selectionRequest) return;
+      els.statusFilter.value = state.filter;
+      showToast(err.message, "error");
     }
   }
 
-  async function selectDocument(docId) {
-    try {
-      const res = await apiJson("/api/documents/" + encodeURIComponent(docId));
-      state.selectedDoc = res.document;
-      renderDocumentList();
-      renderPreview(state.selectedDoc);
-      renderReviewForm(state.selectedDoc);
-      renderInspectorTabs(state.selectedDoc);
-      await refreshErpDrafts();
-    } catch (err) {
-      showToast(err.message, "error");
+  async function compareReview(doc, edited, reason) {
+    const res = await apiJson("/api/documents/" + encodeURIComponent(doc.id));
+    if (state.selectedDoc !== doc) return;
+    const latest = res.document;
+    const canEdit = latest.status === "needs_review";
+    const dialog = document.getElementById("review-conflict");
+    const rows = document.getElementById("conflict-fields");
+    document.getElementById("conflict-title").textContent =
+      "Chứng từ đã thay đổi từ phiên bản " + doc.revision + " sang " + latest.revision;
+    document.getElementById("conflict-hint").textContent = canEdit
+      ? "Chọn các giá trị muốn giữ. Các mục còn lại dùng dữ liệu trên máy chủ. Với dòng hàng và trích dẫn, mỗi lựa chọn áp dụng cho cả danh sách."
+      : "Chứng từ đã chuyển sang " + latest.status + ". Bạn có thể đối chiếu hoặc mở bản mới.";
+    document.getElementById("apply-comparison").textContent =
+      canEdit ? "Áp dụng vào biểu mẫu" : "Mở bản mới";
+    rows.replaceChildren();
+    for (const [field, local] of Object.entries(edited)) {
+      const remote = latest.current_data[field];
+      if (deepEqual(remote, local)) continue;
+      const base = doc.current_data[field];
+      const row = rows.insertRow();
+      row.insertCell().textContent = field;
+      for (const value of [remote, local]) {
+        row.insertCell().textContent = Array.isArray(value) ? JSON.stringify(value, null, 2) : value ?? "Trống";
+      }
+      const choice = row.insertCell();
+      if (canEdit && !deepEqual(local, base)) {
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = field;
+        input.checked = deepEqual(remote, base);
+        input.setAttribute("aria-label", "Giữ bản sửa " + field);
+        choice.appendChild(input);
+      }
     }
+    dialog.returnValue = "";
+    dialog.onclose = () => {
+      if (dialog.returnValue !== "apply" || state.selectedDoc !== doc) return;
+      const draft = cloneData(latest.current_data);
+      rows.querySelectorAll("input:checked").forEach((input) => {
+        draft[input.value] = edited[input.value];
+      });
+      showDocument(latest, draft);
+      if (state.isDirty) els.actionReason.value = reason;
+      showToast(state.isDirty ? "Kiểm tra biểu mẫu và lưu lại các thay đổi." : "Đã mở bản mới nhất.", "info");
+    };
+    dialog.showModal();
   }
 
   async function loadHealthAndSamples() {
@@ -811,8 +895,20 @@
     }
   });
 
-  els.statusFilter.addEventListener("change", () => {
-    refreshDocuments();
+  window.addEventListener("beforeunload", (event) => {
+    if (state.isDirty) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  });
+
+  els.statusFilter.addEventListener("change", async () => {
+    try {
+      await refreshDocuments();
+    } catch (err) {
+      els.statusFilter.value = state.filter;
+      showToast(err.message, "error");
+    }
   });
 
   els.docList.addEventListener("click", (event) => {
@@ -827,6 +923,7 @@
   });
 
   els.confirmCheckbox.addEventListener("change", updateActionStates);
+  els.evidenceList.addEventListener("input", recomputeDirty);
 
   els.btnAddLine.addEventListener("click", () => {
     if (!state.draftFormData) return;
@@ -891,6 +988,12 @@
   els.btnSaveReview.addEventListener("click", async () => {
     const doc = state.selectedDoc;
     if (!doc) return;
+    const invalidPage = els.evidenceList.querySelector("input:invalid");
+    if (invalidPage) {
+      showToast("Số trang trích dẫn phải là số nguyên từ 1 đến " + doc.page_count + ".", "warning");
+      invalidPage.reportValidity();
+      return;
+    }
     const reason = els.actionReason.value.trim();
     if (!reason) {
       showToast("Vui lòng nhập lý do chỉnh sửa trước khi lưu.", "warning");
@@ -898,6 +1001,8 @@
       return;
     }
     const edited = readFormIntoDraft();
+    els.reviewFormWrap.inert = true;
+    els.workflowActions.inert = true;
     try {
       const res = await apiJson("/api/documents/" + encodeURIComponent(doc.id) + "/review", {
         method: "PATCH",
@@ -908,14 +1013,24 @@
           data: edited,
         }),
       });
-      els.actionReason.value = "";
+      if (state.selectedDoc !== doc) return;
+      showDocument(res.document);
       showToast(
         "Đã lưu chỉnh sửa (rev " + res.document.revision + ") và chạy lại kiểm tra nghiệp vụ.",
         "success"
       );
-      await refreshDocuments(res.document.id);
     } catch (err) {
       showToast(err.message, "error");
+      if (err.payload?.code === "revision_conflict") {
+        try {
+          await compareReview(doc, edited, reason);
+        } catch (loadError) {
+          showToast(loadError.message, "error");
+        }
+      }
+    } finally {
+      els.reviewFormWrap.inert = false;
+      els.workflowActions.inert = false;
     }
   });
 
@@ -932,6 +1047,7 @@
           reason: els.actionReason.value.trim() || null,
         }),
       });
+      if (state.selectedDoc !== doc) return;
       els.actionReason.value = "";
       showToast("Đã duyệt chứng từ (khóa dữ liệu & giữ khóa nghiệp vụ).", "success");
       await refreshDocuments(res.document.id);
@@ -973,13 +1089,15 @@
       els.actionReason.focus();
       return;
     }
+    if (!confirmDiscard()) return;
     try {
       const res = await apiJson("/api/documents/" + encodeURIComponent(doc.id) + "/reject", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ expected_revision: doc.revision, reason }),
       });
-      els.actionReason.value = "";
+      if (state.selectedDoc !== doc) return;
+      showDocument(res.document);
       showToast("Đã từ chối chứng từ.", "warning");
       await refreshDocuments(res.document.id);
     } catch (err) {

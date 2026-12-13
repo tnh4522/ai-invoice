@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import io
 import json
 from pathlib import Path
 import tempfile
+from threading import Event
 import unittest
+from unittest.mock import patch
+from urllib.parse import unquote
 
 from fastapi.testclient import TestClient
 import httpx
@@ -129,6 +133,102 @@ class TestApiAndFiles(unittest.TestCase):
         self.assertEqual(r_jpg.status_code, 201)
         self.assertFalse(r_jpg.json()["duplicate"])
         self.assertEqual(r_jpg.json()["document"]["mime_type"], "image/jpeg")
+
+    def test_approval_requires_explicit_boolean_confirmation(self) -> None:
+        client = self._client()
+        raw = (ROOT / "demo" / "demo-001.png").read_bytes()
+        uploaded = client.post("/api/documents", files={"file": ("demo-001.png", raw)})
+        url = "/api/documents/" + uploaded.json()["document"]["id"]
+        doc = client.post(url + "/extract").json()["document"]
+        self.assertEqual(doc["blocking_error_count"], 0)
+        for fields, status in [
+            ({}, 422),
+            ({"confirmed": False}, 400),
+            ({"confirmed": "true"}, 422),
+            ({"confirmed": 1}, 422),
+        ]:
+            with self.subTest(fields=fields):
+                response = client.post(
+                    url + "/approve", json={"expected_revision": doc["revision"], **fields}
+                )
+                self.assertEqual(response.status_code, status)
+                self.assertEqual(client.get(url).json()["document"], doc)
+
+    def test_inline_preview_with_vietnamese_filenames(self) -> None:
+        client = self._client()
+        for filename, content, mime in [
+            ("Hóa đơn tháng 12.pdf", make_pdf_bytes(), "application/pdf"),
+            ("Ảnh chụp hóa đơn.png", make_png_bytes(), "image/png"),
+        ]:
+            with self.subTest(filename=filename):
+                up = client.post("/api/documents", files={"file": (filename, content, mime)})
+                preview = client.get(f"/api/documents/{up.json()['document']['id']}/file")
+                self.assertEqual(preview.status_code, 200)
+                self.assertEqual(preview.content, content)
+                self.assertEqual(preview.headers["content-type"], mime)
+                disposition = preview.headers["content-disposition"]
+                self.assertTrue(disposition.startswith("inline;"))
+                self.assertIn(filename, unquote(disposition))
+
+    def test_extraction_failures_are_audited_and_retryable(self) -> None:
+        provider = FixtureProvider()
+        client = self._client(providers={"fixture": provider})
+        up = client.post("/api/documents", files={"file": ("sample.pdf", make_pdf_bytes())})
+        doc = up.json()["document"]
+        url = f"/api/documents/{doc['id']}/extract"
+        info = client.app.state.store.get_document_file_info(doc["id"])
+        original = Path(info["storage_path"])
+        moved = original.rename(self.tmp_path / "moved.pdf")
+        missing = client.post(url).json()["document"]
+        moved.rename(original)
+        with patch.object(provider, "extract", side_effect=RuntimeError("unexpected")):
+            broken = client.post(url).json()["document"]
+        for failed, code, attempts in [
+            (missing, "file_read_failed", 0),
+            (broken, "provider_exception", 1),
+        ]:
+            self.assertEqual(failed["status"], "failed")
+            self.assertIsNone(failed["active_attempt_id"])
+            run = failed["extraction_runs"][0]
+            self.assertEqual(run["status"], "failed")
+            self.assertEqual(run["error_code"], code)
+            self.assertEqual(run["attempts"], attempts)
+            self.assertTrue(any(
+                row["event"] == "extraction_failed" and row["after"]["error_code"] == code
+                for row in failed["audit_log"]
+            ))
+        retry = client.post(url, json={"expected_revision": broken["revision"]})
+        self.assertEqual(retry.json()["document"]["status"], "needs_review")
+
+    def test_concurrent_recovery_discards_late_provider_exception(self) -> None:
+        started = Event()
+        release = Event()
+
+        def delayed_error(**kwargs):
+            started.set()
+            release.wait(timeout=5)
+            raise RuntimeError("late failure")
+
+        provider = FixtureProvider()
+        with self._client(providers={"fixture": provider}) as client, ThreadPoolExecutor(1) as pool:
+            up = client.post("/api/documents", files={"file": ("sample.pdf", make_pdf_bytes())})
+            url = f"/api/documents/{up.json()['document']['id']}"
+            with patch.object(provider, "extract", side_effect=delayed_error):
+                pending = pool.submit(client.post, url + "/extract")
+                try:
+                    self.assertTrue(started.wait(timeout=5))
+                    active = client.get("/api/documents").json()["documents"][0]
+                    self.assertEqual(active["status"], "processing")
+                    recovered = client.post(url + "/recover", json={"expected_revision": active["revision"]})
+                    self.assertEqual(recovered.status_code, 200)
+                finally:
+                    release.set()
+            late = pending.result(timeout=5)
+            self.assertEqual(late.status_code, 409)
+            self.assertEqual(late.json()["code"], "attempt_discarded")
+            current = client.get(url).json()["document"]
+            self.assertEqual(current["revision"], recovered.json()["document"]["revision"])
+            self.assertEqual(current["extraction_runs"][0]["status"], "discarded")
 
     def test_demo_007_full_workflow_duplicate_and_replay_via_api(self) -> None:
         client = self._client()

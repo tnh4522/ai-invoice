@@ -181,7 +181,7 @@
         </div>
 
         <div id="evidence-section" class="evidence-section">
-          <h3 class="section-title">Evidence (đề xuất từ AI — chưa xác minh tọa độ ảnh)</h3>
+          <h3 class="section-title">Trích dẫn từ chứng từ gốc</h3>
           <ul id="evidence-list" class="evidence-list"></ul>
         </div>
       </div>
@@ -223,6 +223,24 @@
     </div>
   </section>
 
+  <dialog id="review-conflict" aria-labelledby="conflict-title">
+    <form method="dialog">
+      <h2 id="conflict-title" class="section-title"></h2>
+      <p id="conflict-hint"></p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Trường</th><th>Trên máy chủ</th><th>Bản đang sửa</th><th>Giữ bản sửa</th></tr>
+          </thead>
+          <tbody id="conflict-fields"></tbody>
+        </table>
+      </div>
+      <div class="action-bar">
+        <button class="btn btn-ghost" value="cancel">Quay lại</button>
+        <button class="btn btn-primary" id="apply-comparison" value="apply">Áp dụng vào biểu mẫu</button>
+      </div>
+    </form>
+  </dialog>
   <script src="/static/app.js"></script>
 </body>
 </html>

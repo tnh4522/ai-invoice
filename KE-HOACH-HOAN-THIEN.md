@@ -30,9 +30,11 @@ Thực hiện chặng 1 trước để các thay đổi có kiểm tra hồi quy
 
 **Nghiệm thu:** Một người khác clone repo và chạy được cùng bộ kiểm tra bằng hướng dẫn trong README. CI xác nhận gửi lại lệnh xuất cho cùng chứng từ trả về cùng mã bản nháp và bản AI gốc vẫn đọc được sau chỉnh sửa.
 
-**Tiến độ ngày 13/12/2026.** Đã cài lại các phụ thuộc từ bản clone tạm có áp dụng thay đổi của chặng 1 trên Windows. Đạt 68/68 unittest, kiểm tra cú pháp JavaScript và 4/4 ca Playwright. Ca `demo-007` cũng đạt khi chạy riêng với SQLite mới. Đã thêm [workflow Ubuntu](.github/workflows/ci.yml) và [hướng dẫn chạy](README.md#kiểm-thử-offline-và-trên-trình-duyệt). Mốc còn chờ xác nhận là lần chạy đầu trên GitHub Actions sau khi đưa thay đổi lên repository.
+**Kết quả chặng 1.** Đạt 68/68 unittest, kiểm tra cú pháp JavaScript và 4/4 ca Playwright trên Windows. Ca `demo-007` cũng đạt khi chạy riêng với SQLite mới. [GitHub Actions lần 1](https://github.com/tnh4522/ai-invoice/actions/runs/49105913370) đã đạt trên Ubuntu với commit `442cbca`.
 
 ### Chặng 2 — Hoàn chỉnh các thao tác người duyệt thực sự cần
+
+**Kết quả cục bộ.** Đã triển khai bốn mục bên dưới và sửa xem trước tệp có tên tiếng Việt. Đạt 73/73 kiểm thử Python và 6/6 ca Chromium. [Hướng dẫn duyệt và chỉnh sửa](README.md#duyệt-và-chỉnh-sửa)
 
 | Ưu tiên | Việc cần triển khai | Ca nghiệm thu bắt buộc |
 |---|---|---|
@@ -65,5 +67,3 @@ Thêm một ca hồi quy ngay khi sửa màn hình đối chiếu. API hiện gh
 | Cần chạy liên tục hoặc xử lý theo lô | Đo số chứng từ/ngày và giờ cao điểm. Bổ sung worker có hàng đợi nếu cần tiếp tục công việc sau restart, phân trang danh sách, theo dõi tuổi của lượt đang xử lý. Sao lưu nhất quán cả SQLite và uploads. | Diễn tập restart giữa lượt xử lý và khôi phục sang thư mục mới. Kiểm tra checksum file gốc, lịch sử và khả năng xuất lại cùng mã bản nháp. |
 | Đã chọn ERP và có môi trường thử của ERP | Chốt ánh xạ nhà cung cấp, thuế và dòng hàng. Lưu yêu cầu xuất trong cùng giao dịch với thay đổi trạng thái (outbox), dùng khóa chống trùng, đối soát khi chưa rõ phía ERP đã tạo bản nháp hay chưa. | Mô phỏng ERP nhận yêu cầu nhưng phản hồi bị mất. Gửi lại chỉ tạo một bản nháp và truy được mã ERP từ chứng từ nguồn. |
 | Khách hàng dùng VND hoặc có nhiều mức thuế | Lấy bộ mẫu đại diện, thống nhất quy tắc làm tròn và nhãn chuẩn cùng người phụ trách nghiệp vụ. Mở rộng schema, validator, UI, bộ chấm và ánh xạ ERP trong cùng đợt. | Ca VND và các tình huống thuế đã thống nhất đều có gold và test riêng. Bộ USD tiếp tục đạt hồi quy. |
-
-**Việc đầu tiên có thể giao ngay:** đưa ca `demo-007` vào Playwright và CI với cơ sở dữ liệu tạm, sau đó sửa hợp đồng xác nhận duyệt qua API. Hai việc này tạo được mốc nghiệm thu đầu tiên ngay cả khi chưa có khóa Gemini.

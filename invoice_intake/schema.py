@@ -77,7 +77,7 @@ class ApproveRequest(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
 
     expected_revision: StrictInt
-    confirmed: StrictBool = True
+    confirmed: StrictBool
     reason: StrictStr | None = None
     actor: StrictStr = "reviewer"
 

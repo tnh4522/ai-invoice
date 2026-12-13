@@ -124,7 +124,7 @@ class TestStoreAndWorkflow(unittest.TestCase):
         self.assertEqual(doc["blocking_error_count"], 1)
 
         with self.assertRaises(StoreError) as ctx_block:
-            self.store.approve_document(doc["id"], expected_revision=doc["revision"])
+            self.store.approve_document(doc["id"], expected_revision=doc["revision"], confirmed=True)
         self.assertEqual(ctx_block.exception.code, "validation_blocking_errors")
 
         fixed = make_extraction(total="274.00")
@@ -142,6 +142,31 @@ class TestStoreAndWorkflow(unittest.TestCase):
         self.assertEqual(last_audit["reason"], "Đối chiếu total trên trang 1")
         self.assertEqual(last_audit["before"]["total"], "275.00")
         self.assertEqual(last_audit["after"]["total"], "274.00")
+
+    def test_wrong_ai_evidence_page_can_be_corrected_before_approval(self) -> None:
+        data = make_extraction()
+        data.evidence[0].page = 2
+        doc = self._upload_and_extract(data=data)
+        self.assertEqual(doc["issues"][0]["code"], "evidence_page_out_of_bounds")
+        with self.assertRaises(StoreError) as blocked:
+            self.store.approve_document(doc["id"], expected_revision=doc["revision"], confirmed=True)
+        self.assertEqual(blocked.exception.code, "validation_blocking_errors")
+
+        fixed = self.store.save_review(
+            doc["id"],
+            expected_revision=doc["revision"],
+            reason="Đối chiếu trang 1",
+            data=make_extraction(),
+        )
+        self.assertEqual(fixed["blocking_error_count"], 0)
+        self.assertEqual(fixed["original_data"]["evidence"][0]["page"], 2)
+        self.assertEqual(fixed["current_data"]["evidence"][0]["page"], 1)
+        with self.assertRaises(TypeError):
+            self.store.approve_document(doc["id"], expected_revision=fixed["revision"])
+        approved = self.store.approve_document(
+            doc["id"], expected_revision=fixed["revision"], confirmed=True
+        )
+        self.assertEqual(approved["status"], "approved")
 
     def test_optimistic_concurrency_conflict_under_parallel_reviews(self) -> None:
         doc = self._upload_and_extract()
@@ -210,7 +235,7 @@ class TestStoreAndWorkflow(unittest.TestCase):
 
     def test_layer2_business_key_reservation_blocks_second_approve(self) -> None:
         doc1 = self._upload_and_extract(raw=b"%PDF-1.4 file A", filename="a.pdf")
-        approved1 = self.store.approve_document(doc1["id"], expected_revision=doc1["revision"])
+        approved1 = self.store.approve_document(doc1["id"], expected_revision=doc1["revision"], confirmed=True)
         self.assertEqual(approved1["status"], "approved")
 
         # Different bytes/SHA-256, different total, SAME business key
@@ -234,13 +259,13 @@ class TestStoreAndWorkflow(unittest.TestCase):
             ),
         )
         with self.assertRaises(StoreError) as ctx:
-            self.store.approve_document(doc2["id"], expected_revision=doc2["revision"])
+            self.store.approve_document(doc2["id"], expected_revision=doc2["revision"], confirmed=True)
         self.assertEqual(ctx.exception.code, "duplicate_business_key")
         self.assertEqual(ctx.exception.extra["conflicting_document_id"], doc1["id"])
 
     def test_export_idempotent_replay_even_with_pre_export_revision(self) -> None:
         doc = self._upload_and_extract()
-        approved = self.store.approve_document(doc["id"], expected_revision=doc["revision"])
+        approved = self.store.approve_document(doc["id"], expected_revision=doc["revision"], confirmed=True)
         approved_rev = approved["revision"]
 
         exported_doc, draft1, replayed1 = self.store.export_document(
@@ -260,7 +285,7 @@ class TestStoreAndWorkflow(unittest.TestCase):
 
     def test_export_rolls_back_completely_if_audit_insert_fails(self) -> None:
         doc = self._upload_and_extract()
-        approved = self.store.approve_document(doc["id"], expected_revision=doc["revision"])
+        approved = self.store.approve_document(doc["id"], expected_revision=doc["revision"], confirmed=True)
 
         original_insert = self.store._insert_audit_log
 
@@ -306,7 +331,7 @@ class TestStoreAndWorkflow(unittest.TestCase):
 
         # Cannot reject after approved
         doc2 = self._upload_and_extract(raw=b"%PDF-approved", filename="ok.pdf")
-        app2 = self.store.approve_document(doc2["id"], expected_revision=doc2["revision"])
+        app2 = self.store.approve_document(doc2["id"], expected_revision=doc2["revision"], confirmed=True)
         with self.assertRaises(StoreError) as ctx2:
             self.store.reject_document(
                 doc2["id"], expected_revision=app2["revision"], reason="Late reject"

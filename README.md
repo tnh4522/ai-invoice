@@ -57,6 +57,20 @@ $env:GEMINI_MODEL = "your-compatible-gemini-model"
 
 Xem thêm `.env.example`.
 
+## Duyệt và chỉnh sửa
+
+Trong mục **Trích dẫn từ chứng từ gốc**, chỉnh số trang theo bản gốc, nhập lý do và chọn **Lưu chỉnh sửa**. Mỗi số trang phải là số nguyên từ 1 đến số trang của chứng từ. Lịch sử Audit ghi giá trị trước và sau khi sửa. Sau khi lưu, cần xác nhận lại việc đối chiếu trước khi duyệt.
+
+Nếu hai người lưu cùng một phiên bản, người lưu sau có thể xem các giá trị khác nhau, chọn phần muốn giữ và áp dụng vào biểu mẫu để kiểm tra trước khi lưu lại. Dòng hàng và trích dẫn được chọn theo từng danh sách. Khi đổi chứng từ, chọn **Hủy** trong hộp thoại bỏ chỉnh sửa để tiếp tục làm việc trên bản đang nhập.
+
+API `POST /api/documents/{id}/approve` yêu cầu `expected_revision` hiện hành và `confirmed` là boolean. Ví dụ sau dùng phiên bản 4.
+
+```json
+{"expected_revision": 4, "confirmed": true}
+```
+
+Thiếu `confirmed` hoặc sai kiểu trả HTTP 422. Giá trị `false` trả HTTP 400 với mã `confirmation_required`. Khi đã xác nhận mà chứng từ còn lỗi chặn, API trả HTTP 409.
+
 ## Kiểm thử và Đánh giá
 
 ### Kiểm thử offline và trên trình duyệt
@@ -75,7 +89,7 @@ Trên macOS/Linux, dùng `.venv/bin/python` thay cho `.\.venv\Scripts\python.exe
 
 Để chạy riêng ca chênh lệch 0,01 USD, dùng `.\.venv\Scripts\python.exe tests/run_e2e.py demo-007.spec.js`. Mỗi lần chạy, script khởi động FastAPI trên cổng localhost riêng, dùng provider `fixture`, SQLite và uploads trong thư mục tạm, rồi dọn dữ liệu khi kết thúc. Ca này kiểm tra cả lý do chỉnh sửa, tổng tiền AI gốc, mã bản nháp sau hai lần xuất và tải lại cùng nội dung dưới tên khác.
 
-Ba ca còn lại kiểm tra hóa đơn PNG `demo-001`, trường hợp nhầm nhà cung cấp `demo-011` và báo cáo fixture. Mở kết quả cục bộ bằng `npx playwright show-report`. [GitHub Actions](.github/workflows/ci.yml) chạy các bước kiểm tra khi push hoặc mở pull request. Mỗi lượt chạy lưu báo cáo Playwright theo commit trong 14 ngày, kèm ảnh và trace cho ca thất bại.
+Các ca còn lại kiểm tra hóa đơn PNG `demo-001`, trường hợp nhầm nhà cung cấp `demo-011`, báo cáo fixture, sửa trang trích dẫn và xung đột khi lưu từ hai tab. Mở kết quả cục bộ bằng `npx playwright show-report`. [GitHub Actions](.github/workflows/ci.yml) chạy các bước kiểm tra khi push hoặc mở pull request. Mỗi lượt chạy lưu báo cáo Playwright theo commit trong 14 ngày, kèm ảnh và trace cho ca thất bại.
 
 ### Chấm điểm trích xuất
 

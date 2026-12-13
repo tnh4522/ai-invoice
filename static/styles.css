@@ -502,6 +502,7 @@ body {
 }
 
 .reason-box input,
+.evidence-list input,
 .form-grid input,
 .line-items-table input,
 .panel-header select,
@@ -582,9 +583,45 @@ body {
 
 .evidence-list {
   margin: 0;
-  padding-left: 18px;
+  padding: 0;
   font-size: 0.82rem;
   color: var(--muted);
+}
+
+.evidence-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.evidence-list input {
+  width: 4rem;
+}
+
+.evidence-list input:invalid {
+  border-color: var(--danger);
+  background: var(--error-bg);
+}
+
+#review-conflict {
+  width: min(900px, 94vw);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+#review-conflict::backdrop {
+  background: rgb(15 23 42 / 45%);
+}
+
+#conflict-fields td {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 320px;
 }
 
 .inspector-panel {

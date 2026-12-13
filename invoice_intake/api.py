@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import time
 from typing import Any
 
 from fastapi import Body, FastAPI, File, Request, UploadFile
@@ -17,7 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 import pymupdf
 
-from .provider import ExtractionProvider, FixtureProvider, GeminiProvider, PROMPT_VERSION
+from .provider import ExtractionProvider, ExtractionResult, FixtureProvider, GeminiProvider, PROMPT_VERSION
 from .schema import (
     ApproveRequest,
     ExtractRequest,
@@ -256,18 +257,16 @@ def create_app(
         path = Path(info["storage_path"])
         if not path.exists():
             raise StoreError(404, "stored_file_missing", "File gốc không tồn tại trên đĩa.")
-        safe_name = Path(info["filename"]).name.replace('"', "")
         return FileResponse(
             path=path,
             media_type=info["mime_type"],
-            headers={
-                "Content-Disposition": f'inline; filename="{safe_name}"',
-                "X-Content-Type-Options": "nosniff",
-            },
+            filename=Path(info["filename"]).name,
+            content_disposition_type="inline",
+            headers={"X-Content-Type-Options": "nosniff"},
         )
 
     @app.post("/api/documents/{document_id}/extract")
-    async def extract_document(
+    def extract_document(
         document_id: str,
         payload: ExtractRequest | None = Body(default=None),
     ) -> dict[str, Any]:
@@ -295,14 +294,38 @@ def create_app(
             prompt_version=PROMPT_VERSION,
             actor=req.actor,
         )
-        file_bytes = Path(doc_meta["storage_path"]).read_bytes()
-        result = provider.extract(
-            file_bytes=file_bytes,
-            mime_type=doc_meta["mime_type"],
-            filename=doc_meta["filename"],
-            sha256=doc_meta["sha256"],
-            model_override=req.model,
-        )
+        # Complete the claimed attempt even when the file or provider fails unexpectedly.
+        started = time.monotonic()
+
+        def failure(code: str, message: str, attempts: int) -> ExtractionResult:
+            return ExtractionResult(
+                ok=False,
+                provider=provider_name,
+                model=configured_model,
+                prompt_version=PROMPT_VERSION,
+                data=None,
+                raw_response=None,
+                attempts=attempts,
+                latency_ms=int((time.monotonic() - started) * 1000),
+                error_code=code,
+                error_message=message,
+            )
+
+        try:
+            file_bytes = Path(doc_meta["storage_path"]).read_bytes()
+        except OSError:
+            result = failure("file_read_failed", "Không đọc được tệp gốc. Kiểm tra tệp trước khi thử lại.", 0)
+        else:
+            try:
+                result = provider.extract(
+                    file_bytes=file_bytes,
+                    mime_type=doc_meta["mime_type"],
+                    filename=doc_meta["filename"],
+                    sha256=doc_meta["sha256"],
+                    model_override=req.model,
+                )
+            except Exception:
+                result = failure("provider_exception", "Dịch vụ trích xuất gặp lỗi ngoài dự kiến.", 1)
         updated_doc, discarded = store.finalize_extraction(
             document_id,
             attempt_token=attempt_token,

@@ -328,7 +328,7 @@ class TestEdgeCases(unittest.TestCase):
                 ),
             )
             if idx == 0:
-                store.approve_document(doc["id"], expected_revision=doc["revision"])
+                store.approve_document(doc["id"], expected_revision=doc["revision"], confirmed=True)
             else:
                 fetched = store.get_document(doc["id"])
                 self.assertIn("duplicate_business_key", {i["code"] for i in fetched["issues"]})
