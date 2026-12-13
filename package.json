@@ -1,0 +1,11 @@
+{
+  "name": "ai-invoice-intake-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:e2e": "python tests/run_e2e.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

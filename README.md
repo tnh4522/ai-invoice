@@ -21,16 +21,18 @@ Bản demo chạy cục bộ tiếp nhận hóa đơn mua hàng (PDF, PNG, JPEG)
 - `invoice_intake/dataset.py` — Trình sinh 60 chứng từ giả lập (`dataset/`) và 3 mẫu demo (`demo/`).
 - `invoice_intake/run_batch.py` — Chạy trích xuất batch độc lập với UI (không ghi đè file cũ).
 - `invoice_intake/evaluate.py` — Bộ chấm điểm raw predictions với gold labels (không loại lỗi khỏi mẫu số).
-- `tests/` — Bộ kiểm thử offline (`unittest` + `FastAPI TestClient` + `httpx.MockTransport`).
+- `tests/` — Kiểm thử Python với `unittest`, `FastAPI TestClient` và `httpx.MockTransport`. Các ca Playwright nằm trong `tests/e2e/`.
 - `reports/` — Báo cáo đánh giá và `reports/verification.json`.
 
 ## Cài đặt và chạy cục bộ
+
+Môi trường tham chiếu dùng Python 3.14.5. Bộ kiểm thử trình duyệt dùng Node.js 24 và npm. Các phiên bản thư viện Python và Playwright được cố định trong [constraints.txt](constraints.txt) và [package-lock.json](package-lock.json).
 
 ### Windows PowerShell
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -c constraints.txt
 .\.venv\Scripts\python.exe -m invoice_intake
 ```
 
@@ -40,7 +42,7 @@ Mở trình duyệt tại `http://127.0.0.1:8000` (tài liệu API tương tác 
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements.txt -c constraints.txt
 .venv/bin/python -m invoice_intake
 ```
 
@@ -57,11 +59,25 @@ Xem thêm `.env.example`.
 
 ## Kiểm thử và Đánh giá
 
-Chạy toàn bộ unit & integration tests offline:
+### Kiểm thử offline và trên trình duyệt
+
+Từ thư mục gốc, sau bước cài Python ở trên, chạy các lệnh sau trong PowerShell.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+node --check static/app.js
+npm ci
+npx playwright install chromium
+.\.venv\Scripts\python.exe tests/run_e2e.py
 ```
+
+Trên macOS/Linux, dùng `.venv/bin/python` thay cho `.\.venv\Scripts\python.exe`. Trên Ubuntu mới, dùng `npx playwright install --with-deps chromium` để cài cả thư viện hệ thống.
+
+Để chạy riêng ca chênh lệch 0,01 USD, dùng `.\.venv\Scripts\python.exe tests/run_e2e.py demo-007.spec.js`. Mỗi lần chạy, script khởi động FastAPI trên cổng localhost riêng, dùng provider `fixture`, SQLite và uploads trong thư mục tạm, rồi dọn dữ liệu khi kết thúc. Ca này kiểm tra cả lý do chỉnh sửa, tổng tiền AI gốc, mã bản nháp sau hai lần xuất và tải lại cùng nội dung dưới tên khác.
+
+Ba ca còn lại kiểm tra hóa đơn PNG `demo-001`, trường hợp nhầm nhà cung cấp `demo-011` và báo cáo fixture. Mở kết quả cục bộ bằng `npx playwright show-report`. [GitHub Actions](.github/workflows/ci.yml) chạy các bước kiểm tra khi push hoặc mở pull request. Mỗi lượt chạy lưu báo cáo Playwright theo commit trong 14 ngày, kèm ảnh và trace cho ca thất bại.
+
+### Chấm điểm trích xuất
 
 Chạy batch mô phỏng và chấm điểm trên tập `test` (15 tài liệu layout `receipt`):
 

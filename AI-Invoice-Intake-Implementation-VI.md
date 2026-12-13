@@ -71,7 +71,7 @@ flowchart TD
 
 | Thành phần | Lựa chọn | Vai trò |
 |---|---|---|
-| Backend | Python 3.12 + FastAPI | Nhận file và cung cấp API |
+| Backend | Python 3.14.5 + FastAPI | Nhận file và cung cấp API |
 | Schema | Pydantic strict | Từ chối sai kiểu và field ngoài hợp đồng |
 | Tính tiền | Decimal | Kiểm tra số tiền với quy tắc làm tròn rõ ràng |
 | Cơ sở dữ liệu | SQLite | Chạy ngay, lưu workflow và lịch sử |
@@ -421,8 +421,8 @@ Chưa có kết quả accuracy Gemini, tốc độ Gemini hoặc chi phí thực
 ### Windows PowerShell
 
 ~~~powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -c constraints.txt
 .\.venv\Scripts\python.exe -m invoice_intake
 ~~~
 
@@ -433,7 +433,7 @@ mục dự án vừa giải nén. Giữ terminal chạy khi sử dụng giao di�
 
 ~~~bash
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements.txt -c constraints.txt
 .venv/bin/python -m invoice_intake
 ~~~
 
@@ -554,18 +554,16 @@ xếp hạng nhu cầu thị trường cập nhật.
 
 ## 17. Kiểm chứng và giới hạn của starter
 
-- 66 kiểm thử offline về schema/tiền, provider HTTP mock, scorer và workflow
-  đã chạy thành công trong môi trường chuẩn bị.
+- 68 kiểm thử offline về schema, số tiền, provider HTTP mock, scorer và workflow đã đạt trên Windows với Python 3.14.5 và các phiên bản trong `constraints.txt`.
 - 60 gold records qua validator; 52 PDF và 8 PNG đọc được.
 - Batch fixture và evaluator đã chạy; lỗi cố ý được phản ánh trong báo cáo.
 - HTML, JavaScript, CSS được phục vụ qua FastAPI; JavaScript qua kiểm tra cú pháp.
-- Chưa kiểm thử hiển thị/tương tác bằng browser thật trong môi trường chuẩn bị
-  vì thiếu executable Chromium. Cần chạy kịch bản UI khi mở trên máy của bạn.
+- Đã chạy đạt 4 ca Playwright trên Chromium với dữ liệu tạm. Các ca bao phủ duyệt/xuất `demo-001`, sửa lệch tiền/xuất lại/tải trùng `demo-007`, sửa nhà cung cấp `demo-011` và xem báo cáo fixture. [Hướng dẫn chạy lại](README.md#kiểm-thử-offline-và-trên-trình-duyệt)
+- Workflow [Invoice checks](.github/workflows/ci.yml) cấu hình chạy unittest, kiểm tra cú pháp JS và bốn ca trình duyệt trên Ubuntu. Xem kết quả từng commit cùng báo cáo Playwright trong tab Actions của repository.
 - Chưa gọi Gemini thật; chưa có model accuracy/cost/latency thực tế.
 - Chưa tích hợp ERP bên ngoài hoặc triển khai public.
 
-Các báo cáo và hướng dẫn thể hiện đúng những ranh giới trên. File kiểm chứng
-chi tiết nằm trong reports/verification.json.
+Bản ghi kiểm chứng ban đầu nằm trong [reports/verification.json](reports/verification.json).
 
 ## Tài liệu kỹ thuật tham khảo
 
