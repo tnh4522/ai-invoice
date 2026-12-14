@@ -55,7 +55,7 @@ $env:GEMINI_API_KEY = "your-api-key"
 $env:GEMINI_MODEL = "your-compatible-gemini-model"
 ```
 
-Xem thêm `.env.example`.
+Riêng lệnh `run_batch --provider gemini` có thể đọc hai dòng `GEMINI_API_KEY=...` và `GEMINI_MODEL=...` từ `.env` tại thư mục gốc. Biến môi trường được ưu tiên. Với web app, đặt hai biến môi trường trước khi mở máy chủ. Xem [.env.example](.env.example).
 
 ## Duyệt và chỉnh sửa
 
@@ -100,13 +100,25 @@ Chạy batch mô phỏng và chấm điểm trên tập `test` (15 tài liệu l
 .\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions reports/my-fixture-predictions.json --split test --simulated --output reports/my-fixture-evaluation.json
 ```
 
-Khi đã cấu hình Gemini API, kiểm tra kết nối 1 file trước rồi mới chạy toàn split:
+### Đánh giá Gemini
+
+Dùng dự án đã xác nhận Free tier trong Google AI Studio. Gói của dự án quyết định chi phí khi gửi yêu cầu. Cờ giá của bộ chấm chỉ dùng để tính báo cáo sau khi chạy. [Gói dịch vụ](https://aistudio.google.com/docs/billing) · [Đơn giá theo model](https://aistudio.google.com/docs/pricing)
+
+Chạy từng bước trong PowerShell. Lệnh đầu gửi một ảnh giả lập `dev-001.png`. Kiểm tra `schema_ok`, `business_valid`, model trả về và `errors` trước khi chạy cả bộ dev. Lưu dự đoán thô trong `data/benchmark/` và báo cáo đánh giá trong `reports/` để xem ở tab **Báo cáo đánh giá**.
 
 ```powershell
-.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --limit 1 --output reports/live-connection-check.json
-.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --output reports/live-dev-v1.json
-.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split test --output reports/live-test-v1.json
-.\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions reports/live-test-v1.json --split test --output reports/live-test-v1-evaluation.json
+.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --limit 1 --output data/benchmark/check.json
+.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --output data/benchmark/dev-a.json
+.\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions data/benchmark/dev-a.json --split dev --rates-usd-per-million 0 0 0 --output reports/dev-a-evaluation.json
 ```
 
-> Lưu ý: `run_batch` và `evaluate` từ chối ghi đè file báo cáo đã tồn tại. Luôn đặt tên run mới để giữ lịch sử.
+Nếu gặp hạn mức ngày, batch dừng và lưu phần đã chạy. Khi hạn mức được cấp lại, dùng `--resume-from` với tệp dự đoán gần nhất và tên đầu ra mới. Ví dụ tiếp tục sau `dev-a.json` rồi chấm tệp tích lũy một lần.
+
+```powershell
+.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --resume-from data/benchmark/dev-a.json --output data/benchmark/dev-b.json
+.\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions data/benchmark/dev-b.json --split dev --rates-usd-per-million 0 0 0 --output reports/dev-b-evaluation.json
+```
+
+Lệnh kiểm tra phiên bản dataset, SHA-256 từng tệp, model yêu cầu, prompt và schema. Dự đoán đã xử lý được giữ nguyên. Chứng từ cuối bị gián đoạn bởi HTTP 401, 403, 404 hoặc 429 được thử lại, cộng dồn số lần gọi và thời gian xử lý. Mỗi tệp đầu ra có tên riêng. Các báo cáo tạm vẫn tính mẫu số đủ 45 chứng từ dev. Sau khi hoàn tất dev và chốt cấu hình, đổi sang `--split test` với tên tệp riêng cho 15 chứng từ giữ lại.
+
+Ba đơn giá theo thứ tự là đầu vào chưa cache, đầu ra gồm token suy luận và đầu vào từ cache, tính bằng USD trên một triệu token. Với Free tier, ba giá trị bằng 0. Báo cáo ghi số lần thiếu thống kê token. Khi có đơn giá khác 0 và thiếu thống kê, chi phí ước tính để trống. Chỉ truyền `--billed-usd` nếu đã đối soát được tổng tiền cho đúng lượt chạy, kể cả lần thử lại. Chi phí trung bình chia cho số chứng từ đã gửi. [Mô tả usageMetadata](https://aistudio.google.com/api-reference/generate-content)

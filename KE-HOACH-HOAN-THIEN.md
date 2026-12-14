@@ -47,6 +47,29 @@ Thêm một ca hồi quy ngay khi sửa màn hình đối chiếu. API hiện gh
 
 ### Chặng 3 — Đo chất lượng trích xuất và chi phí
 
+**Tiến độ ngày 14/12/2026.** Đã chạy Gemini thật trên chứng từ giả lập bằng `gemini-4-hydrogen`, prompt `invoice-extraction-v1.0` và dataset `synthetic-v1.0`. Lần thử kết nối riêng trên `dev-001.png` đúng 11 trường đầu hóa đơn và 10 ô dòng hàng, dùng 3.386 token trong 6,46 giây. Số liệu dưới đây tính riêng cho hai đợt chạy dev. [Báo cáo tích lũy](reports/gemini-dev-v1-part2-evaluation.json)
+
+| Chỉ số | Kết quả tạm thời |
+|---|---|
+| Tiến độ trên 45 tệp dev | 31 có dữ liệu đúng schema, 1 bị giới hạn tại `dev-032`, 13 chưa gửi. Tập test 15 tệp vẫn dành cho phiên bản đã chốt. |
+| Trên 31 kết quả | 31 đúng cả 11 trường đầu hóa đơn. 30 đúng toàn bộ trường được chấm. 454/460 ô dòng hàng đúng. |
+| Phân bố theo bố cục | Đúng toàn bộ trên 14/15 classic, 15/15 banded và 1/1 compact đã nhận kết quả. Còn 14 compact cần đo. |
+| Kiểm tra nghiệp vụ | Chặn đúng `dev-010`. Trong 30 hóa đơn qua kiểm tra, cả 30 khớp đáp án ở các trường được chấm. Độ chính xác của câu trích dẫn nằm ngoài phép đo. |
+| Độ trễ của 32 tệp đã gửi | p50 là 7,422 giây và p95 là 71,198 giây. Cộng thời gian thử lại trên từng tệp, loại thời gian chờ cấp lại hạn mức giữa hai đợt. |
+| Mức dùng | 42 lần gọi gồm 10 lần thử lại. Ghi nhận được 66.152 token đầu vào, 21.923 token trả lời và 16.300 token suy luận. Có 11 lần gọi thiếu thống kê token đầy đủ. |
+| Chi phí | Ước tính 0 USD trên dự án Free tier. Chưa có số liệu đối soát từ hệ thống thanh toán. [Bảng giá Gemini](https://aistudio.google.com/docs/pricing#gemini-4-hydrogen) |
+
+**Đối chiếu lỗi.** Trên [PDF dev-010](dataset/dev/dev-010.pdf), Gemini làm sai phần cuối mô tả dòng đầu và bỏ dòng “Stainless Cable Ties Pack” trị giá 270,00 USD. Dù tổng thanh toán 351,19 USD đúng, tổng dòng nhận được chỉ là 43,60 USD so với tạm tính 313,60 USD. Quy tắc `subtotal_mismatch` đã chặn duyệt. Sau khi đủ 45 tệp, thử yêu cầu mô hình kiểm lại số dòng theo thứ tự in và đối chiếu các mô tả trên dev trước khi quyết định đổi prompt.
+
+**Điểm tiếp tục.** Google báo HTTP 429 do giới hạn 20 yêu cầu/ngày của dự án cho model này. Có thể tiếp tục từ `dev-032` sau khi hạn mức được đặt lại, dự kiến khoảng 15 giờ ngày 15/12/2026 theo giờ Việt Nam. [Quy tắc hạn mức Gemini](https://aistudio.google.com/docs/rate-limits)
+
+```powershell
+.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --resume-from data/benchmark/dev-v1-part2.json --output data/benchmark/dev-v1-part3.json
+.\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions data/benchmark/dev-v1-part3.json --split dev --rates-usd-per-million 0 0 0 --output reports/gemini-dev-v1-part3-evaluation.json
+```
+
+#### Các bước nghiệm thu
+
 1. **Điều kiện chạy.** Người phụ trách cung cấp model, API key và ngân sách thử. Dùng một file dev giả lập để kiểm tra từ đầu vào tới validator. Ghi model thực tế, mã commit, hash nội dung prompt/schema và phiên bản dataset cho mỗi lượt. Đối chiếu SHA-256 của file với manifest trước khi chạy. Nếu chưa có quyền API, tiếp tục các việc offline và ghi trạng thái benchmark là chờ đo.
 2. **Vòng phát triển.** Chạy [batch](invoice_intake/run_batch.py) trên 45 file dev và chấm bằng [evaluator](invoice_intake/evaluate.py). Mở file gốc đối chiếu các lỗi nhà cung cấp, số hóa đơn, tổng tiền, dòng thiếu/thừa và trường bị điền dù nguồn để trống. Chọn nhóm lỗi có ảnh hưởng lớn nhất để sửa, chạy lại dev và lưu từng kết quả bằng tên riêng.
 3. **Đánh giá phiên bản đã chốt.** Cố định model, prompt và schema rồi chạy 15 file test. Ghi tử số/mẫu số, tỷ lệ đúng các trường trọng yếu và toàn bộ chứng từ, độ chính xác ô dòng hàng, số lỗi API/schema, độ trễ p50/p95, số lần gọi và token. Tính chi phí trên mỗi chứng từ từ chi phí quan sát được của cả lượt chạy, kể cả lượt thử lại. Ghi rõ khoản nào chưa có dữ liệu thanh toán.

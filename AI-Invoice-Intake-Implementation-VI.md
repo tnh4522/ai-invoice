@@ -278,14 +278,15 @@ Mô hình không được cung cấp tool để approve, ghi ERP hoặc thanh to
 ghi dữ liệu luôn là hành động ứng dụng sau thao tác duyệt.
 
 Adapter xử lý tối đa 3 attempt cho timeout/transport/429 và một số 5xx, với
-backoff ngắn. HTTP 400 không tự thử lại. Kết quả bị cắt do MAX_TOKENS, bị chặn,
+backoff ngắn. Nếu Google báo đã hết hạn mức ngày, batch lưu kết quả và dừng
+ngay. HTTP 400 không tự thử lại. Kết quả bị cắt do MAX_TOKENS, bị chặn,
 JSON không hợp lệ hoặc response sai cấu trúc trở thành lỗi có lưu metadata.
 Không mặc nhiên chuyển sang fixture khi Gemini lỗi.
 
-Lưu model version, prompt version, raw response, usageMetadata, số attempt và
-latency. Input/output token ở cột chính chỉ phản ánh response thành công cuối;
-usageMetadata còn có thể chứa token cache/thinking [7]. Chưa thể coi đó là tổng
-tiền phải trả, vì request lỗi hoặc thử lại có thể phát sinh chi phí.
+Batch lưu phiên bản model, mã commit, hash prompt/schema, số lần gọi và độ trễ.
+Tổng token có tính lượt thử lại nếu có usageMetadata. Phần đầu vào cache nằm
+trong tổng đầu vào. Phần suy luận được cộng với token trả lời khi tính chi phí.
+Trường `attempts_without_full_usage` đếm số lần thiếu dữ liệu để đối soát. [7]
 
 Giá theo model cần lấy tại thời điểm chạy. Chỉ tính ước lượng khi đã biết đơn
 giá và loại token tương ứng, rồi đối chiếu billing:
@@ -295,9 +296,8 @@ giá và loại token tương ứng, rồi đối chiếu billing:
 chi phí / hóa đơn = tổng chi phí của cả lượt thử / số hóa đơn đầu vào
 ~~~
 
-Chế độ Gemini chưa được gọi thực tế trong quá trình tạo starter. Adapter đã
-được kiểm tra với HTTP mock; tương thích model thật và chất lượng tài liệu thật
-là phần bạn cần đo tiếp bằng tài khoản của mình.
+Đã xác nhận kết nối bằng `gemini-4-hydrogen` trên ảnh giả lập `dev-001.png`.
+Lượt đầu trích xuất đúng 11 trường đầu hóa đơn và 10 ô dòng hàng trong 6,46 giây.
 
 ## 9. Giao diện duyệt và API
 
@@ -447,20 +447,9 @@ python -m invoice_intake.run_batch --provider fixture --split test --output repo
 python -m invoice_intake.evaluate --predictions reports/my-fixture-predictions.json --split test --simulated --output reports/my-fixture-evaluation.json
 ~~~
 
-Muốn gọi Gemini, cấu hình environment như README, chọn model hỗ trợ PDF/ảnh
-và structured output. Bắt đầu bằng một file dev với --limit 1 để kiểm tra kết
-nối; lần benchmark cuối phải chạy đủ split.
-
-~~~bash
-python -m invoice_intake.run_batch --provider gemini --split dev --limit 1 --output reports/live-connection-check.json
-python -m invoice_intake.run_batch --provider gemini --split dev --output reports/live-dev-v1.json
-python -m invoice_intake.run_batch --provider gemini --split test --output reports/live-test-v1.json
-python -m invoice_intake.evaluate --predictions reports/live-test-v1.json --split test --output reports/live-test-v1-evaluation.json
-~~~
-
-Batch không ghi đè file cũ. Đổi tên run để lưu lịch sử. Lần chạy giới hạn một
-file không phải benchmark hoàn chỉnh; scorer trên toàn split sẽ tính phần
-chưa chạy là thiếu output.
+Xem [hướng dẫn đánh giá Gemini](README.md#đánh-giá-gemini) để thử một file,
+chạy tập dev, tiếp tục khi hạn mức được cấp lại và chấm với đơn giá theo gói.
+Bộ chấm giữ toàn bộ split trong mẫu số, kể cả các tệp chưa chạy.
 
 ## 13. Kịch bản demo 4–5 phút
 
@@ -554,13 +543,13 @@ xếp hạng nhu cầu thị trường cập nhật.
 
 ## 17. Kiểm chứng và giới hạn của starter
 
-- 73 kiểm thử offline về schema, số tiền, provider HTTP mock, scorer và workflow đã đạt trên Windows với Python 3.14.5 và các phiên bản trong `constraints.txt`.
+- 78 kiểm thử offline về schema, số tiền, provider HTTP mock, scorer và workflow đã đạt trên Windows với Python 3.14.5 và các phiên bản trong `constraints.txt`.
 - 60 gold records qua validator; 52 PDF và 8 PNG đọc được.
 - Batch fixture và evaluator đã chạy; lỗi cố ý được phản ánh trong báo cáo.
 - HTML, JavaScript, CSS được phục vụ qua FastAPI; JavaScript qua kiểm tra cú pháp.
-- Đã chạy đạt 6 ca Playwright trên Chromium với dữ liệu tạm. Các ca bao phủ duyệt/xuất `demo-001`, sửa lệch tiền/xuất lại/tải trùng `demo-007`, sửa nhà cung cấp `demo-011`, xem báo cáo fixture, sửa trang trích dẫn và đối chiếu bản sửa từ hai tab. [Hướng dẫn chạy lại](README.md#kiểm-thử-offline-và-trên-trình-duyệt)
+- Đã chạy đạt 7 ca Playwright trên Chromium với dữ liệu tạm. Các ca bao phủ duyệt/xuất `demo-001`, sửa lệch tiền/xuất lại/tải trùng `demo-007`, sửa nhà cung cấp `demo-011`, xem báo cáo fixture và Gemini, sửa trang trích dẫn và đối chiếu bản sửa từ hai tab. [Hướng dẫn chạy lại](README.md#kiểm-thử-offline-và-trên-trình-duyệt)
 - Workflow [Invoice checks](.github/workflows/ci.yml) cấu hình chạy unittest, kiểm tra cú pháp JS và các ca trình duyệt trên Ubuntu. Xem kết quả từng commit cùng báo cáo Playwright trong tab Actions của repository.
-- Chưa gọi Gemini thật; chưa có model accuracy/cost/latency thực tế.
+- Đã chạy Gemini trên dữ liệu giả lập. Lượt đo trên tập dev vẫn đang tiến hành trong hạn mức Free tier.
 - Chưa tích hợp ERP bên ngoài hoặc triển khai public.
 
 Bản ghi kiểm chứng ban đầu nằm trong [reports/verification.json](reports/verification.json).

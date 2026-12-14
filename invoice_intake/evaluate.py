@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 import json
 import math
 from pathlib import Path
@@ -13,6 +15,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from .schema import InvoiceExtraction
+from .usage import cost_summary, summarize_usage
 from .validation import (
     parse_strict_iso_date,
     parse_strict_money,
@@ -132,6 +135,8 @@ def evaluate_predictions(
     manifest_path: Path | str | None = None,
     output_path: Path | str | None = None,
     root_dir: Path | str | None = None,
+    rates_usd_per_million: tuple[Decimal, Decimal, Decimal] | None = None,
+    billed_usd: Decimal | None = None,
 ) -> dict[str, Any]:
     """Evaluate raw batch predictions against all gold records in the split."""
     root = Path(root_dir) if root_dir else Path(__file__).resolve().parent.parent
@@ -151,7 +156,25 @@ def evaluate_predictions(
 
     pred_payload = json.loads(pred_file.read_text(encoding="utf-8"))
     run_meta = pred_payload.get("run_metadata", {})
-    pred_by_id = {p["doc_id"]: p for p in pred_payload.get("predictions", []) if "doc_id" in p}
+    if run_meta.get("dataset_version") and run_meta["dataset_version"] != manifest.get("dataset_version"):
+        raise ValueError("Phiên bản dataset của lượt chạy khác manifest.")
+    if split != "all" and run_meta.get("split") not in (None, "all", split):
+        raise ValueError("Split đã chọn khác split của lượt chạy.")
+    pred_by_id = {}
+    for prediction in pred_payload.get("predictions", []):
+        doc_id = prediction["doc_id"]
+        if doc_id in pred_by_id:
+            raise ValueError(f"Trùng dự đoán cho {doc_id}.")
+        pred_by_id[doc_id] = prediction
+
+    is_simulated = bool(simulated or run_meta.get("simulated") or run_meta.get("provider") == "fixture")
+    matched = [pred_by_id[d["doc_id"]] for d in split_docs if d["doc_id"] in pred_by_id]
+    if billed_usd is not None and len(matched) != len(pred_by_id):
+        raise ValueError("Chi phí đối soát phải bao gồm đúng các chứng từ của cả lượt chạy.")
+    if is_simulated and (rates_usd_per_million or billed_usd is not None):
+        raise ValueError("Dữ liệu mô phỏng không có chi phí Gemini.")
+    usage = summarize_usage(matched)
+    costs = None if is_simulated else cost_summary(usage, rates_usd_per_million, billed_usd)
 
     total_docs = len(split_docs)
     predicted_docs = 0
@@ -168,9 +191,8 @@ def evaluate_predictions(
     line_cells_total = 0
 
     latencies: list[int] = []
-    total_input_tokens = 0
-    total_output_tokens = 0
-    total_attempts = 0
+    error_counts = Counter(p["error_code"] for p in matched if p.get("error_code"))
+    undetected_errors: list[str] = []
     by_layout: dict[str, dict[str, int]] = {}
     per_document: list[dict[str, Any]] = []
 
@@ -193,20 +215,16 @@ def evaluate_predictions(
             business_valid = False
         else:
             predicted_docs += 1
+            if doc.get("sha256") and pred_entry.get("sha256") and doc["sha256"] != pred_entry["sha256"]:
+                raise ValueError(f"SHA-256 không khớp manifest cho {doc_id}.")
             if isinstance(pred_entry.get("latency_ms"), int):
                 latencies.append(pred_entry["latency_ms"])
-            if isinstance(pred_entry.get("input_tokens"), int):
-                total_input_tokens += pred_entry["input_tokens"]
-            if isinstance(pred_entry.get("output_tokens"), int):
-                total_output_tokens += pred_entry["output_tokens"]
-            if isinstance(pred_entry.get("attempts"), int):
-                total_attempts += pred_entry["attempts"]
 
             pred_obj = pred_entry.get("prediction")
             if isinstance(pred_obj, dict):
                 try:
                     InvoiceExtraction.model_validate(pred_obj)
-                    schema_valid = True
+                    schema_valid = pred_entry.get("ok", True) is True
                 except ValidationError:
                     schema_valid = False
             else:
@@ -245,6 +263,7 @@ def evaluate_predictions(
         max_rows = max(len(gold_lines), len(pred_lines))
         doc_line_cells_total = max_rows * len(LINE_CELL_FIELDS)
         doc_line_cells_correct = 0
+        incorrect_cells = []
 
         for idx in range(max_rows):
             has_gold = idx < len(gold_lines)
@@ -256,6 +275,8 @@ def evaluate_predictions(
                     ok, is_null_opp, is_halluc = _compare_field(cell, g_row[cell], p_row)
                     if ok:
                         doc_line_cells_correct += 1
+                    else:
+                        incorrect_cells.append(f"line_items[{idx}].{cell}")
                     if is_null_opp:
                         null_opportunities += 1
                     if is_halluc:
@@ -272,36 +293,58 @@ def evaluate_predictions(
         if all_scored_ok:
             all_scored_correct_count += 1
             layout_bucket["all_scored_correct"] += 1
+        elif business_valid:
+            undetected_errors.append(doc_id)
 
         per_document.append(
             {
                 "doc_id": doc_id,
                 "layout_id": layout_id,
                 "missing_prediction": pred_entry is None,
+                "error_code": pred_entry.get("error_code") if pred_entry else None,
+                "previous_errors": pred_entry.get("previous_errors", []) if pred_entry else [],
+                "attempts": pred_entry.get("attempts") if pred_entry else 0,
+                "latency_ms": pred_entry.get("latency_ms") if pred_entry else None,
+                "validation_errors": [
+                    issue["code"] for issue in (pred_entry or {}).get("issues", [])
+                    if issue.get("severity") == "error"
+                ],
                 "schema_valid": schema_valid,
                 "business_valid": business_valid,
                 "critical_header_all_correct": critical_ok,
                 "all_scored_fields_correct": all_scored_ok,
                 "incorrect_header_fields": [f for f, ok in doc_header_results.items() if not ok],
+                "incorrect_line_cells": incorrect_cells,
+                "missing_lines": max(len(gold_lines) - len(pred_lines), 0),
+                "extra_lines": max(len(pred_lines) - len(gold_lines), 0),
                 "line_cells_correct": doc_line_cells_correct,
                 "line_cells_total": doc_line_cells_total,
             }
         )
 
-    is_simulated = bool(simulated or run_meta.get("simulated"))
     report = {
         "evaluated_at": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
-        "predictions_file": str(pred_file),
+        "predictions_file": pred_file.relative_to(root).as_posix() if pred_file.is_relative_to(root) else str(pred_file),
+        "resume_from": run_meta.get("resume_from"),
+        "resumed_count": run_meta.get("resumed_count", 0),
+        "completed_at": run_meta.get("completed_at"),
+        "is_partial": missing_predictions > 0,
         "split": split,
         "is_simulated": is_simulated,
         "provider": run_meta.get("provider"),
         "model": run_meta.get("model"),
+        "models": run_meta.get("models"),
+        "requested_model": run_meta.get("requested_model"),
+        "git_commit": run_meta.get("git_commit"),
+        "source_modified": run_meta.get("source_modified"),
+        "prompt_sha256": run_meta.get("prompt_sha256"),
+        "schema_sha256": run_meta.get("schema_sha256"),
         "prompt_version": run_meta.get("prompt_version"),
         "dataset_version": manifest.get("dataset_version"),
         "disclaimer": (
             "Đây là kết quả đánh giá trên dữ liệu dự đoán mô phỏng (fixture), KHÔNG phản ánh độ chính xác của mô hình AI thật."
             if is_simulated
-            else "Đánh giá trên đầu ra thô chưa chỉnh sửa của mô hình; không loại bỏ lượt lỗi khỏi mẫu số."
+            else "Đánh giá đầu ra thô. Mẫu số gồm toàn bộ tập dữ liệu, kể cả tệp chưa chạy và lượt lỗi."
         ),
         "metrics": {
             "total_documents": total_docs,
@@ -348,11 +391,10 @@ def evaluate_predictions(
                 "p50": _percentile(latencies, 0.50),
                 "p95": _percentile(latencies, 0.95),
             },
-            "usage_totals": {
-                "input_tokens": total_input_tokens,
-                "output_tokens": total_output_tokens,
-                "total_attempts": total_attempts,
-            },
+            "usage_totals": usage,
+            "cost": costs,
+            "extraction_errors": dict(error_counts),
+            "business_valid_but_incorrect": undetected_errors,
         },
         "by_layout": by_layout,
         "per_document": per_document,
@@ -367,9 +409,17 @@ def evaluate_predictions(
                 f"File báo cáo '{out_file}' đã tồn tại. Đổi tên file để tránh ghi đè lịch sử đánh giá."
             )
         out_file.parent.mkdir(parents=True, exist_ok=True)
-        out_file.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        with out_file.open("x", encoding="utf-8") as out:
+            json.dump(report, out, indent=2, ensure_ascii=False)
 
     return report
+
+
+def _usd_amount(value: str) -> Decimal:
+    try:
+        return Decimal(value)
+    except InvalidOperation as exc:
+        raise argparse.ArgumentTypeError("Số tiền USD không hợp lệ.") from exc
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -379,6 +429,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--simulated", action="store_true")
     parser.add_argument("--manifest", type=str, default=None)
     parser.add_argument("--output", type=str, default=None)
+    parser.add_argument(
+        "--rates-usd-per-million", nargs=3, type=_usd_amount,
+        metavar=("INPUT", "OUTPUT", "CACHED_INPUT"),
+        help="Đơn giá USD cho một triệu token đầu vào, đầu ra kể cả suy luận và đầu vào từ cache.",
+    )
+    parser.add_argument("--billed-usd", type=_usd_amount, help="Tổng USD đối soát cho toàn bộ lượt chạy.")
     args = parser.parse_args(argv)
 
     try:
@@ -388,6 +444,8 @@ def main(argv: list[str] | None = None) -> int:
             simulated=args.simulated,
             manifest_path=args.manifest,
             output_path=args.output,
+            rates_usd_per_million=tuple(args.rates_usd_per_million) if args.rates_usd_per_million else None,
+            billed_usd=args.billed_usd,
         )
     except Exception as exc:
         print(f"Lỗi evaluate: {exc}", file=sys.stderr)
@@ -405,6 +463,11 @@ def main(argv: list[str] | None = None) -> int:
                 "all_scored_fields_correct": f"{m['all_scored_fields_correct']['count']}/{m['all_scored_fields_correct']['total']}",
                 "null_hallucinations": f"{m['null_hallucination']['hallucinations']}/{m['null_hallucination']['opportunities']}",
                 "line_cell_accuracy": m["line_cell_accuracy"]["accuracy"],
+                "extraction_errors": m["extraction_errors"],
+                "business_valid_but_incorrect": m["business_valid_but_incorrect"],
+                "latency_ms": m["latency_ms"],
+                "usage": m["usage_totals"],
+                "cost": m["cost"],
             },
             indent=2,
             ensure_ascii=False,

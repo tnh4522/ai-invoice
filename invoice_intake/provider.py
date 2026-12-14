@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import base64
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 from pathlib import Path
 import time
@@ -47,6 +47,8 @@ class ExtractionResult:
     usage_metadata: dict[str, Any] | None = None
     error_code: str | None = None
     error_message: str | None = None
+    retry_usage: tuple[dict[str, Any], ...] = ()
+    invalid_prediction: dict[str, Any] | None = None
 
 
 class ExtractionProvider(Protocol):
@@ -259,6 +261,17 @@ class FixtureProvider:
         return {"model": "fixture-sim-fallback", "prediction": prediction}
 
 
+def _daily_quota_exhausted(body: Any) -> bool:
+    error = body.get("error") if isinstance(body, dict) else None
+    if not isinstance(error, dict):
+        return False
+    return any(
+        "PerDay" in str(violation.get("quotaId", ""))
+        for detail in (error.get("details") or []) if isinstance(detail, dict)
+        for violation in (detail.get("violations") or []) if isinstance(violation, dict)
+    )
+
+
 class GeminiProvider:
     """Gemini Developer API REST adapter using HTTPS generateContent and structured JSON output."""
 
@@ -366,6 +379,7 @@ class GeminiProvider:
         last_error_code = "transport_error"
         last_error_message = "Không thể kết nối tới Gemini API."
         last_raw_response: str | None = None
+        retry_usage: list[dict[str, Any]] = []
 
         with httpx.Client(**client_kwargs) as client:
             for attempt in range(1, self.max_attempts + 1):
@@ -390,48 +404,48 @@ class GeminiProvider:
                         latency_ms=_elapsed_ms(start_ns),
                         error_code=last_error_code,
                         error_message=last_error_message,
+                        retry_usage=tuple(retry_usage),
                     )
+
+                if response.status_code == 200:
+                    result = self._parse_success_response(
+                        raw_text=response.text,
+                        configured_model=model,
+                        attempts=attempt,
+                        latency_ms=_elapsed_ms(start_ns),
+                    )
+                    return replace(result, retry_usage=tuple(retry_usage))
 
                 last_raw_response = response.text
+                try:
+                    body = response.json()
+                except ValueError:
+                    body = None
+                usage = body.get("usageMetadata") if isinstance(body, dict) else None
+                if not isinstance(usage, dict):
+                    usage = None
+                retryable = response.status_code >= 500 or (
+                    response.status_code == 429 and not _daily_quota_exhausted(body)
+                )
+                if retryable and attempt < self.max_attempts:
+                    if usage:
+                        retry_usage.append(usage)
+                    self.sleep_fn(self.backoff_seconds * (2 ** (attempt - 1)))
+                    continue
 
-                if response.status_code == 429 or response.status_code >= 500:
-                    last_error_code = f"http_{response.status_code}"
-                    last_error_message = f"Gemini API trả HTTP {response.status_code}."
-                    if attempt < self.max_attempts:
-                        self.sleep_fn(self.backoff_seconds * (2 ** (attempt - 1)))
-                        continue
-                    return ExtractionResult(
-                        ok=False,
-                        provider=self.name,
-                        model=model,
-                        prompt_version=self.prompt_version,
-                        data=None,
-                        raw_response=last_raw_response,
-                        attempts=attempt,
-                        latency_ms=_elapsed_ms(start_ns),
-                        error_code=last_error_code,
-                        error_message=last_error_message,
-                    )
-
-                if response.status_code != 200:
-                    return ExtractionResult(
-                        ok=False,
-                        provider=self.name,
-                        model=model,
-                        prompt_version=self.prompt_version,
-                        data=None,
-                        raw_response=last_raw_response,
-                        attempts=attempt,
-                        latency_ms=_elapsed_ms(start_ns),
-                        error_code=f"http_{response.status_code}",
-                        error_message=f"Gemini API từ chối request (HTTP {response.status_code}).",
-                    )
-
-                return self._parse_success_response(
-                    raw_text=response.text,
-                    configured_model=model,
+                return ExtractionResult(
+                    ok=False,
+                    provider=self.name,
+                    model=model,
+                    prompt_version=self.prompt_version,
+                    data=None,
+                    raw_response=last_raw_response,
                     attempts=attempt,
                     latency_ms=_elapsed_ms(start_ns),
+                    error_code=f"http_{response.status_code}",
+                    error_message=f"Gemini API từ chối request (HTTP {response.status_code}).",
+                    usage_metadata=usage,
+                    retry_usage=tuple(retry_usage),
                 )
 
         return ExtractionResult(
@@ -625,6 +639,7 @@ class GeminiProvider:
                 usage_metadata=usage_dict,
                 error_code="schema_validation_failed",
                 error_message=f"JSON từ Gemini vi phạm schema strict: {exc.errors()}",
+                invalid_prediction=extracted_obj if isinstance(extracted_obj, dict) else None,
             )
 
         return ExtractionResult(

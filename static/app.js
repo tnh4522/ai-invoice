@@ -613,6 +613,42 @@
     }
   }
 
+  function renderGeminiSummary(data) {
+    const metrics = data.metrics;
+    const usage = metrics.usage_totals;
+    if (data.provider !== "gemini" || data.is_simulated || !usage) return "";
+    const latency = metrics.latency_ms;
+    const cost = metrics.cost;
+    const failures = Object.entries(metrics.extraction_errors || {})
+      .map(([code, count]) => escapeHtml(code) + " × " + escapeHtml(count));
+    const incomplete = metrics.missing_predictions > 0
+      ? `<div class="alert alert-warning">Kết quả tạm thời. Còn ${escapeHtml(metrics.missing_predictions)}
+          chứng từ chưa chạy. Các tỷ lệ bên dưới tính trên toàn bộ tập ${escapeHtml(data.split)}.</div>`
+      : "";
+    const details = [
+      ["Số lượt gọi", usage.total_attempts],
+      ["Thử lại", usage.retries],
+      ["Token đầu vào", usage.input_tokens],
+      ["Token trả lời", usage.output_tokens],
+      ["Token suy luận", usage.thinking_tokens],
+      ["Lượt thiếu dữ liệu token", usage.attempts_without_full_usage],
+      ["Độ trễ p50 / p95 (ms)", latency?.p50 != null ? latency.p50 + " / " + latency.p95 : null],
+      ["Ước tính cả lượt (USD)", cost?.estimated?.total ?? "Chưa đủ dữ liệu"],
+      ["Ước tính mỗi hóa đơn (USD)", cost?.estimated?.per_invoice],
+      ["Đối soát (USD)", cost?.billed?.total ?? "Chưa có"],
+    ];
+    const cards = details.filter(([, value]) => value != null).map(([label, value]) =>
+      `<div class="metric-card"><div class="metric-label">${label}</div>
+       <div class="metric-value">${escapeHtml(value)}</div></div>`
+    );
+    const missed = metrics.business_valid_but_incorrect || [];
+    return `<h3 class="section-title">${escapeHtml(data.model || data.requested_model)} · ${escapeHtml(data.dataset_version)}</h3>
+      <div class="metrics-grid">${cards.join("")}</div>
+      ${failures.length ? "<p>Lỗi trích xuất gồm " + failures.join(", ") + ".</p>" : ""}
+      ${missed.length ? '<p>Đã qua kiểm tra nghiệp vụ nhưng sai đáp án: ' + escapeHtml(missed.join(", ")) + '</p>' : ""}
+      ${incomplete}`;
+  }
+
   async function loadReportDetail(name) {
     if (!name) {
       els.reportsContent.innerHTML =
@@ -641,7 +677,7 @@
           )
           .join("");
         els.reportsContent.innerHTML =
-          banner +
+          banner + renderGeminiSummary(data) +
           '<div class="metrics-grid">' +
           '<div class="metric-card"><div class="metric-label">Split / Mẫu số</div><div class="metric-value">' +
           escapeHtml(data.split) +

@@ -62,3 +62,18 @@ test("báo cáo fixture test hiển thị mẫu số và kết quả theo chứn
   await expect(cards.filter({ hasText: "Critical Header Correct" }).locator(".metric-value")).toHaveText("10/15");
   await expect(cards.filter({ hasText: "All Scored Fields Correct" }).locator(".metric-value")).toHaveText("7/15");
 });
+
+test("Báo cáo Gemini phân biệt phần chưa chạy, lỗi hạn mức và chi phí", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Báo cáo đánh giá" }).click();
+  const report = page.locator("#reports-content");
+  await expect(report.getByText("Split / Mẫu số", { exact: true })).toBeVisible();
+  await page.locator("#report-select").selectOption("gemini-dev-v1-part2-evaluation.json");
+  await expect(report.locator("h3")).toContainText("gemini-4-hydrogen");
+  await expect(report.locator(".alert")).toContainText(/13\s+chứng từ chưa chạy/);
+  await expect(report.getByText("Lỗi trích xuất gồm http_429 × 1.")).toBeVisible();
+  const cards = report.locator(".metric-card");
+  await expect(cards.filter({ hasText: "Ước tính cả lượt" }).locator(".metric-value")).toHaveText("0");
+  await expect(cards.filter({ hasText: "Đối soát" }).locator(".metric-value")).toHaveText("Chưa có");
+  await expect(cards.filter({ hasText: "All Scored Fields Correct" }).locator(".metric-value")).toHaveText("30/45");
+});
