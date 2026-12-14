@@ -264,7 +264,7 @@ phải sổ cái chống sửa đổi hay cơ chế chữ ký kiểm toán.
 
 Provider thật gửi bytes tài liệu, prompt và schema tới generateContent. Model
 ID cấu hình qua GEMINI_MODEL; không hardcode một model có thể thay đổi khả dụng.
-API key nằm trong GEMINI_API_KEY và được gửi ở header. [7]
+Ứng dụng chọn một khóa từ `GEMINI_API_KEY` hoặc `GEMINI_API_KEY_N` và gửi trong header. [7]
 
 Prompt phải yêu cầu:
 
@@ -543,7 +543,7 @@ xếp hạng nhu cầu thị trường cập nhật.
 
 ## 17. Kiểm chứng và giới hạn của starter
 
-- 78 kiểm thử offline về schema, số tiền, provider HTTP mock, scorer và workflow đã đạt trên Windows với Python 3.14.5 và các phiên bản trong `constraints.txt`.
+- 84 kiểm thử offline về schema, số tiền, provider HTTP mock, chạy tiếp sau lỗi API, scorer và workflow đã đạt trên Windows với Python 3.14.5 và các phiên bản trong `constraints.txt`.
 - 60 gold records qua validator; 52 PDF và 8 PNG đọc được.
 - Batch fixture và evaluator đã chạy; lỗi cố ý được phản ánh trong báo cáo.
 - HTML, JavaScript, CSS được phục vụ qua FastAPI; JavaScript qua kiểm tra cú pháp.

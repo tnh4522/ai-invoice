@@ -47,25 +47,30 @@ Thêm một ca hồi quy ngay khi sửa màn hình đối chiếu. API hiện gh
 
 ### Chặng 3 — Đo chất lượng trích xuất và chi phí
 
-**Tiến độ ngày 14/12/2026.** Đã chạy Gemini thật trên chứng từ giả lập bằng `gemini-4-hydrogen`, prompt `invoice-extraction-v1.0` và dataset `synthetic-v1.0`. Lần thử kết nối riêng trên `dev-001.png` đúng 11 trường đầu hóa đơn và 10 ô dòng hàng, dùng 3.386 token trong 6,46 giây. Số liệu dưới đây tính riêng cho hai đợt chạy dev. [Báo cáo tích lũy](reports/gemini-dev-v1-part2-evaluation.json)
+**Tiến độ ngày 14/12/2026.** Dùng `gemini-4-hydrogen` trên dữ liệu giả lập `synthetic-v1.0`. Lần thử kết nối riêng trên `dev-001.png` đúng 11 trường đầu hóa đơn và 10 ô dòng hàng, dùng 3.386 token trong 6,46 giây. Bảng dưới đây chỉ tính kết quả tích lũy của prompt `invoice-extraction-v1.0` trên dev. [Đợt 2](reports/gemini-dev-v1-part2-evaluation.json) · [Đợt 3](reports/gemini-dev-v1-part3-evaluation.json)
 
 | Chỉ số | Kết quả tạm thời |
 |---|---|
-| Tiến độ trên 45 tệp dev | 31 có dữ liệu đúng schema, 1 bị giới hạn tại `dev-032`, 13 chưa gửi. Tập test 15 tệp vẫn dành cho phiên bản đã chốt. |
-| Trên 31 kết quả | 31 đúng cả 11 trường đầu hóa đơn. 30 đúng toàn bộ trường được chấm. 454/460 ô dòng hàng đúng. |
-| Phân bố theo bố cục | Đúng toàn bộ trên 14/15 classic, 15/15 banded và 1/1 compact đã nhận kết quả. Còn 14 compact cần đo. |
-| Kiểm tra nghiệp vụ | Chặn đúng `dev-010`. Trong 30 hóa đơn qua kiểm tra, cả 30 khớp đáp án ở các trường được chấm. Độ chính xác của câu trích dẫn nằm ngoài phép đo. |
-| Độ trễ của 32 tệp đã gửi | p50 là 7,422 giây và p95 là 71,198 giây. Cộng thời gian thử lại trên từng tệp, loại thời gian chờ cấp lại hạn mức giữa hai đợt. |
-| Mức dùng | 42 lần gọi gồm 10 lần thử lại. Ghi nhận được 66.152 token đầu vào, 21.923 token trả lời và 16.300 token suy luận. Có 11 lần gọi thiếu thống kê token đầy đủ. |
-| Chi phí | Ước tính 0 USD trên dự án Free tier. Chưa có số liệu đối soát từ hệ thống thanh toán. [Bảng giá Gemini](https://aistudio.google.com/docs/pricing#gemini-4-hydrogen) |
+| Tiến độ | 31/45 đúng schema, 7 tệp gặp lỗi API, 7 tệp chưa gửi. Cả 14 tệp chưa có kết quả đều thuộc bố cục compact. |
+| Toàn bộ tập dev | 31/45 đúng cả 6 trường trọng yếu, 30/45 đúng mọi trường được chấm, 454/675 ô dòng hàng đúng. Mẫu số gồm cả tệp lỗi và chưa chạy. |
+| Riêng 31 đầu ra nhận được | Cả 31 đúng 11 trường đầu hóa đơn. 454/460 ô dòng hàng đúng. Đúng mọi trường được chấm trên 14/15 classic, 15/15 banded và 1/1 compact. |
+| Kiểm tra nghiệp vụ | Chặn đúng `dev-010`. Cả 30 hóa đơn qua kiểm tra đều khớp đáp án ở các trường được chấm. Độ chính xác của câu trích dẫn nằm ngoài phép đo. |
+| Lỗi cuối của từng tệp | 2 HTTP 503, 4 lần hết thời gian chờ và 1 HTTP 429. Không có đầu ra mới trong đợt 3. |
+| Độ trễ trên 38 tệp đã gửi | p50 là 8,160 giây và p95 là 140,929 giây. Cộng thời gian thử lại trên từng tệp, loại thời gian chờ cấp lại hạn mức giữa các đợt. |
+| Mức dùng | 61 lần gọi gồm 23 lần thử lại. Ghi nhận 66.152 token đầu vào, 21.923 token trả lời và 16.300 token suy luận. Có 30 lần gọi thiếu thống kê token đầy đủ. |
 
-**Đối chiếu lỗi.** Trên [PDF dev-010](dataset/dev/dev-010.pdf), Gemini làm sai phần cuối mô tả dòng đầu và bỏ dòng “Stainless Cable Ties Pack” trị giá 270,00 USD. Dù tổng thanh toán 351,19 USD đúng, tổng dòng nhận được chỉ là 43,60 USD so với tạm tính 313,60 USD. Quy tắc `subtotal_mismatch` đã chặn duyệt. Sau khi đủ 45 tệp, thử yêu cầu mô hình kiểm lại số dòng theo thứ tự in và đối chiếu các mô tả trên dev trước khi quyết định đổi prompt.
+**Đối chiếu lỗi.** Trên [PDF dev-010](dataset/dev/dev-010.pdf), Gemini làm sai phần cuối mô tả dòng đầu và bỏ dòng “Stainless Cable Ties Pack” trị giá 270,00 USD. Dù tổng thanh toán 351,19 USD đúng, tổng dòng nhận được chỉ là 43,60 USD so với tạm tính 313,60 USD. Quy tắc `subtotal_mismatch` đã chặn duyệt.
 
-**Điểm tiếp tục.** Google báo HTTP 429 do giới hạn 20 yêu cầu/ngày của dự án cho model này. Có thể tiếp tục từ `dev-032` sau khi hạn mức được đặt lại, dự kiến khoảng 15 giờ ngày 15/12/2026 theo giờ Việt Nam. [Quy tắc hạn mức Gemini](https://aistudio.google.com/docs/rate-limits)
+**Thử prompt v1.1.** Yêu cầu đếm dòng in và đối chiếu mô tả theo thứ tự. Đã chọn trước 9 tệp dev gồm 008, 009, 010, 016, 017, 018, 034, 036, 038. Trong 7 tệp đã gửi, 3 hết thời gian chờ, 3 gặp HTTP 503 và 1 gặp HTTP 429. Cả 21 lần gọi đều thiếu thống kê token. [Báo cáo sự cố](reports/diagnostics/gemini-dev-row-check-v11.json) chưa có đầu ra để so sánh chất lượng. Giữ v1.0 mặc định và chưa gửi 15 tệp test cho Gemini.
+
+**Chi phí.** Tính một lần thử kết nối, lượt dev tích lũy và đợt thử v1.1, tổng cộng có 83 lần gọi `generateContent`. Ghi nhận được 107.761 token, còn 51 lần gọi thiếu thống kê đầy đủ. Chi phí ước tính 0 USD cho cả ba phần trên Free tier, chưa có đối soát thanh toán. [Bảng giá Gemini](https://aistudio.google.com/docs/pricing#gemini-4-hydrogen)
+
+**Điểm tiếp tục.** Google báo model quá tải, sau đó cả hai dự án báo hết hạn mức 20 yêu cầu/ngày. Theo `retryDelay` có thể thử lại từ khoảng 15 giờ ngày 15/12/2026 theo giờ Việt Nam. Các lệnh dưới đây dùng dữ liệu cục bộ đã lưu, chạy tuần tự và giữ nguyên các kết quả thành công. Ưu tiên kiểm tra dịch vụ trên dev trước khi tiếp tục v1.1. [Hạn mức Gemini](https://aistudio.google.com/docs/rate-limits)
 
 ```powershell
-.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --resume-from data/benchmark/dev-v1-part2.json --output data/benchmark/dev-v1-part3.json
-.\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions data/benchmark/dev-v1-part3.json --split dev --rates-usd-per-million 0 0 0 --output reports/gemini-dev-v1-part3-evaluation.json
+.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --key-index 2 --split dev --resume-from data/benchmark/dev-v1-part3.json --output data/benchmark/dev-v1-part4.json
+.\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions data/benchmark/dev-v1-part4.json --split dev --rates-usd-per-million 0 0 0 --output reports/gemini-dev-v1-part4-evaluation.json
+.\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --key-index 3 --split dev --prompt-version invoice-extraction-v1.1 --manifest data/benchmark/dev-row-check-manifest.json --resume-from data/benchmark/dev-row-check-v11.json --output data/benchmark/dev-row-check-v11-part2.json
 ```
 
 #### Các bước nghiệm thu

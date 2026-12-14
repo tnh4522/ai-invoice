@@ -29,6 +29,21 @@ USER_PROMPT = (
     "from the attached document according to the JSON schema."
 )
 
+ROW_CHECK_VERSION = "invoice-extraction-v1.1"
+
+
+def user_prompt_for(version: str) -> str:
+    if version == ROW_CHECK_VERSION:
+        return USER_PROMPT + (
+            " Scan every page through the last item before the totals. Count the printed item rows, "
+            "treating wrapped descriptions as part of their item. Before returning JSON, match each "
+            "printed row to exactly one line_items entry in order and check descriptions against "
+            "the original text. Keep repeated items separate. Never infer a row from a subtotal."
+        )
+    if version == PROMPT_VERSION:
+        return USER_PROMPT
+    raise ValueError(f"Phiên bản prompt không được hỗ trợ: {version}.")
+
 
 @dataclass(frozen=True)
 class ExtractionResult:
@@ -261,7 +276,7 @@ class FixtureProvider:
         return {"model": "fixture-sim-fallback", "prediction": prediction}
 
 
-def _daily_quota_exhausted(body: Any) -> bool:
+def daily_quota_exhausted(body: Any) -> bool:
     error = body.get("error") if isinstance(body, dict) else None
     if not isinstance(error, dict):
         return False
@@ -356,7 +371,7 @@ class GeminiProvider:
                 {
                     "role": "user",
                     "parts": [
-                        {"text": USER_PROMPT},
+                        {"text": user_prompt_for(self.prompt_version)},
                         {
                             "inlineData": {
                                 "mimeType": mime_type,
@@ -425,7 +440,7 @@ class GeminiProvider:
                 if not isinstance(usage, dict):
                     usage = None
                 retryable = response.status_code >= 500 or (
-                    response.status_code == 429 and not _daily_quota_exhausted(body)
+                    response.status_code == 429 and not daily_quota_exhausted(body)
                 )
                 if retryable and attempt < self.max_attempts:
                     if usage:

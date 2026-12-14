@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -15,8 +17,8 @@ from PIL import Image
 import pymupdf
 
 from invoice_intake.evaluate import evaluate_predictions
-from invoice_intake.provider import GeminiProvider
-from invoice_intake.run_batch import _gemini_config, run_batch
+from invoice_intake.provider import GeminiProvider, ROW_CHECK_VERSION, USER_PROMPT
+from invoice_intake.run_batch import _check_daily_retry, _gemini_config, _run_versions, run_batch
 from invoice_intake.schema import InvoiceExtraction
 from invoice_intake.validation import validate_invoice
 
@@ -24,6 +26,47 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class TestDatasetAndEvaluation(unittest.TestCase):
+    def test_daily_retry_respects_previous_response_time(self) -> None:
+        details = [
+            {"violations": [{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]},
+            {"retryDelay": "3600s"},
+        ]
+        row = {"doc_id": "dev-032", "error_code": "http_429",
+               "raw_response": json.dumps({"error": {"details": details}})}
+        now = datetime.now(timezone.utc)
+        with self.assertRaisesRegex(ValueError, "dev-032"):
+            _check_daily_retry(row, now.isoformat())
+        _check_daily_retry(row, (now - timedelta(hours=2)).isoformat())
+
+    def test_row_check_prompt_hash_matches_actual_request(self) -> None:
+        with self.assertRaisesRegex(ValueError, "prompt"):
+            _run_versions("typo")
+        captured = {}
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            captured.update(json.loads(request.content))
+            return httpx.Response(400, json={"error": "mock"})
+
+        provider = GeminiProvider(
+            api_key="mock", model="mock-model", prompt_version=ROW_CHECK_VERSION,
+            transport=httpx.MockTransport(handler),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            run = run_batch(
+                provider_name="gemini", provider=provider, prompt_version=ROW_CHECK_VERSION,
+                split="dev", limit=1, output_path=Path(tmp) / "run.json",
+            )
+        prompt = {
+            "system": captured["systemInstruction"]["parts"][0]["text"],
+            "user": captured["contents"][0]["parts"][0]["text"],
+        }
+        self.assertTrue(prompt["user"].startswith(USER_PROMPT))
+        self.assertIn("printed item rows", prompt["user"])
+        encoded = json.dumps(prompt, sort_keys=True, separators=(",", ":")).encode()
+        digest = run["run_metadata"]["prompt_sha256"]
+        self.assertEqual(digest, hashlib.sha256(encoded).hexdigest())
+        self.assertNotEqual(digest, _run_versions()["prompt_sha256"])
+
     def test_gemini_configuration_is_local_and_environment_takes_precedence(self) -> None:
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {}, clear=True):
             root = Path(tmp)
@@ -33,6 +76,23 @@ class TestDatasetAndEvaluation(unittest.TestCase):
             self.assertEqual(_gemini_config(root, None), ("local", "example"))
             os.environ["GEMINI_API_KEY"] = "from-process"
             self.assertEqual(_gemini_config(root, "override"), ("from-process", "override"))
+
+    def test_numbered_keys_use_only_the_requested_slot(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {}, clear=True):
+            root = Path(tmp)
+            (root / ".env").write_text(
+                "GEMINI_API_KEY_1=first\nGEMINI_API_KEY_8=last\nGEMINI_MODEL=model\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(_gemini_config(root, None), ("first", "model"))
+            os.environ["GEMINI_KEY_INDEX"] = "8"
+            self.assertEqual(_gemini_config(root, None), ("last", "model"))
+            os.environ["GEMINI_API_KEY_1"] = "override"
+            self.assertEqual(_gemini_config(root, None, 1), ("override", "model"))
+            with self.assertRaisesRegex(ValueError, "GEMINI_API_KEY_2"):
+                _gemini_config(root, None, 2)
+            with self.assertRaisesRegex(ValueError, "GEMINI_KEY_INDEX"):
+                _gemini_config(root, None, 0)
 
     def test_batch_checks_all_hashes_before_calling_provider(self) -> None:
         manifest = json.loads((ROOT / "dataset/manifest.json").read_text(encoding="utf-8"))
@@ -104,7 +164,8 @@ class TestDatasetAndEvaluation(unittest.TestCase):
             })
 
         quota = {"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}
-        blocked = httpx.Response(429, json={"error": {"details": [{"violations": [quota]}]}})
+        details = [{"violations": [quota]}, {"retryDelay": "3600s"}]
+        blocked = httpx.Response(429, json={"error": {"details": details}})
         responses = iter([response(1), blocked, response(2), response(3)])
         provider = GeminiProvider(
             api_key="mock", model="mock-model", transport=httpx.MockTransport(lambda req: next(responses)),
@@ -119,7 +180,12 @@ class TestDatasetAndEvaluation(unittest.TestCase):
             self.assertEqual(partial["predictions"][-1]["error_code"], "http_429")
             with self.assertRaisesRegex(ValueError, "requested_model"):
                 run_batch(**options, output_path=second, resume_from=first, model_override="other")
-            resumed = run_batch(**options, output_path=second, resume_from=first)
+            with self.assertRaisesRegex(ValueError, "dev-002"):
+                run_batch(**options, output_path=second, resume_from=first, key_index=2)
+            self.assertFalse(second.exists())
+            with patch("invoice_intake.run_batch.datetime", wraps=datetime) as clock:
+                clock.now.return_value = datetime.now(timezone.utc) + timedelta(hours=2)
+                resumed = run_batch(**options, output_path=second, resume_from=first)
             self.assertEqual(resumed["run_metadata"]["resumed_count"], 1)
             self.assertEqual(resumed["predictions"][0], partial["predictions"][0])
             self.assertEqual(resumed["predictions"][1]["previous_errors"], ["http_429"])
@@ -136,6 +202,57 @@ class TestDatasetAndEvaluation(unittest.TestCase):
             self.assertEqual(metrics["cost"]["estimated"]["total"], "0")
             self.assertIsNone(metrics["cost"]["billed"])
             self.assertEqual(json.loads(first.read_text(encoding="utf-8")), partial)
+
+    def test_batch_pauses_after_three_transient_failures(self) -> None:
+        provider = GeminiProvider(
+            api_key="mock", model="mock-model", max_attempts=1,
+            transport=httpx.MockTransport(lambda req: httpx.Response(503)),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "paused.json"
+            run_batch(provider_name="gemini", provider=provider, split="dev", limit=5, output_path=path)
+            run = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(run["run_metadata"]["processed_count"], 3)
+            self.assertEqual(run["run_metadata"]["selected_count"], 5)
+            self.assertEqual([p["error_code"] for p in run["predictions"]], ["http_503"] * 3)
+
+    def test_resume_only_retries_transient_errors_even_before_completed_rows(self) -> None:
+        def success(number: int) -> httpx.Response:
+            gold = (ROOT / f"dataset/gold/dev-{number:03d}.json").read_text(encoding="utf-8")
+            return httpx.Response(200, json={
+                "candidates": [{"content": {"parts": [{"text": gold}]}}],
+                "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5},
+            })
+
+        responses = iter([
+            httpx.Response(503, json={"usageMetadata": {"promptTokenCount": 7, "candidatesTokenCount": 0}}),
+            success(2), httpx.Response(400),
+            httpx.Response(429, json={"error": {"details": [
+                {"violations": [{"quotaId": "PerDay"}]}, {"retryDelay": "3600s"},
+            ]}}),
+            success(1),
+        ])
+        provider = GeminiProvider(
+            api_key="mock", model="mock-model", max_attempts=1,
+            transport=httpx.MockTransport(lambda req: next(responses)),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            first, second, third = [Path(tmp) / f"{i}.json" for i in range(3)]
+            options = dict(provider_name="gemini", provider=provider, split="dev", limit=3)
+            initial = run_batch(**options, output_path=first)
+            blocked = run_batch(**options, output_path=second, resume_from=first)
+            self.assertEqual(blocked["predictions"][1:], initial["predictions"][1:])
+            with self.assertRaisesRegex(ValueError, "dev-001"):
+                run_batch(**options, output_path=third, resume_from=second)
+            with patch("invoice_intake.run_batch.datetime", wraps=datetime) as clock:
+                clock.now.return_value = datetime.now(timezone.utc) + timedelta(hours=2)
+                final = run_batch(**options, output_path=third, resume_from=second)
+            self.assertEqual(final["predictions"][1:], initial["predictions"][1:])
+            self.assertEqual(final["predictions"][0]["previous_errors"], ["http_503", "http_429"])
+            self.assertEqual(final["run_metadata"]["usage_totals"]["total_attempts"], 5)
+            self.assertEqual(final["run_metadata"]["usage_totals"]["input_tokens"], 27)
+            with self.assertRaisesRegex(ValueError, "đủ phạm vi"):
+                run_batch(**options, output_path=Path(tmp) / "extra.json", resume_from=third)
 
     def test_evaluation_rejects_duplicate_or_mismatched_predictions(self) -> None:
         row = {"doc_id": "dev-001"}

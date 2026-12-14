@@ -73,6 +73,8 @@ test("Báo cáo Gemini phân biệt phần chưa chạy, lỗi hạn mức và c
   await expect(report.locator(".alert")).toContainText(/13\s+chứng từ chưa chạy/);
   await expect(report.getByText("Lỗi trích xuất gồm http_429 × 1.")).toBeVisible();
   const cards = report.locator(".metric-card");
+  await expect(cards.filter({ hasText: "Phiên bản prompt" }).locator(".metric-value")).toHaveText("invoice-extraction-v1.0");
+  await expect(cards.filter({ hasText: "Qua kiểm tra nghiệp vụ" }).locator(".metric-value")).toHaveText("30/45");
   await expect(cards.filter({ hasText: "Ước tính cả lượt" }).locator(".metric-value")).toHaveText("0");
   await expect(cards.filter({ hasText: "Đối soát" }).locator(".metric-value")).toHaveText("Chưa có");
   await expect(cards.filter({ hasText: "All Scored Fields Correct" }).locator(".metric-value")).toHaveText("30/45");

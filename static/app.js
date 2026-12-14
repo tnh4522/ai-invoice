@@ -626,6 +626,8 @@
           chứng từ chưa chạy. Các tỷ lệ bên dưới tính trên toàn bộ tập ${escapeHtml(data.split)}.</div>`
       : "";
     const details = [
+      ["Phiên bản prompt", data.prompt_version],
+      ["Qua kiểm tra nghiệp vụ", metrics.business_valid_count + "/" + metrics.total_documents],
       ["Số lượt gọi", usage.total_attempts],
       ["Thử lại", usage.retries],
       ["Token đầu vào", usage.input_tokens],

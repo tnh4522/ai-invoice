@@ -31,6 +31,7 @@ def main() -> int:
             "INVOICE_INTAKE_STORAGE_DIR": str(Path(data_dir) / "uploads"),
             "INVOICE_INTAKE_PROVIDER": "fixture",
             "GEMINI_API_KEY": "",
+            "GEMINI_KEY_INDEX": "",
             "GEMINI_MODEL": "",
             "PYTHONIOENCODING": "utf-8",
         }

@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 import pymupdf
 
+from .gemini_config import gemini_config
 from .provider import ExtractionProvider, ExtractionResult, FixtureProvider, GeminiProvider, PROMPT_VERSION
 from .schema import (
     ApproveRequest,
@@ -173,9 +174,10 @@ def create_app(
     static_dir = root / "static"
 
     store = InvoiceStore(db_path=resolved_db, storage_dir=resolved_storage)
+    gemini_key, gemini_model = gemini_config(root)
     provider_map: dict[str, ExtractionProvider] = providers or {
         "fixture": FixtureProvider(),
-        "gemini": GeminiProvider(),
+        "gemini": GeminiProvider(api_key=gemini_key, model=gemini_model),
     }
     configured_default_provider = (
         default_provider or os.environ.get("INVOICE_INTAKE_PROVIDER", "fixture")
@@ -210,16 +212,13 @@ def create_app(
 
     @app.get("/api/health")
     async def health() -> dict[str, Any]:
-        gemini_ready = bool(
-            os.environ.get("GEMINI_API_KEY", "").strip()
-            and os.environ.get("GEMINI_MODEL", "").strip()
-        )
+        gemini_ready = bool(gemini_key and gemini_model)
         return {
             "status": "ok",
             "default_provider": app.state.default_provider,
             "available_providers": list(app.state.providers.keys()),
             "gemini_configured": gemini_ready,
-            "gemini_model": os.environ.get("GEMINI_MODEL", "").strip() or None,
+            "gemini_model": gemini_model or None,
             "prompt_version": PROMPT_VERSION,
         }
 
@@ -282,7 +281,7 @@ def create_app(
 
         configured_model = req.model
         if provider_name == "gemini" and not configured_model:
-            configured_model = os.environ.get("GEMINI_MODEL", "").strip() or None
+            configured_model = gemini_model or None
         elif provider_name == "fixture" and not configured_model:
             configured_model = "fixture-sim-v1"
 

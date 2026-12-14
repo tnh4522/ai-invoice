@@ -76,6 +76,19 @@ class TestApiAndFiles(unittest.TestCase):
         samples = client.get("/api/demo-samples").json()["samples"]
         self.assertEqual(len(samples), 3)
 
+    def test_web_app_uses_selected_key_without_exposing_it(self) -> None:
+        settings = {
+            "GEMINI_KEY_INDEX": "2", "GEMINI_API_KEY_1": "first-secret",
+            "GEMINI_API_KEY_2": "second-secret", "GEMINI_MODEL": "example-model",
+        }
+        with patch.dict("os.environ", settings):
+            client = self._client()
+            health = client.get("/api/health")
+            self.assertTrue(health.json()["gemini_configured"])
+            self.assertEqual(health.json()["gemini_model"], "example-model")
+            self.assertNotIn("secret", health.text)
+            self.assertEqual(client.app.state.providers["gemini"].api_key, "second-secret")
+
     def test_upload_validation_rejects_bad_files_and_accepts_pdf_png_jpeg(self) -> None:
         client = self._client()
 

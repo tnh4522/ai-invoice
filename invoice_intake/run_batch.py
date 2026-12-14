@@ -3,18 +3,19 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
 import subprocess
 import sys
 from typing import Any
 
+from .gemini_config import gemini_config
 from .provider import (
-    ExtractionProvider, FixtureProvider, GeminiProvider, PROMPT_VERSION, SYSTEM_PROMPT, USER_PROMPT,
+    ExtractionProvider, FixtureProvider, GeminiProvider, PROMPT_VERSION, SYSTEM_PROMPT,
+    daily_quota_exhausted, user_prompt_for,
 )
 from .schema import gemini_response_schema
 from .usage import summarize_usage
@@ -25,7 +26,7 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
-def _run_versions() -> dict[str, Any]:
+def _run_versions(prompt_version: str = PROMPT_VERSION) -> dict[str, Any]:
     def digest(content: Any) -> str:
         encoded = json.dumps(content, sort_keys=True, separators=(",", ":")).encode()
         return hashlib.sha256(encoded).hexdigest()
@@ -43,22 +44,15 @@ def _run_versions() -> dict[str, Any]:
     return {
         "git_commit": git("rev-parse", "HEAD"),
         "source_modified": bool(changes) if changes is not None else None,
-        "prompt_sha256": digest({"system": SYSTEM_PROMPT, "user": USER_PROMPT}),
+        "prompt_sha256": digest({"system": SYSTEM_PROMPT, "user": user_prompt_for(prompt_version)}),
         "schema_sha256": digest(gemini_response_schema()),
     }
 
 
-def _gemini_config(root: Path, model_override: str | None) -> tuple[str, str]:
-    settings = {"GEMINI_API_KEY": "", "GEMINI_MODEL": ""}
-    env_file = root / ".env"
-    if env_file.is_file():
-        for line in env_file.read_text(encoding="utf-8-sig").splitlines():
-            name, separator, value = line.partition("=")
-            if separator and name.strip() in settings:
-                settings[name.strip()] = value.strip().strip("\"'")
-    key = os.environ.get("GEMINI_API_KEY", settings["GEMINI_API_KEY"]).strip()
-    model = (model_override or os.environ.get("GEMINI_MODEL", settings["GEMINI_MODEL"])).strip()
-    missing = [name for name, value in (("GEMINI_API_KEY", key), ("GEMINI_MODEL", model)) if not value]
+def _gemini_config(root: Path, model_override: str | None, key_index: int | None = None) -> tuple[str, str]:
+    key, model = gemini_config(root, model_override, key_index)
+    key_name = "GEMINI_API_KEY" if key_index is None else f"GEMINI_API_KEY_{key_index}"
+    missing = [name for name, value in ((key_name, key), ("GEMINI_MODEL", model)) if not value]
     if missing:
         raise ValueError(f"Thiếu {', '.join(missing)} trong môi trường hoặc .env. Chưa gửi yêu cầu Gemini.")
     return key, model
@@ -73,6 +67,39 @@ def _percentile(values: list[int], pct: float) -> float | None:
 
 
 STOP_ERRORS = {"http_401", "http_403", "http_404", "http_429"}
+
+
+def _retryable_row(row: dict[str, Any]) -> bool:
+    code = row.get("error_code") or ""
+    return not row.get("ok") and (
+        code in STOP_ERRORS or code in {"timeout", "transport_error"} or code.startswith("http_5")
+    )
+
+
+def _check_daily_retry(row: dict[str, Any], completed_at: str) -> None:
+    if row.get("error_code") != "http_429" or not row.get("raw_response"):
+        return
+    try:
+        body = json.loads(row["raw_response"])
+    except json.JSONDecodeError:
+        return
+    if not daily_quota_exhausted(body):
+        return
+    for detail in body["error"]["details"]:
+        if not isinstance(detail, dict):
+            continue
+        delay = str(detail.get("retryDelay", ""))
+        if not delay.endswith("s"):
+            continue
+        try:
+            retry_at = datetime.fromisoformat(completed_at) + timedelta(seconds=float(delay[:-1]))
+        except (ValueError, OverflowError):
+            continue
+        if retry_at.tzinfo is not None and datetime.now(timezone.utc) < retry_at:
+            raise ValueError(
+                f"Đã hết hạn mức ngày. Thử lại {row['doc_id']} từ "
+                f"{retry_at.astimezone().isoformat(timespec='seconds')}. Chưa gửi yêu cầu Gemini."
+            )
 
 
 def _load_previous(
@@ -90,6 +117,10 @@ def _load_previous(
     for row, entry in zip(rows, selected):
         if row["doc_id"] != entry["doc_id"] or row["sha256"] != entry["sha256"]:
             raise ValueError(f"Chứng từ {entry['doc_id']} khác lượt trước.")
+    # Respect the retry window recorded for this batch, even after a key change.
+    if meta.get("completed_at"):
+        for row in rows:
+            _check_daily_retry(row, meta["completed_at"])
     return rows
 
 
@@ -105,6 +136,7 @@ def run_batch(
     provider: ExtractionProvider | None = None,
     root_dir: Path | str | None = None,
     resume_from: Path | str | None = None,
+    key_index: int | None = None,
 ) -> dict[str, Any]:
     """Run extraction across a dataset split and write a non-overwriting prediction file."""
     root = Path(root_dir) if root_dir else Path(__file__).resolve().parent.parent
@@ -135,6 +167,8 @@ def run_batch(
         selected = selected[:limit]
 
     requested_model = model_override or getattr(provider, "model", None)
+    if isinstance(provider, GeminiProvider) and provider.prompt_version != prompt_version:
+        raise ValueError("Phiên bản prompt của GeminiProvider khác cấu hình batch.")
     if provider is None:
         if provider_name == "fixture":
             provider = FixtureProvider(
@@ -144,7 +178,7 @@ def run_batch(
                 prompt_version=prompt_version,
             )
         elif provider_name == "gemini":
-            api_key, requested_model = _gemini_config(root, model_override)
+            api_key, requested_model = _gemini_config(root, model_override, key_index)
             provider = GeminiProvider(
                 api_key=api_key,
                 model=requested_model,
@@ -163,7 +197,7 @@ def run_batch(
 
     out_file.parent.mkdir(parents=True, exist_ok=True)
     settings = {
-        **_run_versions(),
+        **_run_versions(prompt_version),
         "provider": provider_name,
         "requested_model": requested_model,
         "prompt_version": prompt_version,
@@ -171,17 +205,22 @@ def run_batch(
         "split": split,
     }
     predictions: list[dict[str, Any]] = []
-    interrupted = None
     if resume_from:
         predictions = _load_previous(root / resume_from, settings, selected)
-        if predictions and predictions[-1].get("error_code") in STOP_ERRORS:
-            interrupted = predictions.pop()
-        if len(predictions) == len(selected):
-            raise ValueError("Lượt trước đã xử lý đủ phạm vi này.")
 
-    resumed_count = len(predictions)
+    # A transient failure can occur before a successful row. Keep the original
+    # order and update only failed requests, even if a later retry hits quota.
+    pending = [
+        i for i in range(len(selected))
+        if i >= len(predictions) or _retryable_row(predictions[i])
+    ]
+    if not pending:
+        raise ValueError("Lượt trước đã xử lý đủ phạm vi này.")
+    resumed_count = len(selected) - len(pending)
     started_at = _utc_now()
-    for entry, file_bytes in zip(selected[resumed_count:], inputs[resumed_count:]):
+    consecutive_failures = 0
+    for index in pending:
+        entry, file_bytes = selected[index], inputs[index]
         result = provider.extract(
             file_bytes=file_bytes,
             mime_type=entry["mime_type"],
@@ -203,45 +242,46 @@ def run_batch(
             business_valid = val.is_valid
             issues = val.issues_as_dicts()
 
-        predictions.append(
-            {
-                "doc_id": entry["doc_id"],
-                "split": entry["split"],
-                "layout_id": entry["layout_id"],
-                "file_path": entry["file_path"],
-                "sha256": entry["sha256"],
-                "mime_type": entry["mime_type"],
-                "ok": result.ok,
-                "schema_valid": result.ok and result.data is not None,
-                "business_valid": business_valid,
-                "issues": issues,
-                "error_code": result.error_code,
-                "error_message": result.error_message,
-                "attempts": result.attempts,
-                "latency_ms": result.latency_ms,
-                "input_tokens": result.input_tokens,
-                "output_tokens": result.output_tokens,
-                "usage_metadata": result.usage_metadata,
-                "retry_usage": list(result.retry_usage),
-                "model": result.model,
-                "prediction": raw_pred_for_eval,
-                "raw_response": result.raw_response if not result.ok else None,
-            }
-        )
+        row = {
+            "doc_id": entry["doc_id"],
+            "split": entry["split"],
+            "layout_id": entry["layout_id"],
+            "file_path": entry["file_path"],
+            "sha256": entry["sha256"],
+            "mime_type": entry["mime_type"],
+            "ok": result.ok,
+            "schema_valid": result.ok and result.data is not None,
+            "business_valid": business_valid,
+            "issues": issues,
+            "error_code": result.error_code,
+            "error_message": result.error_message,
+            "attempts": result.attempts,
+            "latency_ms": result.latency_ms,
+            "input_tokens": result.input_tokens,
+            "output_tokens": result.output_tokens,
+            "usage_metadata": result.usage_metadata,
+            "retry_usage": list(result.retry_usage),
+            "model": result.model,
+            "prediction": raw_pred_for_eval,
+            "raw_response": result.raw_response if not result.ok else None,
+        }
 
-        if interrupted:
-            row = predictions[-1]
+        if index < len(predictions):
+            interrupted = predictions[index]
             row["attempts"] += interrupted["attempts"]
             row["latency_ms"] += interrupted["latency_ms"]
             row["previous_errors"] = [*interrupted.get("previous_errors", []), interrupted["error_code"]]
             row["retry_usage"].extend(interrupted.get("retry_usage", []))
             if interrupted.get("usage_metadata"):
                 row["retry_usage"].append(interrupted["usage_metadata"])
-            interrupted = None
+            predictions[index] = row
+        else:
+            predictions.append(row)
 
         if provider_name == "gemini":
             print(f"{entry['doc_id']} {result.error_code or 'ok'} {result.latency_ms} ms", file=sys.stderr)
-            if result.error_code in STOP_ERRORS:
+            consecutive_failures = consecutive_failures + 1 if _retryable_row(row) else 0
+            if result.error_code in STOP_ERRORS or consecutive_failures >= 3:
                 break
 
     completed_at = _utc_now()
@@ -283,7 +323,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--resume-from", help="Tệp dự đoán trước đó của cùng model, prompt, schema và split.")
     parser.add_argument("--model", type=str, default=None)
-    parser.add_argument("--prompt-version", type=str, default=PROMPT_VERSION)
+    parser.add_argument("--key-index", type=int, help="Chọn GEMINI_API_KEY_N theo số thứ tự N.")
+    parser.add_argument("--prompt-version", default=PROMPT_VERSION,
+                        help="invoice-extraction-v1.1 thử đối chiếu số dòng, mặc định dùng v1.0.")
     parser.add_argument("--manifest", type=str, default=None)
     parser.add_argument("--output", type=str, required=True)
     args = parser.parse_args(argv)
@@ -297,6 +339,7 @@ def main(argv: list[str] | None = None) -> int:
             limit=args.limit,
             resume_from=args.resume_from,
             model_override=args.model,
+            key_index=args.key_index,
             prompt_version=args.prompt_version,
         )
     except Exception as exc:
@@ -323,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
             ensure_ascii=False,
         )
     )
-    if args.provider == "gemini" and (not ok_count or meta["processed_count"] < meta["selected_count"]):
+    if args.provider == "gemini" and ok_count < meta["selected_count"]:
         return 1
     return 0
 
