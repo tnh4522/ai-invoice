@@ -304,7 +304,7 @@
       "business_valid": false,
       "issues": [],
       "error_code": "schema_validation_failed",
-      "error_message": "Dữ liệu không khớp schema strict: [{'type': 'string_type', 'loc': ('total',), 'msg': 'Input should be a valid string', 'input': 96.14, 'url': 'https://errors.pydantic.dev/2.14/v/string_type'}]",
+      "error_message": "Data does not match strict schema: [{'type': 'string_type', 'loc': ('total',), 'msg': 'Input should be a valid string', 'input': 96.14, 'url': 'https://errors.pydantic.dev/2.14/v/string_type'}]",
       "attempts": 1,
       "latency_ms": 0,
       "input_tokens": null,
@@ -514,7 +514,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,
@@ -590,7 +590,7 @@
           "severity": "error",
           "code": "total_mismatch",
           "field": "total",
-          "message": "Tổng tiền 261.54 không khớp subtotal (261.53) + tax (0.00) + shipping (0.00) = 261.53."
+          "message": "Total 261.54 does not match subtotal (261.53) + tax (0.00) + shipping (0.00) = 261.53."
         }
       ],
       "error_code": null,
@@ -942,7 +942,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,
@@ -1156,7 +1156,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,
@@ -1367,7 +1367,7 @@
       "business_valid": false,
       "issues": [],
       "error_code": "schema_validation_failed",
-      "error_message": "Dữ liệu không khớp schema strict: [{'type': 'extra_forbidden', 'loc': ('extra_note',), 'msg': 'Extra inputs are not permitted', 'input': 'unexpected field', 'url': 'https://errors.pydantic.dev/2.14/v/extra_forbidden'}]",
+      "error_message": "Data does not match strict schema: [{'type': 'extra_forbidden', 'loc': ('extra_note',), 'msg': 'Extra inputs are not permitted', 'input': 'unexpected field', 'url': 'https://errors.pydantic.dev/2.14/v/extra_forbidden'}]",
       "attempts": 1,
       "latency_ms": 0,
       "input_tokens": null,
@@ -1578,7 +1578,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,
@@ -1792,7 +1792,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,
@@ -2213,7 +2213,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,
@@ -2427,7 +2427,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,
@@ -2641,7 +2641,7 @@
           "severity": "error",
           "code": "line_total_mismatch",
           "field": "line_items[0].line_total",
-          "message": "Dòng 1: thành tiền 212.50 không khớp ROUND_HALF_UP(15 × 15.50 - 5.00) = 227.50."
+          "message": "Line 1: line total 212.50 does not match ROUND_HALF_UP(15 × 15.50 - 5.00) = 227.50."
         }
       ],
       "error_code": null,
@@ -2855,7 +2855,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,
@@ -2931,7 +2931,7 @@
           "severity": "error",
           "code": "total_mismatch",
           "field": "total",
-          "message": "Tổng tiền 368.14 không khớp subtotal (340.87) + tax (27.27) + shipping (9.99) = 378.13."
+          "message": "Total 368.14 does not match subtotal (340.87) + tax (27.27) + shipping (9.99) = 378.13."
         }
       ],
       "error_code": null,
@@ -3076,7 +3076,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,

@@ -17,3 +17,5 @@ build/
 node_modules/
 test-results/
 playwright-report/
+AI-Invoice-Intake-Implementation.md
+COMPLETION-PLAN.md

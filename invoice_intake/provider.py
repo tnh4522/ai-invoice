@@ -42,7 +42,7 @@ def user_prompt_for(version: str) -> str:
         )
     if version == PROMPT_VERSION:
         return USER_PROMPT
-    raise ValueError(f"Phiên bản prompt không được hỗ trợ: {version}.")
+    raise ValueError(f"Unsupported prompt version: {version}.")
 
 
 @dataclass(frozen=True)
@@ -167,7 +167,7 @@ class FixtureProvider:
                     attempts=1,
                     latency_ms=_elapsed_ms(start_ns),
                     error_code="fixture_not_found",
-                    error_message=f"Không tìm thấy dữ liệu mô phỏng cho sha256={sha256}.",
+                    error_message=f"No fixture prediction found for sha256={sha256}.",
                 )
             entry = self._fallback_entry(filename=filename, sha256=sha256)
 
@@ -205,7 +205,7 @@ class FixtureProvider:
                     attempts=1,
                     latency_ms=int(entry.get("latency_ms") or _elapsed_ms(start_ns)),
                     error_code="invalid_json",
-                    error_message=f"JSON mô phỏng không hợp lệ: {exc}",
+                    error_message=f"Invalid fixture JSON: {exc}",
                 )
 
         try:
@@ -221,7 +221,7 @@ class FixtureProvider:
                 attempts=1,
                 latency_ms=int(entry.get("latency_ms") or _elapsed_ms(start_ns)),
                 error_code="schema_validation_failed",
-                error_message=f"Dữ liệu không khớp schema strict: {exc.errors()}",
+                error_message=f"Data does not match strict schema: {exc.errors()}",
             )
 
         return ExtractionResult(
@@ -344,7 +344,7 @@ class GeminiProvider:
                 attempts=0,
                 latency_ms=_elapsed_ms(start_ns),
                 error_code="missing_api_key",
-                error_message="Thiếu GEMINI_API_KEY trong biến môi trường.",
+                error_message="Missing GEMINI_API_KEY in environment configuration.",
             )
         if not model:
             return ExtractionResult(
@@ -357,7 +357,7 @@ class GeminiProvider:
                 attempts=0,
                 latency_ms=_elapsed_ms(start_ns),
                 error_code="missing_model",
-                error_message="Thiếu GEMINI_MODEL; cấu hình model hỗ trợ PDF/ảnh và structured output.",
+                error_message="Missing GEMINI_MODEL; configure a model supporting PDF/image input and structured output.",
             )
 
         url = f"{self.base_url}/models/{model}:generateContent"
@@ -392,7 +392,7 @@ class GeminiProvider:
             client_kwargs["transport"] = self.transport
 
         last_error_code = "transport_error"
-        last_error_message = "Không thể kết nối tới Gemini API."
+        last_error_message = "Unable to connect to the Gemini API."
         last_raw_response: str | None = None
         retry_usage: list[dict[str, Any]] = []
 
@@ -458,7 +458,7 @@ class GeminiProvider:
                     attempts=attempt,
                     latency_ms=_elapsed_ms(start_ns),
                     error_code=f"http_{response.status_code}",
-                    error_message=f"Gemini API từ chối request (HTTP {response.status_code}).",
+                    error_message=f"Gemini API rejected the request (HTTP {response.status_code}).",
                     usage_metadata=usage,
                     retry_usage=tuple(retry_usage),
                 )
@@ -497,7 +497,7 @@ class GeminiProvider:
                 attempts=attempts,
                 latency_ms=latency_ms,
                 error_code="invalid_api_response",
-                error_message=f"Phản hồi Gemini không phải JSON hợp lệ: {exc}",
+                error_message=f"Gemini response is not valid JSON: {exc}",
             )
 
         if not isinstance(body, dict):
@@ -511,7 +511,7 @@ class GeminiProvider:
                 attempts=attempts,
                 latency_ms=latency_ms,
                 error_code="invalid_api_response",
-                error_message="Phản hồi Gemini không phải JSON object.",
+                error_message="Gemini response is not a JSON object.",
             )
 
         model_version = str(body.get("modelVersion") or configured_model)
@@ -536,7 +536,7 @@ class GeminiProvider:
                 output_tokens=output_tokens,
                 usage_metadata=usage_dict,
                 error_code="prompt_blocked",
-                error_message=f"Gemini chặn prompt (blockReason={block_reason}).",
+                error_message=f"Gemini blocked the prompt (blockReason={block_reason}).",
             )
 
         candidates = body.get("candidates")
@@ -554,7 +554,7 @@ class GeminiProvider:
                 output_tokens=output_tokens,
                 usage_metadata=usage_dict,
                 error_code="no_candidates",
-                error_message="Gemini không trả candidate nào.",
+                error_message="Gemini returned no candidates.",
             )
 
         candidate = candidates[0]
@@ -573,7 +573,7 @@ class GeminiProvider:
                 output_tokens=output_tokens,
                 usage_metadata=usage_dict,
                 error_code="max_tokens_truncated",
-                error_message="Đầu ra Gemini bị cắt do MAX_TOKENS.",
+                error_message="Gemini output was truncated due to MAX_TOKENS.",
             )
 
         if finish_reason and finish_reason not in ("STOP", "FINISH_REASON_UNSPECIFIED"):
@@ -590,7 +590,7 @@ class GeminiProvider:
                 output_tokens=output_tokens,
                 usage_metadata=usage_dict,
                 error_code=f"finish_reason_{str(finish_reason).lower()}",
-                error_message=f"Gemini dừng bất thường (finishReason={finish_reason}).",
+                error_message=f"Gemini stopped abnormally (finishReason={finish_reason}).",
             )
 
         parts = candidate.get("content", {}).get("parts", [])
@@ -615,7 +615,7 @@ class GeminiProvider:
                 output_tokens=output_tokens,
                 usage_metadata=usage_dict,
                 error_code="empty_response",
-                error_message="Candidate từ Gemini không chứa text JSON.",
+                error_message="Gemini candidate did not contain JSON text.",
             )
 
         try:
@@ -634,7 +634,7 @@ class GeminiProvider:
                 output_tokens=output_tokens,
                 usage_metadata=usage_dict,
                 error_code="invalid_json",
-                error_message=f"Nội dung Gemini không phải JSON hợp lệ: {exc}",
+                error_message=f"Gemini candidate text is not valid JSON: {exc}",
             )
 
         try:
@@ -653,7 +653,7 @@ class GeminiProvider:
                 output_tokens=output_tokens,
                 usage_metadata=usage_dict,
                 error_code="schema_validation_failed",
-                error_message=f"JSON từ Gemini vi phạm schema strict: {exc.errors()}",
+                error_message=f"Gemini JSON violates strict schema: {exc.errors()}",
                 invalid_prediction=extracted_obj if isinstance(extracted_obj, dict) else None,
             )
 

@@ -38,7 +38,7 @@
       "test_all_scored_fields_correct": "7/15",
       "dev_split_report": "reports/fixture-dev-evaluation.json",
       "dev_schema_pass": "43/45",
-      "note": "Kết quả fixture kiểm tra quy trình phát hiện lỗi và bộ chấm điểm; không phải độ chính xác của mô hình AI thật."
+      "note": "Fixture results test the defect-detection workflow and scorer; they do not represent real AI model accuracy."
     },
     "javascript_syntax": {
       "command": "node --check static/app.js",
@@ -58,7 +58,7 @@
     }
   },
   "honest_boundaries_not_tested_live": [
-    "Chưa gọi trực tiếp Gemini API thật (do chưa cấu hình GEMINI_API_KEY và GEMINI_MODEL trong môi trường); adapter Gemini mới được kiểm chứng offline qua httpx.MockTransport.",
-    "Chưa tích hợp ERP bên ngoài, email/Drive, phân quyền tài khoản hay hàng đợi nền."
+    "Real Gemini API calls have not been executed in this check (GEMINI_API_KEY and GEMINI_MODEL were not configured in the environment); the Gemini adapter is verified offline via httpx.MockTransport.",
+    "No external ERP integration, email/Drive ingestion, user authentication/RBAC, or background worker queue is implemented."
   ]
 }

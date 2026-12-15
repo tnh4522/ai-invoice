@@ -30,7 +30,7 @@ def summarize_usage(predictions: list[dict[str, Any]]) -> dict[str, int]:
         }
         retries = prediction.get("retry_usage", [])
         if len(retries) >= attempts:
-            raise ValueError("Số phản hồi thử lại vượt quá số lần gọi API.")
+            raise ValueError("Retry usage entries exceed the total attempt count.")
         for usage in [*retries, final]:
             prompt = usage.get("promptTokenCount")
             output = usage.get("candidatesTokenCount")
@@ -38,7 +38,7 @@ def summarize_usage(predictions: list[dict[str, Any]]) -> dict[str, int]:
             thinking = usage.get("thoughtsTokenCount", 0)
             counts = [prompt, output, cached, thinking]
             if any(n is not None and (type(n) is not int or n < 0) for n in counts):
-                raise ValueError("Số token không hợp lệ.")
+                raise ValueError("Invalid token count.")
             totals["input_tokens"] += prompt or 0
             totals["output_tokens"] += output or 0
             totals["cached_input_tokens"] += cached or 0
@@ -59,7 +59,7 @@ def cost_summary(
     """Use separate USD per million rates for uncached input, output and cached input."""
     for amount in [*(rates or ()), billed_usd]:
         if amount is not None and (not amount.is_finite() or amount < 0):
-            raise ValueError("Số tiền USD phải hữu hạn và không âm.")
+            raise ValueError("USD amounts must be finite and non-negative.")
 
     count = usage["documents_attempted"]
     estimated = None

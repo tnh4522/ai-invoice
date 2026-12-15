@@ -251,7 +251,7 @@ class TestDatasetAndEvaluation(unittest.TestCase):
             self.assertEqual(final["predictions"][0]["previous_errors"], ["http_503", "http_429"])
             self.assertEqual(final["run_metadata"]["usage_totals"]["total_attempts"], 5)
             self.assertEqual(final["run_metadata"]["usage_totals"]["input_tokens"], 27)
-            with self.assertRaisesRegex(ValueError, "đủ phạm vi"):
+            with self.assertRaisesRegex(ValueError, "already completed"):
                 run_batch(**options, output_path=Path(tmp) / "extra.json", resume_from=third)
 
     def test_evaluation_rejects_duplicate_or_mismatched_predictions(self) -> None:
@@ -259,7 +259,7 @@ class TestDatasetAndEvaluation(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             file = Path(tmp) / "run.json"
             for payload, message in [
-                ({"predictions": [row, row]}, "Trùng"),
+                ({"predictions": [row, row]}, "Duplicate"),
                 ({"predictions": [{**row, "sha256": "0" * 64}]}, "SHA-256"),
                 ({"run_metadata": {"split": "test"}}, "Split"),
                 ({"run_metadata": {"dataset_version": "other"}}, "dataset"),

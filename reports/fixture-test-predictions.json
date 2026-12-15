@@ -169,7 +169,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,
@@ -521,13 +521,13 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         },
         {
           "severity": "error",
           "code": "line_total_mismatch",
           "field": "line_items[0].line_total",
-          "message": "Dòng 1: thành tiền 336.01 không khớp ROUND_HALF_UP(3 × 112.00 - 0.00) = 336.00."
+          "message": "Line 1: line total 336.01 does not match ROUND_HALF_UP(3 × 112.00 - 0.00) = 336.00."
         }
       ],
       "error_code": null,
@@ -603,7 +603,7 @@
           "severity": "error",
           "code": "total_mismatch",
           "field": "total",
-          "message": "Tổng tiền 181.74 không khớp subtotal (181.74) + tax (5.00) + shipping (0.00) = 186.74."
+          "message": "Total 181.74 does not match subtotal (181.74) + tax (5.00) + shipping (0.00) = 186.74."
         }
       ],
       "error_code": null,
@@ -748,7 +748,7 @@
           "severity": "error",
           "code": "total_mismatch",
           "field": "total",
-          "message": "Tổng tiền 612.91 không khớp subtotal (567.50) + tax (45.40) + shipping (0.00) = 612.90."
+          "message": "Total 612.91 does not match subtotal (567.50) + tax (45.40) + shipping (0.00) = 612.90."
         }
       ],
       "error_code": null,
@@ -900,7 +900,7 @@
           "severity": "warning",
           "code": "missing_supplier_tax_id",
           "field": "supplier_tax_id",
-          "message": "Thiếu mã số thuế nhà cung cấp (supplier_tax_id)."
+          "message": "Missing supplier tax ID (supplier_tax_id)."
         }
       ],
       "error_code": null,
@@ -1038,7 +1038,7 @@
           "severity": "error",
           "code": "unsupported_currency",
           "field": "currency",
-          "message": "Tiền tệ phải là 'USD' trong phạm vi MVP."
+          "message": "Currency must be 'USD' within the MVP scope."
         }
       ],
       "error_code": null,

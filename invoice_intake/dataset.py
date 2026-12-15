@@ -753,7 +753,7 @@ def generate_dataset_and_demo(root_dir: Path | str | None = None) -> dict[str, A
                 },
             ),
             "exact",
-            "Trích xuất chuẩn — chờ đối chiếu và duyệt.",
+            "Clean extraction — awaiting human review and approval.",
         ),
         (
             InvoiceSpec(
@@ -800,7 +800,7 @@ def generate_dataset_and_demo(root_dir: Path | str | None = None) -> dict[str, A
                 },
             ),
             "off_by_one_cent",
-            "Bản gốc 458.75, fixture trả 458.76 — hệ thống chặn duyệt.",
+            "Source shows 458.75, fixture returns 458.76 — approval blocked by validation.",
         ),
         (
             InvoiceSpec(
@@ -847,7 +847,7 @@ def generate_dataset_and_demo(root_dir: Path | str | None = None) -> dict[str, A
                 },
             ),
             "wrong_supplier",
-            "Tổng tiền đúng nhưng sai tên supplier — chứng minh cần người duyệt đối chiếu bản gốc.",
+            "Totals match, but supplier name is wrong — demonstrates why source review is still required.",
         ),
     ]
 

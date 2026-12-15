@@ -231,7 +231,7 @@ class InvoiceStore:
                         "code": "duplicate_business_key",
                         "field": "invoice_number",
                         "message": (
-                            f"Khóa nghiệp vụ ({business_key}) trùng với chứng từ đã duyệt {conflict_id}."
+                            f"Business key ({business_key}) conflicts with approved document {conflict_id}."
                         ),
                     },
                 ]
@@ -330,7 +330,7 @@ class InvoiceStore:
     def _get_doc_row_or_404(self, conn: sqlite3.Connection, document_id: str) -> sqlite3.Row:
         row = conn.execute("SELECT * FROM documents WHERE id = ?", (document_id,)).fetchone()
         if row is None:
-            raise StoreError(404, "document_not_found", f"Không tìm thấy chứng từ '{document_id}'.")
+            raise StoreError(404, "document_not_found", f"Document '{document_id}' not found.")
         return row
 
     def _find_approved_conflict(
@@ -388,7 +388,7 @@ class InvoiceStore:
                     document_id=existing["id"],
                     event="duplicate_upload_ignored",
                     actor=actor,
-                    reason=f"Upload trùng SHA-256 ({safe_filename}); giữ nguyên trạng thái '{existing['status']}'.",
+                    reason=f"Duplicate SHA-256 upload ({safe_filename}); kept existing status '{existing['status']}'.",
                     revision=existing["revision"],
                     after_json=json.dumps({"uploaded_filename": safe_filename, "sha256": sha256}),
                     created_at=now,
@@ -423,7 +423,7 @@ class InvoiceStore:
                 document_id=doc_id,
                 event="document_uploaded",
                 actor=actor,
-                reason=f"Tiếp nhận chứng từ {safe_filename}",
+                reason=f"Uploaded document {safe_filename}",
                 revision=1,
                 after_json=json.dumps(
                     {
@@ -483,14 +483,14 @@ class InvoiceStore:
                 raise StoreError(
                     409,
                     "revision_conflict",
-                    f"Xung đột phiên bản: kỳ vọng {expected_revision}, hiện tại {row['revision']}.",
+                    f"Revision conflict: expected {expected_revision}, current {row['revision']}.",
                     {"current_revision": row["revision"]},
                 )
             if row["status"] not in ("uploaded", "failed"):
                 raise StoreError(
                     409,
                     "invalid_state_transition",
-                    f"Không thể trích xuất khi chứng từ đang ở trạng thái '{row['status']}'.",
+                    f"Cannot extract while document is in '{row['status']}' status.",
                 )
 
             new_revision = row["revision"] + 1
@@ -532,7 +532,7 @@ class InvoiceStore:
                 document_id=document_id,
                 event="extraction_started",
                 actor=actor,
-                reason=f"Bắt đầu trích xuất với provider '{provider}'",
+                reason=f"Started extraction with provider '{provider}'",
                 revision=new_revision,
                 before_json=json.dumps({"status": row["status"], "revision": row["revision"]}),
                 after_json=json.dumps(
@@ -604,7 +604,7 @@ class InvoiceStore:
                         extracted_json,
                         result.raw_response,
                         result.error_code or "superseded_by_recover",
-                        result.error_message or "Kết quả về muộn sau khi phiên xử lý đã được recover.",
+                        result.error_message or "Result arrived late after the processing attempt was recovered.",
                         now,
                         attempt_token,
                     ),
@@ -614,7 +614,7 @@ class InvoiceStore:
                     document_id=document_id,
                     event="extraction_discarded",
                     actor=actor,
-                    reason=f"Kết quả của attempt {attempt_token[:8]} về muộn nên được lưu trạng thái discarded.",
+                    reason=f"Result for attempt {attempt_token[:8]} arrived late and was saved as discarded.",
                     revision=row["revision"],
                     created_at=now,
                 )
@@ -686,7 +686,7 @@ class InvoiceStore:
                     document_id=document_id,
                     event="extraction_succeeded",
                     actor=actor,
-                    reason=f"Trích xuất thành công ({result.provider}/{result.model}); chờ người duyệt.",
+                    reason=f"Extraction succeeded ({result.provider}/{result.model}); awaiting human review.",
                     revision=new_revision,
                     after_json=extracted_json,
                     created_at=now,
@@ -741,7 +741,7 @@ class InvoiceStore:
                     document_id=document_id,
                     event="extraction_failed",
                     actor=actor,
-                    reason=result.error_message or result.error_code or "Trích xuất thất bại.",
+                    reason=result.error_message or result.error_code or "Extraction failed.",
                     revision=new_revision,
                     after_json=json.dumps({"error_code": result.error_code}, ensure_ascii=False),
                     created_at=now,
@@ -761,7 +761,7 @@ class InvoiceStore:
     ) -> dict[str, Any]:
         clean_reason = reason.strip()
         if not clean_reason:
-            raise StoreError(400, "missing_reason", "Cần nhập lý do chỉnh sửa trước khi lưu.")
+            raise StoreError(400, "missing_reason", "Please enter a review reason before saving.")
 
         now = _utc_now()
         with self._write_tx() as conn:
@@ -770,14 +770,14 @@ class InvoiceStore:
                 raise StoreError(
                     409,
                     "revision_conflict",
-                    f"Xung đột phiên bản: kỳ vọng {expected_revision}, hiện tại {row['revision']}. Đọc bản mới trước khi sửa tiếp.",
+                    f"Revision conflict: expected {expected_revision}, current {row['revision']}. Reload the latest revision before continuing.",
                     {"current_revision": row["revision"]},
                 )
             if row["status"] != "needs_review":
                 raise StoreError(
                     409,
                     "invalid_state_transition",
-                    f"Chỉ được lưu chỉnh sửa khi trạng thái là 'needs_review' (hiện tại '{row['status']}').",
+                    f"Edits can only be saved in 'needs_review' status (current '{row['status']}').",
                 )
 
             business_key = compute_business_key(data)
@@ -833,7 +833,7 @@ class InvoiceStore:
             raise StoreError(
                 400,
                 "confirmation_required",
-                "Cần xác nhận đã đối chiếu chứng từ gốc trước khi duyệt.",
+                "Please confirm that you verified the form against the source document before approving.",
             )
 
         now = _utc_now()
@@ -843,17 +843,17 @@ class InvoiceStore:
                 raise StoreError(
                     409,
                     "revision_conflict",
-                    f"Xung đột phiên bản: kỳ vọng {expected_revision}, hiện tại {row['revision']}.",
+                    f"Revision conflict: expected {expected_revision}, current {row['revision']}.",
                     {"current_revision": row["revision"]},
                 )
             if row["status"] != "needs_review":
                 raise StoreError(
                     409,
                     "invalid_state_transition",
-                    f"Chỉ được duyệt chứng từ ở trạng thái 'needs_review' (hiện tại '{row['status']}').",
+                    f"Documents can only be approved in 'needs_review' status (current '{row['status']}').",
                 )
             if row["current_data_json"] is None:
-                raise StoreError(409, "missing_current_data", "Chứng từ chưa có dữ liệu để duyệt.")
+                raise StoreError(409, "missing_current_data", "Document has no extracted data to approve.")
 
             current_data = InvoiceExtraction.model_validate_json(row["current_data_json"])
             business_key = compute_business_key(current_data)
@@ -871,14 +871,14 @@ class InvoiceStore:
                 raise StoreError(
                     409,
                     "duplicate_business_key",
-                    f"Khóa nghiệp vụ ({business_key}) đã được giữ chỗ bởi chứng từ {conflict_id}.",
+                    f"Business key ({business_key}) is already reserved by document {conflict_id}.",
                     {"conflicting_document_id": conflict_id, "business_key": business_key},
                 )
             if not validation.is_valid:
                 raise StoreError(
                     409,
                     "validation_blocking_errors",
-                    "Chứng từ còn lỗi chặn duyệt; vui lòng sửa và lưu trước khi duyệt.",
+                    "Document still has blocking validation errors; please fix and save before approving.",
                     {"issues": validation.issues_as_dicts()},
                 )
 
@@ -903,7 +903,7 @@ class InvoiceStore:
                 document_id=document_id,
                 event="document_approved",
                 actor=actor,
-                reason=(reason or "").strip() or "Đã đối chiếu bản gốc và duyệt chứng từ.",
+                reason=(reason or "").strip() or "Verified against source document and approved.",
                 revision=new_revision,
                 before_json=json.dumps({"status": "needs_review"}, ensure_ascii=False),
                 after_json=json.dumps(
@@ -924,7 +924,7 @@ class InvoiceStore:
     ) -> dict[str, Any]:
         clean_reason = reason.strip()
         if not clean_reason:
-            raise StoreError(400, "missing_reason", "Cần nhập lý do khi từ chối chứng từ.")
+            raise StoreError(400, "missing_reason", "Please enter a reason when rejecting a document.")
 
         now = _utc_now()
         with self._write_tx() as conn:
@@ -933,14 +933,14 @@ class InvoiceStore:
                 raise StoreError(
                     409,
                     "revision_conflict",
-                    f"Xung đột phiên bản: kỳ vọng {expected_revision}, hiện tại {row['revision']}.",
+                    f"Revision conflict: expected {expected_revision}, current {row['revision']}.",
                     {"current_revision": row["revision"]},
                 )
             if row["status"] not in ("uploaded", "needs_review", "failed"):
                 raise StoreError(
                     409,
                     "invalid_state_transition",
-                    f"Không thể từ chối chứng từ ở trạng thái '{row['status']}'.",
+                    f"Cannot reject document in '{row['status']}' status.",
                 )
 
             new_revision = row["revision"] + 1
@@ -985,14 +985,14 @@ class InvoiceStore:
                 raise StoreError(
                     409,
                     "revision_conflict",
-                    f"Xung đột phiên bản: kỳ vọng {expected_revision}, hiện tại {row['revision']}.",
+                    f"Revision conflict: expected {expected_revision}, current {row['revision']}.",
                     {"current_revision": row["revision"]},
                 )
             if row["status"] != "processing":
                 raise StoreError(
                     409,
                     "invalid_state_transition",
-                    f"Chỉ được recover khi chứng từ ở trạng thái 'processing' (hiện tại '{row['status']}').",
+                    f"Can only recover a document in 'processing' status (current '{row['status']}').",
                 )
 
             attempt_id = row["active_attempt_id"]
@@ -1055,14 +1055,14 @@ class InvoiceStore:
                     raise StoreError(
                         500,
                         "missing_erp_draft",
-                        f"Trạng thái là 'exported' nhưng thiếu bản nháp cho '{document_id}'.",
+                        f"Status is 'exported' but no ERP draft exists for '{document_id}'.",
                     )
                 self._insert_audit_log(
                     conn,
                     document_id=document_id,
                     event="erp_draft_replayed",
                     actor=actor,
-                    reason=f"Replay idempotent trả lại bản nháp {draft_row['id']}.",
+                    reason=f"Idempotent replay returned existing ERP draft {draft_row['id']}.",
                     revision=row["revision"],
                     created_at=now,
                 )
@@ -1077,20 +1077,20 @@ class InvoiceStore:
                 raise StoreError(
                     409,
                     "invalid_state_transition",
-                    f"Chỉ được xuất ERP sau khi chứng từ ở trạng thái 'approved' (hiện tại '{row['status']}').",
+                    f"ERP export is only allowed in 'approved' status (current '{row['status']}').",
                 )
             if expected_revision is not None and row["revision"] != expected_revision:
                 raise StoreError(
                     409,
                     "revision_conflict",
-                    f"Xung đột phiên bản: kỳ vọng {expected_revision}, hiện tại {row['revision']}.",
+                    f"Revision conflict: expected {expected_revision}, current {row['revision']}.",
                     {"current_revision": row["revision"]},
                 )
 
             current_data = InvoiceExtraction.model_validate_json(row["current_data_json"])
             business_key = row["approved_business_key"] or compute_business_key(current_data)
             if not business_key:
-                raise StoreError(409, "missing_business_key", "Thiếu khóa nghiệp vụ để tạo ERP draft.")
+                raise StoreError(409, "missing_business_key", "Missing business key required to create an ERP draft.")
 
             draft_id = f"ERP-{uuid4().hex[:10].upper()}"
             new_revision = row["revision"] + 1
@@ -1131,7 +1131,7 @@ class InvoiceStore:
                 document_id=document_id,
                 event="erp_draft_exported",
                 actor=actor,
-                reason=f"Tạo bản nháp ERP cục bộ {draft_id}",
+                reason=f"Created local ERP draft {draft_id}",
                 revision=new_revision,
                 before_json=json.dumps({"status": "approved"}),
                 after_json=payload_json,

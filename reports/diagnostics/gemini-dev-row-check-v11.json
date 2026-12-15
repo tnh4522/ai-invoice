@@ -19,7 +19,7 @@
   "schema_sha256": "e7d793359765fc270843082a14a3302a9d1f066fe5fb8cfe4088148199da6760",
   "prompt_version": "invoice-extraction-v1.1",
   "dataset_version": "synthetic-v1.0",
-  "disclaimer": "Đánh giá đầu ra thô. Mẫu số gồm toàn bộ tập dữ liệu, kể cả tệp chưa chạy và lượt lỗi.",
+  "disclaimer": "Raw output evaluation. Denominator includes the entire split, including unattempted files and errors.",
   "metrics": {
     "total_documents": 9,
     "predicted_documents": 7,

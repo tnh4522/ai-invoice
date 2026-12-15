@@ -377,7 +377,7 @@ class TestEdgeCases(unittest.TestCase):
             f"/api/documents/{doc['id']}/review",
             json={
                 "expected_revision": doc["revision"],
-                "reason": "Sửa tên supplier theo tiêu đề chứng từ gốc",
+                "reason": "Corrected supplier name from source document header",
                 "data": fixed,
             },
         )
@@ -406,7 +406,7 @@ class TestEdgeCases(unittest.TestCase):
 
         rej = client.post(
             f"/api/documents/{doc['id']}/reject",
-            json={"expected_revision": doc["revision"], "reason": "Hóa đơn mẫu test reject"},
+            json={"expected_revision": doc["revision"], "reason": "Sample invoice rejection test"},
         )
         self.assertEqual(rej.status_code, 200)
         self.assertEqual(rej.json()["document"]["status"], "rejected")

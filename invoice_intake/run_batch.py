@@ -54,7 +54,7 @@ def _gemini_config(root: Path, model_override: str | None, key_index: int | None
     key_name = "GEMINI_API_KEY" if key_index is None else f"GEMINI_API_KEY_{key_index}"
     missing = [name for name, value in ((key_name, key), ("GEMINI_MODEL", model)) if not value]
     if missing:
-        raise ValueError(f"Thiếu {', '.join(missing)} trong môi trường hoặc .env. Chưa gửi yêu cầu Gemini.")
+        raise ValueError(f"Missing {', '.join(missing)} in environment or .env. No Gemini request was sent.")
     return key, model
 
 
@@ -97,8 +97,8 @@ def _check_daily_retry(row: dict[str, Any], completed_at: str) -> None:
             continue
         if retry_at.tzinfo is not None and datetime.now(timezone.utc) < retry_at:
             raise ValueError(
-                f"Đã hết hạn mức ngày. Thử lại {row['doc_id']} từ "
-                f"{retry_at.astimezone().isoformat(timespec='seconds')}. Chưa gửi yêu cầu Gemini."
+                f"Daily quota exhausted. Retry {row['doc_id']} from "
+                f"{retry_at.astimezone().isoformat(timespec='seconds')}. No Gemini request was sent."
             )
 
 
@@ -110,13 +110,13 @@ def _load_previous(
     for key in ("provider", "requested_model", "split", "dataset_version", "prompt_version",
                 "prompt_sha256", "schema_sha256"):
         if key not in meta or meta[key] != settings[key]:
-            raise ValueError(f"Không thể chạy tiếp vì {key} khác lượt trước.")
+            raise ValueError(f"Cannot resume because {key} differs from the previous run.")
     rows = previous["predictions"]
     if len(rows) > len(selected):
-        raise ValueError("Lượt trước có nhiều chứng từ hơn phạm vi đã chọn.")
+        raise ValueError("Previous run contains more documents than the selected scope.")
     for row, entry in zip(rows, selected):
         if row["doc_id"] != entry["doc_id"] or row["sha256"] != entry["sha256"]:
-            raise ValueError(f"Chứng từ {entry['doc_id']} khác lượt trước.")
+            raise ValueError(f"Document {entry['doc_id']} differs from the previous run.")
     # Respect the retry window recorded for this batch, even after a key change.
     if meta.get("completed_at"):
         for row in rows:
@@ -147,7 +147,7 @@ def run_batch(
 
     if out_file.exists():
         raise FileExistsError(
-            f"File đầu ra '{out_file}' đã tồn tại. Batch không ghi đè file cũ; hãy chọn tên file khác."
+            f"Output file '{out_file}' already exists. Batch will not overwrite existing files; choose a different filename."
         )
 
     manifest = json.loads(resolved_manifest.read_text(encoding="utf-8"))
@@ -158,17 +158,17 @@ def run_batch(
         selected = [d for d in all_docs if d["split"] == split]
 
     if not selected:
-        raise ValueError(f"Không tìm thấy tài liệu nào cho split '{split}'.")
+        raise ValueError(f"No documents found for split '{split}'.")
 
     total_in_split = len(selected)
     if limit is not None:
         if limit < 1:
-            raise ValueError("--limit phải >= 1.")
+            raise ValueError("--limit must be >= 1.")
         selected = selected[:limit]
 
     requested_model = model_override or getattr(provider, "model", None)
     if isinstance(provider, GeminiProvider) and provider.prompt_version != prompt_version:
-        raise ValueError("Phiên bản prompt của GeminiProvider khác cấu hình batch.")
+        raise ValueError("GeminiProvider prompt_version does not match batch configuration.")
     if provider is None:
         if provider_name == "fixture":
             provider = FixtureProvider(
@@ -185,14 +185,14 @@ def run_batch(
                 prompt_version=prompt_version,
             )
         else:
-            raise ValueError(f"Provider không hợp lệ: '{provider_name}'. Chọn 'fixture' hoặc 'gemini'.")
+            raise ValueError(f"Invalid provider: '{provider_name}'. Choose 'fixture' or 'gemini'.")
 
     # Verify the entire selection before the first request. Send these exact bytes.
     inputs = []
     for entry in selected:
         content = (root / entry["file_path"]).read_bytes()
         if hashlib.sha256(content).hexdigest() != entry["sha256"]:
-            raise ValueError(f"SHA-256 không khớp manifest cho {entry['doc_id']}.")
+            raise ValueError(f"SHA-256 mismatch against manifest for {entry['doc_id']}.")
         inputs.append(content)
 
     out_file.parent.mkdir(parents=True, exist_ok=True)
@@ -215,7 +215,7 @@ def run_batch(
         if i >= len(predictions) or _retryable_row(predictions[i])
     ]
     if not pending:
-        raise ValueError("Lượt trước đã xử lý đủ phạm vi này.")
+        raise ValueError("Previous run already completed this scope.")
     resumed_count = len(selected) - len(pending)
     started_at = _utc_now()
     consecutive_failures = 0
@@ -317,15 +317,15 @@ def run_batch(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Chạy trích xuất batch độc lập với giao diện.")
+    parser = argparse.ArgumentParser(description="Run batch extraction independently of the web UI.")
     parser.add_argument("--provider", choices=["fixture", "gemini"], default="fixture")
     parser.add_argument("--split", choices=["dev", "test", "all"], default="test")
     parser.add_argument("--limit", type=int, default=None)
-    parser.add_argument("--resume-from", help="Tệp dự đoán trước đó của cùng model, prompt, schema và split.")
+    parser.add_argument("--resume-from", help="Previous predictions file with matching model, prompt, schema, and split.")
     parser.add_argument("--model", type=str, default=None)
-    parser.add_argument("--key-index", type=int, help="Chọn GEMINI_API_KEY_N theo số thứ tự N.")
+    parser.add_argument("--key-index", type=int, help="Select numbered GEMINI_API_KEY_N by slot N.")
     parser.add_argument("--prompt-version", default=PROMPT_VERSION,
-                        help="invoice-extraction-v1.1 thử đối chiếu số dòng, mặc định dùng v1.0.")
+                        help="Use invoice-extraction-v1.1 to check item row count; defaults to v1.0.")
     parser.add_argument("--manifest", type=str, default=None)
     parser.add_argument("--output", type=str, required=True)
     args = parser.parse_args(argv)
@@ -343,7 +343,7 @@ def main(argv: list[str] | None = None) -> int:
             prompt_version=args.prompt_version,
         )
     except Exception as exc:
-        print(f"Lỗi batch: {exc}", file=sys.stderr)
+        print(f"Batch error: {exc}", file=sys.stderr)
         return 1
 
     meta = report["run_metadata"]

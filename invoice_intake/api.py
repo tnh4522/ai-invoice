@@ -51,12 +51,12 @@ class InspectedFile:
 def inspect_uploaded_bytes(file_bytes: bytes) -> InspectedFile:
     """Inspect real file magic bytes and decode structure without trusting extension/MIME."""
     if not file_bytes:
-        raise StoreError(400, "empty_file", "File tải lên bị rỗng.")
+        raise StoreError(400, "empty_file", "Uploaded file is empty.")
     if len(file_bytes) > MAX_UPLOAD_BYTES:
         raise StoreError(
             413,
             "file_too_large",
-            f"Kích thước file vượt quá giới hạn {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB.",
+            f"File size exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB limit.",
         )
 
     sha256 = hashlib.sha256(file_bytes).hexdigest()
@@ -67,15 +67,15 @@ def inspect_uploaded_bytes(file_bytes: bytes) -> InspectedFile:
             page_count = doc.page_count
             doc.close()
         except Exception as exc:
-            raise StoreError(400, "corrupt_pdf", f"File PDF bị lỗi hoặc không đọc được: {exc}") from exc
+            raise StoreError(400, "corrupt_pdf", f"PDF file is corrupt or unreadable: {exc}") from exc
 
         if page_count < 1:
-            raise StoreError(400, "empty_pdf", "File PDF không có trang nào.")
+            raise StoreError(400, "empty_pdf", "PDF file contains no pages.")
         if page_count > MAX_PDF_PAGES:
             raise StoreError(
                 400,
                 "pdf_too_many_pages",
-                f"File PDF có {page_count} trang, vượt giới hạn {MAX_PDF_PAGES} trang.",
+                f"PDF file has {page_count} pages, exceeding the {MAX_PDF_PAGES}-page limit.",
             )
         return InspectedFile(
             mime_type="application/pdf",
@@ -97,13 +97,13 @@ def inspect_uploaded_bytes(file_bytes: bytes) -> InspectedFile:
                     raise StoreError(
                         400,
                         "unsupported_file_type",
-                        "Chỉ hỗ trợ chứng từ PDF, PNG hoặc JPEG.",
+                        "Only PDF, PNG, or JPEG documents are supported.",
                     )
                 if width <= 0 or height <= 0 or width * height > MAX_IMAGE_PIXELS:
                     raise StoreError(
                         400,
                         "image_too_many_pixels",
-                        f"Ảnh có {width * height:,} pixel, vượt giới hạn {MAX_IMAGE_PIXELS:,} pixel.",
+                        f"Image has {width * height:,} pixels, exceeding the {MAX_IMAGE_PIXELS:,}-pixel limit.",
                     )
                 img.verify()
             with Image.open(io.BytesIO(file_bytes)) as img_load:
@@ -111,7 +111,7 @@ def inspect_uploaded_bytes(file_bytes: bytes) -> InspectedFile:
         except StoreError:
             raise
         except (UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError) as exc:
-            raise StoreError(400, "corrupt_image", f"File ảnh bị lỗi hoặc không hợp lệ: {exc}") from exc
+            raise StoreError(400, "corrupt_image", f"Image file is corrupt or invalid: {exc}") from exc
         finally:
             Image.MAX_IMAGE_PIXELS = previous_max
 
@@ -129,7 +129,7 @@ def inspect_uploaded_bytes(file_bytes: bytes) -> InspectedFile:
     raise StoreError(
         400,
         "unsupported_file_type",
-        "Định dạng file không được hỗ trợ. Chỉ chấp nhận PDF, PNG hoặc JPEG hợp lệ.",
+        "Unsupported file format. Only valid PDF, PNG, or JPEG files are accepted.",
     )
 
 
@@ -145,7 +145,7 @@ async def _read_upload_bounded(upload: UploadFile) -> bytes:
             raise StoreError(
                 413,
                 "file_too_large",
-                f"Kích thước file vượt quá giới hạn {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB.",
+                f"File size exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB limit.",
             )
         chunks.append(chunk)
     return b"".join(chunks)
@@ -185,7 +185,7 @@ def create_app(
 
     app = FastAPI(
         title="AI Invoice Intake & Review",
-        description="Tiếp nhận hóa đơn mua hàng, trích xuất có cấu trúc, đối chiếu/duyệt và tạo bản nháp ERP cục bộ.",
+        description="Purchase invoice intake, structured AI extraction, human review/approval, and local mock ERP draft creation.",
         version="1.0.0",
     )
     app.state.store = store
@@ -255,7 +255,7 @@ def create_app(
         info = store.get_document_file_info(document_id)
         path = Path(info["storage_path"])
         if not path.exists():
-            raise StoreError(404, "stored_file_missing", "File gốc không tồn tại trên đĩa.")
+            raise StoreError(404, "stored_file_missing", "Original stored file is missing on disk.")
         return FileResponse(
             path=path,
             media_type=info["mime_type"],
@@ -276,7 +276,7 @@ def create_app(
             raise StoreError(
                 400,
                 "unknown_provider",
-                f"Provider '{provider_name}' không tồn tại.",
+                f"Provider '{provider_name}' does not exist.",
             )
 
         configured_model = req.model
@@ -313,7 +313,7 @@ def create_app(
         try:
             file_bytes = Path(doc_meta["storage_path"]).read_bytes()
         except OSError:
-            result = failure("file_read_failed", "Không đọc được tệp gốc. Kiểm tra tệp trước khi thử lại.", 0)
+            result = failure("file_read_failed", "Unable to read source file. Check the file before retrying.", 0)
         else:
             try:
                 result = provider.extract(
@@ -324,7 +324,7 @@ def create_app(
                     model_override=req.model,
                 )
             except Exception:
-                result = failure("provider_exception", "Dịch vụ trích xuất gặp lỗi ngoài dự kiến.", 1)
+                result = failure("provider_exception", "Extraction provider failed with an unexpected error.", 1)
         updated_doc, discarded = store.finalize_extraction(
             document_id,
             attempt_token=attempt_token,
@@ -336,7 +336,7 @@ def create_app(
             raise StoreError(
                 409,
                 "attempt_discarded",
-                "Phiên xử lý đã bị recover trước khi kết quả trả về; kết quả được lưu dạng discarded.",
+                "Processing attempt was recovered before the result returned; result was saved as discarded.",
                 {"document": updated_doc},
             )
         return {"document": updated_doc}
@@ -423,10 +423,10 @@ def create_app(
     async def get_demo_sample_file(filename: str) -> FileResponse:
         safe = Path(filename).name
         if safe != filename or not re.fullmatch(r"[A-Za-z0-9._-]+\.(pdf|png|jpg|jpeg)", safe):
-            raise StoreError(400, "invalid_sample_name", "Tên file mẫu không hợp lệ.")
+            raise StoreError(400, "invalid_sample_name", "Invalid demo sample filename.")
         path = app.state.demo_dir / safe
         if not path.exists():
-            raise StoreError(404, "sample_not_found", f"Không tìm thấy mẫu demo '{safe}'.")
+            raise StoreError(404, "sample_not_found", f"Demo sample '{safe}' not found.")
         media = "application/pdf" if safe.endswith(".pdf") else "image/png"
         return FileResponse(path=path, media_type=media)
 
@@ -442,13 +442,13 @@ def create_app(
     @app.get("/api/reports/{report_name}")
     async def get_report(report_name: str) -> JSONResponse:
         if ".." in report_name or not SAFE_REPORT_NAME.fullmatch(report_name):
-            raise StoreError(400, "invalid_report_name", "Tên báo cáo không hợp lệ.")
+            raise StoreError(400, "invalid_report_name", "Invalid report filename.")
         reports_root = app.state.reports_dir.resolve()
         path = (reports_root / report_name).resolve()
         if path.parent != reports_root:
-            raise StoreError(400, "invalid_report_name", "Tên báo cáo không hợp lệ.")
+            raise StoreError(400, "invalid_report_name", "Invalid report filename.")
         if not path.exists():
-            raise StoreError(404, "report_not_found", f"Không tìm thấy báo cáo '{report_name}'.")
+            raise StoreError(404, "report_not_found", f"Report '{report_name}' not found.")
         return JSONResponse(content=json.loads(path.read_text(encoding="utf-8")))
 
     return app

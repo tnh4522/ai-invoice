@@ -1,32 +1,32 @@
 # AI Invoice Intake & Review
 
-Bản demo chạy cục bộ tiếp nhận hóa đơn mua hàng (PDF, PNG, JPEG), trích xuất có cấu trúc (mô phỏng mặc định bằng `fixture` hoặc gọi Gemini Developer API qua REST), kiểm tra quy tắc nghiệp vụ bằng `Decimal`, hỗ trợ người duyệt đối chiếu/chỉnh sửa có phiên bản và audit, chống trùng hai lớp và xuất bản nháp ERP cục bộ idempotent.
+A locally runnable demo for purchase invoice intake (PDF, PNG, JPEG), structured AI extraction (default simulated `fixture` provider or live Gemini Developer API over REST), `Decimal`-based business rule validation, revision-aware human review/editing with an audit trail, two-layer deduplication, and idempotent local ERP draft export.
 
-## Phạm vi & Giới hạn hiện tại
+## Scope & Current Limitations
 
-- **Đầu vào:** PDF (`<= 10 trang`), PNG, JPEG (`<= 20,000,000` pixel), tối đa `10 MiB`. Xác thực theo magic bytes và decode thực tế (không tin phần mở rộng hay `Content-Type` từ client).
-- **Chứng từ MVP:** Hóa đơn mua hàng dương (`document_type = "invoice"`), đơn vị tiền tệ `USD`. Chưa hỗ trợ credit note, số âm, đa tiền tệ (như VND), chiết khấu toàn hóa đơn, nhiều mức thuế trên dòng hàng hoặc làm tròn khác `ROUND_HALF_UP`.
-- **Trích xuất AI** mặc định dùng `fixture` (offline, có lỗi cố ý để kiểm thử quy trình). Chế độ `gemini` gọi REST `generateContent` khi cấu hình khóa API và `GEMINI_MODEL`. Ứng dụng không tự chuyển sang `fixture` khi Gemini lỗi.
-- **Đích đến:** Bản nháp ERP mô phỏng cục bộ (`erp_drafts` trong SQLite); chưa tích hợp ERP bên ngoài, email/Drive, phân quyền đa người dùng hay hàng đợi xử lý nền.
-- **Đánh giá:** Bộ 60 chứng từ hoàn toàn giả lập (`52 PDF + 8 PNG`, 4 nhóm layout: `classic`, `banded`, `compact` cho `dev`; `receipt` và nhà cung cấp tách biệt cho `test`). Kết quả `fixture` là kiểm thử bộ chấm điểm, **không** đại diện cho độ chính xác của mô hình AI thật.
+- **Inputs:** PDF (`<= 10 pages`), PNG, JPEG (`<= 20,000,000` pixels), up to `10 MiB`. Validated by magic bytes and real binary decoding (never trusting client file extensions or `Content-Type` headers).
+- **MVP Documents:** Positive purchase invoices (`document_type = "invoice"`) in `USD`. Credit notes, negative amounts, multiple currencies (such as VND), invoice-level discounts, multiple tax rates per line item, and rounding modes other than `ROUND_HALF_UP` are not yet supported.
+- **AI Extraction** defaults to `fixture` (offline, with intentional defects to exercise the review workflow). `gemini` mode calls REST `generateContent` when an API key and `GEMINI_MODEL` are configured. The app never falls back silently to `fixture` when Gemini fails.
+- **Destination:** Local mock ERP drafts (`erp_drafts` table in SQLite); no external ERP integration, email/Drive ingestion, multi-user RBAC, or background worker queue yet.
+- **Evaluation:** A 60-document fully synthetic dataset (`52 PDF + 8 PNG`, 4 layout groups: `classic`, `banded`, `compact` for `dev`; held-out `receipt` layout and separate suppliers for `test`). `fixture` results test the scorer and defect detection, **not** real AI model accuracy.
 
-## Cấu trúc thư mục
+## Directory Structure
 
-- `invoice_intake/schema.py` — Hợp đồng dữ liệu Pydantic `strict=True`, `extra="forbid"` và `gemini_response_schema()`.
-- `invoice_intake/validation.py` — Quy tắc nghiệp vụ, tính toán `Decimal` (`ROUND_HALF_UP`) và tính `business_key`.
-- `invoice_intake/provider.py` — `FixtureProvider` và `GeminiProvider` (REST HTTPS, tối đa 3 lần gọi cho mỗi tệp khi timeout, lỗi kết nối, 429 tạm thời hoặc 5xx, dừng ngay khi hết hạn mức ngày).
-- `invoice_intake/store.py` — SQLite (`documents`, `extraction_runs`, `audit_log`, `erp_drafts`), transaction ngắn `BEGIN IMMEDIATE`, `expected_revision`, `recover`, idempotent export.
-- `invoice_intake/api.py` — FastAPI endpoints (`/api/documents...`, `/api/erp-drafts`, `/docs`) và static UI.
-- `static/` — Giao diện duyệt tiếng Việt (`index.html`, `styles.css`, `app.js`).
-- `invoice_intake/dataset.py` — Trình sinh 60 chứng từ giả lập (`dataset/`) và 3 mẫu demo (`demo/`).
-- `invoice_intake/run_batch.py` — Chạy trích xuất batch độc lập với UI (không ghi đè file cũ).
-- `invoice_intake/evaluate.py` — Bộ chấm điểm raw predictions với gold labels (không loại lỗi khỏi mẫu số).
-- `tests/` — Kiểm thử Python với `unittest`, `FastAPI TestClient` và `httpx.MockTransport`. Các ca Playwright nằm trong `tests/e2e/`.
-- `reports/` — Báo cáo đánh giá và `reports/verification.json`.
+- `invoice_intake/schema.py` — Pydantic data contract with `strict=True`, `extra="forbid"`, and `gemini_response_schema()`.
+- `invoice_intake/validation.py` — Business rules, `Decimal` (`ROUND_HALF_UP`) arithmetic, and `business_key` calculation.
+- `invoice_intake/provider.py` — `FixtureProvider` and `GeminiProvider` (HTTPS REST, up to 3 attempts per file on timeouts, transport errors, transient 429s, or 5xx; stops immediately on daily quota exhaustion).
+- `invoice_intake/store.py` — SQLite persistence (`documents`, `extraction_runs`, `audit_log`, `erp_drafts`), short `BEGIN IMMEDIATE` transactions, `expected_revision` concurrency checks, `recover`, and idempotent export.
+- `invoice_intake/api.py` — FastAPI endpoints (`/api/documents...`, `/api/erp-drafts`, `/docs`) and static UI serving.
+- `static/` — English review web UI (`index.html`, `styles.css`, `app.js`).
+- `invoice_intake/dataset.py` — Generator for the 60 synthetic dataset documents (`dataset/`) and 3 demo samples (`demo/`).
+- `invoice_intake/run_batch.py` — Standalone batch extraction CLI independent of the web UI (never overwrites existing output files).
+- `invoice_intake/evaluate.py` — Scorer comparing raw predictions against gold labels (never excluding failed extractions from the denominator).
+- `tests/` — Python tests with `unittest`, `FastAPI TestClient`, and `httpx.MockTransport`. Playwright browser tests live in `tests/e2e/`.
+- `reports/` — Evaluation reports and `reports/verification.json`.
 
-## Cài đặt và chạy cục bộ
+## Setup and Running Locally
 
-Môi trường tham chiếu dùng Python 3.14.5. Bộ kiểm thử trình duyệt dùng Node.js 24 và npm. Các phiên bản thư viện Python và Playwright được cố định trong [constraints.txt](constraints.txt) và [package-lock.json](package-lock.json).
+The reference environment uses Python 3.14.5. Browser tests use Node.js 24 and npm. Python and Playwright dependency versions are pinned in [constraints.txt](constraints.txt) and [package-lock.json](package-lock.json).
 
 ### Windows PowerShell
 
@@ -36,7 +36,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m invoice_intake
 ```
 
-Mở trình duyệt tại `http://127.0.0.1:8000` (tài liệu API tương tác tại `http://127.0.0.1:8000/docs`).
+Open `http://127.0.0.1:8000` in your browser (interactive API docs at `http://127.0.0.1:8000/docs`).
 
 ### macOS / Linux
 
@@ -46,38 +46,38 @@ python3 -m venv .venv
 .venv/bin/python -m invoice_intake
 ```
 
-### Tùy chọn cấu hình Gemini REST API
+### Optional Gemini REST API Configuration
 
-Cấu hình các biến môi trường trước khi chạy batch hoặc chọn provider `gemini` (chọn model hỗ trợ đầu vào PDF/ảnh và JSON structured output):
+Set these environment variables before running a batch or selecting the `gemini` provider (choose a model that supports PDF/image input and structured JSON output):
 
 ```powershell
 $env:GEMINI_API_KEY = "your-api-key"
 $env:GEMINI_MODEL = "your-compatible-gemini-model"
 ```
 
-Web app và `run_batch` đọc cấu hình Gemini từ `.env` ở thư mục gốc. Biến môi trường cùng tên được ưu tiên. Với nhiều khóa như `GEMINI_API_KEY_1`, `GEMINI_API_KEY_2`, đặt `GEMINI_KEY_INDEX=2` để chọn khóa thứ hai rồi khởi động lại máy chủ. Tham số `--key-index 2` của batch chọn khóa cho riêng lượt đó. Nếu không chọn số, ứng dụng ưu tiên `GEMINI_API_KEY` rồi đến `GEMINI_API_KEY_1`. Khi chọn một số chưa cấu hình, batch báo thiếu khóa. [Cấu hình mẫu](.env.example)
+Both the web app and `run_batch` load Gemini settings from `.env` in the repository root, with process environment variables taking precedence. For numbered keys such as `GEMINI_API_KEY_1` and `GEMINI_API_KEY_2`, set `GEMINI_KEY_INDEX=2` to select the second key and restart the server. In `run_batch`, pass `--key-index 2` to select a key for that run only. When no index is selected, the app checks `GEMINI_API_KEY` first and falls back to `GEMINI_API_KEY_1`. Selecting an unconfigured slot fails fast with a missing-key error. See [.env.example](.env.example).
 
-Mỗi lượt chạy dùng một khóa. Các khóa cùng dự án chia sẻ hạn mức. Khi chạy tiếp, batch tôn trọng thời gian chờ Google đã trả về cho lượt trước kể cả khi đổi khóa. Ứng dụng không tự xoay vòng khóa. [Hạn mức Gemini](https://ai.google.dev/gemini-api/docs/rate-limits)
+Each run uses a single key. Keys belonging to the same project share quota. When resuming, `run_batch` respects any retry window returned by Google on the prior run, even if you switch keys. The application does not automatically rotate keys. See [Gemini Rate Limits](https://ai.google.dev/gemini-api/docs/rate-limits).
 
-## Duyệt và chỉnh sửa
+## Review and Editing
 
-Trong mục **Trích dẫn từ chứng từ gốc**, chỉnh số trang theo bản gốc, nhập lý do và chọn **Lưu chỉnh sửa**. Mỗi số trang phải là số nguyên từ 1 đến số trang của chứng từ. Lịch sử Audit ghi giá trị trước và sau khi sửa. Sau khi lưu, cần xác nhận lại việc đối chiếu trước khi duyệt.
+In the **Source Evidence** section, adjust page numbers to match the source document, enter an audit reason, and click **Save Review**. Each page number must be an integer between 1 and the document's page count. The audit log records both before and after states. After saving an edit, you must re-check the source verification box before approving.
 
-Nếu hai người lưu cùng một phiên bản, người lưu sau có thể xem các giá trị khác nhau, chọn phần muốn giữ và áp dụng vào biểu mẫu để kiểm tra trước khi lưu lại. Dòng hàng và trích dẫn được chọn theo từng danh sách. Khi đổi chứng từ, chọn **Hủy** trong hộp thoại bỏ chỉnh sửa để tiếp tục làm việc trên bản đang nhập.
+If two reviewers edit the same revision concurrently, the second save sees a revision conflict dialog showing differing values, allowing them to keep selected edits and apply them to the form for review before saving again. Line items and evidence lists are selected as whole lists. When switching documents or filters with unsaved edits, click **Cancel** in the discard confirmation dialog to keep editing your current draft.
 
-API `POST /api/documents/{id}/approve` yêu cầu `expected_revision` hiện hành và `confirmed` là boolean. Ví dụ sau dùng phiên bản 4.
+`POST /api/documents/{id}/approve` requires the current `expected_revision` and an explicit boolean `confirmed`. For example, at revision 4:
 
 ```json
 {"expected_revision": 4, "confirmed": true}
 ```
 
-Thiếu `confirmed` hoặc sai kiểu trả HTTP 422. Giá trị `false` trả HTTP 400 với mã `confirmation_required`. Khi đã xác nhận mà chứng từ còn lỗi chặn, API trả HTTP 409.
+Missing `confirmed` or passing a non-boolean value returns HTTP 422. Passing `false` returns HTTP 400 with `confirmation_required`. Passing `true` while blocking validation errors remain returns HTTP 409.
 
-## Kiểm thử và Đánh giá
+## Testing and Evaluation
 
-### Kiểm thử offline và trên trình duyệt
+### Offline and Browser Testing
 
-Từ thư mục gốc, sau bước cài Python ở trên, chạy các lệnh sau trong PowerShell.
+From the repository root, after installing Python dependencies above, run the following commands in PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
@@ -87,30 +87,30 @@ npx playwright install chromium
 .\.venv\Scripts\python.exe tests/run_e2e.py
 ```
 
-Trên macOS/Linux, dùng `.venv/bin/python` thay cho `.\.venv\Scripts\python.exe`. Trên Ubuntu mới, dùng `npx playwright install --with-deps chromium` để cài cả thư viện hệ thống.
+On macOS/Linux, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`. On newer Ubuntu versions, run `npx playwright install --with-deps chromium` to install system libraries too.
 
-Để chạy riêng ca chênh lệch 0,01 USD, dùng `.\.venv\Scripts\python.exe tests/run_e2e.py demo-007.spec.js`. Mỗi lần chạy, script khởi động FastAPI trên cổng localhost riêng, dùng provider `fixture`, SQLite và uploads trong thư mục tạm, rồi dọn dữ liệu khi kết thúc. Ca này kiểm tra cả lý do chỉnh sửa, tổng tiền AI gốc, mã bản nháp sau hai lần xuất và tải lại cùng nội dung dưới tên khác.
+To run only the $0.01 discrepancy workflow test, execute `.\.venv\Scripts\python.exe tests/run_e2e.py demo-007.spec.js`. Each run starts FastAPI on an isolated localhost port using the `fixture` provider and temporary SQLite/upload directories, then cleans up on exit. This spec covers edit reasons, preserving original AI totals, idempotent ERP draft IDs across repeated exports, and re-uploading identical bytes under a new filename.
 
-Các ca còn lại kiểm tra hóa đơn PNG `demo-001`, trường hợp nhầm nhà cung cấp `demo-011`, báo cáo fixture, sửa trang trích dẫn và xung đột khi lưu từ hai tab. Mở kết quả cục bộ bằng `npx playwright show-report`. [GitHub Actions](.github/workflows/ci.yml) chạy các bước kiểm tra khi push hoặc mở pull request. Mỗi lượt chạy lưu báo cáo Playwright theo commit trong 14 ngày, kèm ảnh và trace cho ca thất bại.
+The remaining specs verify the `demo-001` PNG approval flow, the `demo-011` wrong-supplier correction flow, fixture and Gemini evaluation report viewing, out-of-bounds evidence page correction, and two-tab revision conflict resolution. View local test reports with `npx playwright show-report`. [GitHub Actions](.github/workflows/ci.yml) runs these checks on push and pull requests, uploading Playwright reports (and failure screenshots/traces) for 14 days per commit.
 
-### Chấm điểm trích xuất
+### Extraction Scoring
 
-Chạy batch mô phỏng và chấm điểm trên tập `test` (15 tài liệu layout `receipt`):
+Run a simulated fixture batch and score it on the `test` split (15 `receipt`-layout documents):
 
 ```powershell
 .\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider fixture --split test --output reports/my-fixture-predictions.json
 .\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions reports/my-fixture-predictions.json --split test --simulated --output reports/my-fixture-evaluation.json
 ```
 
-### Đánh giá Gemini
+### Gemini Evaluation
 
-Prompt mặc định là `invoice-extraction-v1.0`. Xem [kết quả dev và phân tích lỗi](KE-HOACH-HOAN-THIEN.md#chặng-3--đo-chất-lượng-trích-xuất-và-chi-phí) và [báo cáo tích lũy đợt 3](reports/gemini-dev-v1-part3-evaluation.json). Khi Google trả về thời gian chờ vì hết hạn mức ngày, `--resume-from` kiểm tra thời điểm đó trước khi gọi API và hiển thị giờ máy cục bộ nếu còn phải chờ.
+The default prompt is `invoice-extraction-v1.0`. See the [cumulative part-3 evaluation report](reports/gemini-dev-v1-part3-evaluation.json) and [part-4 evaluation report](reports/gemini-dev-v1-part4-evaluation.json). When Google returns a daily-quota retry delay, `--resume-from` checks that timestamp before sending any API request and displays the retry time in local time if waiting is still required.
 
-Để thử đối chiếu số dòng in trên hóa đơn, dùng `--prompt-version invoice-extraction-v1.1` cho một lượt dev riêng với tên đầu ra mới. So sánh với v1.0 trên cùng chứng từ, đặc biệt là dòng bị bỏ sót ở `dev-010`. Chỉ chọn phiên bản cho tập test sau khi đã so sánh kết quả dev.
+To test row-count verification against printed invoice lines, run `--prompt-version invoice-extraction-v1.1` on a separate dev run with a new output filename. Compare against `v1.0` on the same documents—especially the omitted line item in `dev-010`. Only select a prompt version for `test` after comparing dev results.
 
-Dùng dự án đã xác nhận Free tier trong Google AI Studio. Gói của dự án quyết định chi phí khi gửi yêu cầu. Cờ giá của bộ chấm chỉ dùng để tính báo cáo sau khi chạy. [Gói dịch vụ](https://aistudio.google.com/docs/billing) · [Đơn giá theo model](https://aistudio.google.com/docs/pricing)
+Use a project confirmed to be on the Free tier in Google AI Studio. Your project's billing plan determines actual request charges; the evaluator's rate flags only compute post-run report estimates. See [Billing docs](https://aistudio.google.dev/docs/billing) · [Model pricing](https://aistudio.google.dev/docs/pricing).
 
-Chạy từng bước trong PowerShell. Lệnh đầu gửi một ảnh giả lập `dev-001.png`. Kiểm tra `schema_ok`, `business_valid`, model trả về và `errors` trước khi chạy cả bộ dev. Lưu dự đoán thô trong `data/benchmark/` và báo cáo đánh giá trong `reports/` để xem ở tab **Báo cáo đánh giá**.
+Run step by step in PowerShell. The first command sends one synthetic image (`dev-001.png`) so you can verify `schema_ok`, `business_valid`, the returned model, and `errors` before running the full dev split. Save raw predictions under `data/benchmark/` and evaluation reports under `reports/` to inspect them in the **Evaluation Reports** UI tab.
 
 ```powershell
 .\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --limit 1 --output data/benchmark/check.json
@@ -118,17 +118,17 @@ Chạy từng bước trong PowerShell. Lệnh đầu gửi một ảnh giả l�
 .\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions data/benchmark/dev-a.json --split dev --rates-usd-per-million 0 0 0 --output reports/dev-a-evaluation.json
 ```
 
-Nếu gặp hạn mức ngày, batch dừng và lưu phần đã chạy. Khi hạn mức được cấp lại, dùng `--resume-from` với tệp dự đoán gần nhất và tên đầu ra mới. Ví dụ tiếp tục sau `dev-a.json` rồi chấm tệp tích lũy một lần.
+If daily quota is exhausted, the batch stops and saves completed rows. Once quota resets, pass `--resume-from` with the latest predictions file and a new output filename—for example, resuming after `dev-a.json` and scoring the accumulated file once:
 
 ```powershell
 .\.venv\Scripts\python.exe -m invoice_intake.run_batch --provider gemini --split dev --resume-from data/benchmark/dev-a.json --output data/benchmark/dev-b.json
 .\.venv\Scripts\python.exe -m invoice_intake.evaluate --predictions data/benchmark/dev-b.json --split dev --rates-usd-per-million 0 0 0 --output reports/dev-b-evaluation.json
 ```
 
-Lệnh kiểm tra phiên bản dataset, SHA-256 từng tệp, model yêu cầu, prompt và schema. Khi chạy tiếp, hãy chọn lại đúng khóa và dùng tên tệp mới để giữ nguyên lịch sử.
+Resuming verifies the dataset version, per-file SHA-256 checksums, requested model, prompt, and schema. Always re-select the appropriate key slot and choose a new output file to preserve run history.
 
-- Batch dừng và lưu kết quả khi gặp HTTP 401, 403, 404, 429 hoặc khi 3 chứng từ liên tiếp gặp lỗi kết nối, hết thời gian chờ hay HTTP 5xx sau các lần thử lại.
-- `--resume-from` chỉ gửi các tệp chưa chạy hoặc gặp các lỗi trên, kể cả lỗi ở giữa lượt. Công cụ cộng dồn số lần gọi, thời gian xử lý và token đã ghi nhận. Kết quả sai nghiệp vụ hoặc sai schema được giữ nguyên để chấm điểm.
-- Lệnh Gemini trả mã thoát 1 nếu còn tệp chưa chạy hoặc trích xuất lỗi. Có thể chấm tệp kết quả đã lưu. Báo cáo dev mặc định vẫn tính đủ 45 chứng từ. Sau khi hoàn tất dev và chốt cấu hình, đổi sang `--split test` với tên tệp riêng cho 15 chứng từ giữ lại.
+- The batch stops and saves partial results on HTTP 401, 403, 404, or 429, or when 3 consecutive documents fail after retries due to connection errors, timeouts, or HTTP 5xx responses.
+- `--resume-from` only retries unattempted files or rows with those transient/quota failures, even if they occurred mid-run, accumulating attempt counts, latency, and recorded token usage. Schema-invalid or business-invalid outputs are preserved for scoring.
+- A Gemini batch exits with code 1 if any selected files remain unattempted or failed extraction. Partial files can still be scored; dev reports keep all 45 dev documents in the denominator. Only switch to `--split test` with dedicated output filenames once dev tuning and configuration are locked.
 
-Ba đơn giá theo thứ tự là đầu vào chưa cache, đầu ra gồm token suy luận và đầu vào từ cache, tính bằng USD trên một triệu token. Với Free tier, ba giá trị bằng 0. Báo cáo ghi số lần thiếu thống kê token. Khi có đơn giá khác 0 và thiếu thống kê, chi phí ước tính để trống. Chỉ truyền `--billed-usd` nếu đã đối soát được tổng tiền cho đúng lượt chạy, kể cả lần thử lại. Chi phí trung bình chia cho số chứng từ đã gửi. [Mô tả usageMetadata](https://aistudio.google.com/api-reference/generate-content)
+The three rate arguments specify USD per million tokens in order: uncached input, output (including thinking tokens), and cached input. For Free tier runs, pass `0 0 0`. Reports track `attempts_without_full_usage`. When rates are non-zero and usage metadata is missing, estimated cost is omitted (`null`). Only pass `--billed-usd` when reconciled directly against billing for that exact run, including retries. Per-invoice cost divides total cost by attempted documents. See [generateContent & usageMetadata](https://aistudio.google.dev/api-reference/generate-content).

@@ -131,7 +131,7 @@ class TestStoreAndWorkflow(unittest.TestCase):
         updated = self.store.save_review(
             doc["id"],
             expected_revision=doc["revision"],
-            reason="Đối chiếu total trên trang 1",
+            reason="Verified total on page 1",
             data=fixed,
         )
         self.assertEqual(updated["original_data"]["total"], "275.00")
@@ -139,7 +139,7 @@ class TestStoreAndWorkflow(unittest.TestCase):
         self.assertEqual(updated["blocking_error_count"], 0)
         last_audit = updated["audit_log"][-1]
         self.assertEqual(last_audit["event"], "review_saved")
-        self.assertEqual(last_audit["reason"], "Đối chiếu total trên trang 1")
+        self.assertEqual(last_audit["reason"], "Verified total on page 1")
         self.assertEqual(last_audit["before"]["total"], "275.00")
         self.assertEqual(last_audit["after"]["total"], "274.00")
 
@@ -155,7 +155,7 @@ class TestStoreAndWorkflow(unittest.TestCase):
         fixed = self.store.save_review(
             doc["id"],
             expected_revision=doc["revision"],
-            reason="Đối chiếu trang 1",
+            reason="Verified on page 1",
             data=make_extraction(),
         )
         self.assertEqual(fixed["blocking_error_count"], 0)
@@ -314,7 +314,7 @@ class TestStoreAndWorkflow(unittest.TestCase):
             page_count=1,
         )
         rejected = self.store.reject_document(
-            doc["id"], expected_revision=doc["revision"], reason="Không phải hóa đơn mua hàng"
+            doc["id"], expected_revision=doc["revision"], reason="Not a purchase invoice"
         )
         self.assertEqual(rejected["status"], "rejected")
 

@@ -7,7 +7,7 @@
   "model": "fixture-sim-v1",
   "prompt_version": "invoice-extraction-v1.0",
   "dataset_version": "synthetic-v1.0",
-  "disclaimer": "Đây là kết quả đánh giá trên dữ liệu dự đoán mô phỏng (fixture), KHÔNG phản ánh độ chính xác của mô hình AI thật.",
+  "disclaimer": "This evaluation uses simulated predictions (fixture) and does NOT reflect real AI model accuracy.",
   "metrics": {
     "total_documents": 15,
     "predicted_documents": 15,

@@ -152,27 +152,27 @@ def evaluate_predictions(
         else [d for d in manifest["documents"] if d["split"] == split]
     )
     if not split_docs:
-        raise ValueError(f"Không có tài liệu nào trong manifest cho split '{split}'.")
+        raise ValueError(f"No documents found in manifest for split '{split}'.")
 
     pred_payload = json.loads(pred_file.read_text(encoding="utf-8"))
     run_meta = pred_payload.get("run_metadata", {})
     if run_meta.get("dataset_version") and run_meta["dataset_version"] != manifest.get("dataset_version"):
-        raise ValueError("Phiên bản dataset của lượt chạy khác manifest.")
+        raise ValueError("Run dataset version differs from manifest.")
     if split != "all" and run_meta.get("split") not in (None, "all", split):
-        raise ValueError("Split đã chọn khác split của lượt chạy.")
+        raise ValueError("Split selection differs from run split.")
     pred_by_id = {}
     for prediction in pred_payload.get("predictions", []):
         doc_id = prediction["doc_id"]
         if doc_id in pred_by_id:
-            raise ValueError(f"Trùng dự đoán cho {doc_id}.")
+            raise ValueError(f"Duplicate prediction for {doc_id}.")
         pred_by_id[doc_id] = prediction
 
     is_simulated = bool(simulated or run_meta.get("simulated") or run_meta.get("provider") == "fixture")
     matched = [pred_by_id[d["doc_id"]] for d in split_docs if d["doc_id"] in pred_by_id]
     if billed_usd is not None and len(matched) != len(pred_by_id):
-        raise ValueError("Chi phí đối soát phải bao gồm đúng các chứng từ của cả lượt chạy.")
+        raise ValueError("Reconciled billed cost must cover the exact documents of the run.")
     if is_simulated and (rates_usd_per_million or billed_usd is not None):
-        raise ValueError("Dữ liệu mô phỏng không có chi phí Gemini.")
+        raise ValueError("Simulated fixture runs do not have Gemini API costs.")
     usage = summarize_usage(matched)
     costs = None if is_simulated else cost_summary(usage, rates_usd_per_million, billed_usd)
 
@@ -216,7 +216,7 @@ def evaluate_predictions(
         else:
             predicted_docs += 1
             if doc.get("sha256") and pred_entry.get("sha256") and doc["sha256"] != pred_entry["sha256"]:
-                raise ValueError(f"SHA-256 không khớp manifest cho {doc_id}.")
+                raise ValueError(f"SHA-256 mismatch against manifest for {doc_id}.")
             if isinstance(pred_entry.get("latency_ms"), int):
                 latencies.append(pred_entry["latency_ms"])
 
@@ -342,9 +342,9 @@ def evaluate_predictions(
         "prompt_version": run_meta.get("prompt_version"),
         "dataset_version": manifest.get("dataset_version"),
         "disclaimer": (
-            "Đây là kết quả đánh giá trên dữ liệu dự đoán mô phỏng (fixture), KHÔNG phản ánh độ chính xác của mô hình AI thật."
+            "This evaluation uses simulated predictions (fixture) and does NOT reflect real AI model accuracy."
             if is_simulated
-            else "Đánh giá đầu ra thô. Mẫu số gồm toàn bộ tập dữ liệu, kể cả tệp chưa chạy và lượt lỗi."
+            else "Raw output evaluation. Denominator includes the entire split, including unattempted files and errors."
         ),
         "metrics": {
             "total_documents": total_docs,
@@ -406,7 +406,7 @@ def evaluate_predictions(
             out_file = root / out_file
         if out_file.exists():
             raise FileExistsError(
-                f"File báo cáo '{out_file}' đã tồn tại. Đổi tên file để tránh ghi đè lịch sử đánh giá."
+                f"Report file '{out_file}' already exists. Choose a different filename to avoid overwriting evaluation history."
             )
         out_file.parent.mkdir(parents=True, exist_ok=True)
         with out_file.open("x", encoding="utf-8") as out:
@@ -419,11 +419,11 @@ def _usd_amount(value: str) -> Decimal:
     try:
         return Decimal(value)
     except InvalidOperation as exc:
-        raise argparse.ArgumentTypeError("Số tiền USD không hợp lệ.") from exc
+        raise argparse.ArgumentTypeError("Invalid USD amount.") from exc
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Chấm điểm raw predictions với gold labels.")
+    parser = argparse.ArgumentParser(description="Score raw predictions against gold labels.")
     parser.add_argument("--predictions", type=str, required=True)
     parser.add_argument("--split", choices=["dev", "test", "all"], default="test")
     parser.add_argument("--simulated", action="store_true")
@@ -432,9 +432,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--rates-usd-per-million", nargs=3, type=_usd_amount,
         metavar=("INPUT", "OUTPUT", "CACHED_INPUT"),
-        help="Đơn giá USD cho một triệu token đầu vào, đầu ra kể cả suy luận và đầu vào từ cache.",
+        help="USD rates per million uncached input, output (including thinking), and cached input tokens.",
     )
-    parser.add_argument("--billed-usd", type=_usd_amount, help="Tổng USD đối soát cho toàn bộ lượt chạy.")
+    parser.add_argument("--billed-usd", type=_usd_amount, help="Total reconciled USD billed for the entire run.")
     args = parser.parse_args(argv)
 
     try:
@@ -448,7 +448,7 @@ def main(argv: list[str] | None = None) -> int:
             billed_usd=args.billed_usd,
         )
     except Exception as exc:
-        print(f"Lỗi evaluate: {exc}", file=sys.stderr)
+        print(f"Evaluation error: {exc}", file=sys.stderr)
         return 1
 
     m = report["metrics"]

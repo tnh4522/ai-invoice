@@ -167,11 +167,11 @@ class TestApiAndFiles(unittest.TestCase):
                 self.assertEqual(response.status_code, status)
                 self.assertEqual(client.get(url).json()["document"], doc)
 
-    def test_inline_preview_with_vietnamese_filenames(self) -> None:
+    def test_inline_preview_with_unicode_filenames(self) -> None:
         client = self._client()
         for filename, content, mime in [
-            ("Hóa đơn tháng 12.pdf", make_pdf_bytes(), "application/pdf"),
-            ("Ảnh chụp hóa đơn.png", make_png_bytes(), "image/png"),
+            ("Invoice Summary — №12.pdf", make_pdf_bytes(), "application/pdf"),
+            ("Scanned Invoice — §1.png", make_png_bytes(), "image/png"),
         ]:
             with self.subTest(filename=filename):
                 up = client.post("/api/documents", files={"file": (filename, content, mime)})
@@ -288,7 +288,7 @@ class TestApiAndFiles(unittest.TestCase):
             f"/api/documents/{doc_id}/review",
             json={
                 "expected_revision": doc["revision"],
-                "reason": "Đối chiếu tổng tiền trang 1 là 458.75",
+                "reason": "Verified page 1 total is 458.75",
                 "data": fixed,
             },
         )

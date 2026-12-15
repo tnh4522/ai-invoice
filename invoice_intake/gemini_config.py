@@ -23,7 +23,7 @@ def gemini_config(
     index = str(key_index) if key_index is not None else value_for("GEMINI_KEY_INDEX")
     if index:
         if not re.fullmatch(r"[1-9][0-9]*", index):
-            raise ValueError("GEMINI_KEY_INDEX phải là số nguyên dương.")
+            raise ValueError("GEMINI_KEY_INDEX must be a positive integer.")
         key = value_for("GEMINI_API_KEY_" + index)
     else:
         key = value_for("GEMINI_API_KEY")

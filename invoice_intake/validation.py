@@ -128,7 +128,7 @@ def _validate_header_identity(
                 severity="error",
                 code="unsupported_document_type",
                 field="document_type",
-                message="Loại chứng từ phải là 'invoice' trong phạm vi MVP.",
+                message="Document type must be 'invoice' within the MVP scope.",
             )
         )
 
@@ -138,7 +138,7 @@ def _validate_header_identity(
                 severity="error",
                 code="unsupported_currency",
                 field="currency",
-                message="Tiền tệ phải là 'USD' trong phạm vi MVP.",
+                message="Currency must be 'USD' within the MVP scope.",
             )
         )
 
@@ -148,7 +148,7 @@ def _validate_header_identity(
                 severity="error",
                 code="missing_supplier_name",
                 field="supplier_name",
-                message="Thiếu tên nhà cung cấp (supplier_name).",
+                message="Missing supplier name (supplier_name).",
             )
         )
 
@@ -158,7 +158,7 @@ def _validate_header_identity(
                 severity="warning",
                 code="missing_supplier_tax_id",
                 field="supplier_tax_id",
-                message="Thiếu mã số thuế nhà cung cấp (supplier_tax_id).",
+                message="Missing supplier tax ID (supplier_tax_id).",
             )
         )
 
@@ -168,7 +168,7 @@ def _validate_header_identity(
                 severity="error",
                 code="missing_invoice_number",
                 field="invoice_number",
-                message="Thiếu số hóa đơn (invoice_number).",
+                message="Missing invoice number (invoice_number).",
             )
         )
 
@@ -179,7 +179,7 @@ def _validate_header_identity(
                 severity="error",
                 code="missing_invoice_date",
                 field="invoice_date",
-                message="Thiếu ngày hóa đơn (invoice_date).",
+                message="Missing invoice date (invoice_date).",
             )
         )
     else:
@@ -190,7 +190,7 @@ def _validate_header_identity(
                     severity="error",
                     code="invalid_invoice_date",
                     field="invoice_date",
-                    message=f"Ngày hóa đơn '{data.invoice_date}' không hợp lệ (cần YYYY-MM-DD).",
+                    message=f"Invalid invoice date '{data.invoice_date}' (YYYY-MM-DD required).",
                 )
             )
 
@@ -202,7 +202,7 @@ def _validate_header_identity(
                     severity="error",
                     code="invalid_due_date",
                     field="due_date",
-                    message=f"Hạn thanh toán '{data.due_date}' không hợp lệ (cần YYYY-MM-DD).",
+                    message=f"Invalid due date '{data.due_date}' (YYYY-MM-DD required).",
                 )
             )
         elif inv_date is not None and due_dt < inv_date:
@@ -212,8 +212,8 @@ def _validate_header_identity(
                     code="due_date_before_invoice_date",
                     field="due_date",
                     message=(
-                        f"Hạn thanh toán ({data.due_date}) sớm hơn ngày hóa đơn ({data.invoice_date}); "
-                        "cần người duyệt đối chiếu."
+                        f"Due date ({data.due_date}) is earlier than invoice date ({data.invoice_date}); "
+                        "reviewer verification required."
                     ),
                 )
             )
@@ -230,7 +230,7 @@ def _validate_line_items(
                 severity="error",
                 code="missing_line_items",
                 field="line_items",
-                message="Hóa đơn phải có ít nhất một dòng hàng (line_items).",
+                message="Invoice must contain at least one line item (line_items).",
             )
         )
         return None, False
@@ -246,7 +246,7 @@ def _validate_line_items(
                     severity="error",
                     code="missing_line_description",
                     field=f"{prefix}.description",
-                    message=f"Dòng {idx + 1}: thiếu mô tả hàng hóa/dịch vụ.",
+                    message=f"Line {idx + 1}: missing item/service description.",
                 )
             )
 
@@ -257,7 +257,7 @@ def _validate_line_items(
                     severity="error",
                     code="missing_line_quantity",
                     field=f"{prefix}.quantity",
-                    message=f"Dòng {idx + 1}: thiếu số lượng (quantity).",
+                    message=f"Line {idx + 1}: missing quantity.",
                 )
             )
             all_lines_valid = False
@@ -270,8 +270,8 @@ def _validate_line_items(
                         code="invalid_line_quantity",
                         field=f"{prefix}.quantity",
                         message=(
-                            f"Dòng {idx + 1}: số lượng '{item.quantity}' không hợp lệ "
-                            "(không âm, tối đa 9 số nguyên và 4 số thập phân, không leading zero)."
+                            f"Line {idx + 1}: invalid quantity '{item.quantity}' "
+                            "(non-negative, up to 9 integer and 4 fractional digits, no leading zeros)."
                         ),
                     )
                 )
@@ -284,7 +284,7 @@ def _validate_line_items(
                     severity="error",
                     code="missing_unit_price",
                     field=f"{prefix}.unit_price",
-                    message=f"Dòng {idx + 1}: thiếu đơn giá (unit_price).",
+                    message=f"Line {idx + 1}: missing unit price (unit_price).",
                 )
             )
             all_lines_valid = False
@@ -297,8 +297,8 @@ def _validate_line_items(
                         code="invalid_unit_price",
                         field=f"{prefix}.unit_price",
                         message=(
-                            f"Dòng {idx + 1}: đơn giá '{item.unit_price}' không hợp lệ "
-                            "(tiền không âm, tối đa 12+2 chữ số, không ký hiệu/phân nhóm/leading zero)."
+                            f"Line {idx + 1}: invalid unit price '{item.unit_price}' "
+                            "(non-negative amount, up to 12 integer + 2 decimal digits, no currency symbols, grouping, or leading zeros)."
                         ),
                     )
                 )
@@ -314,7 +314,7 @@ def _validate_line_items(
                         severity="error",
                         code="invalid_line_discount",
                         field=f"{prefix}.line_discount",
-                        message=f"Dòng {idx + 1}: chiết khấu '{item.line_discount}' không hợp lệ.",
+                        message=f"Line {idx + 1}: invalid line discount '{item.line_discount}'.",
                     )
                 )
                 discount_valid = False
@@ -329,7 +329,7 @@ def _validate_line_items(
                     severity="error",
                     code="missing_line_total",
                     field=f"{prefix}.line_total",
-                    message=f"Dòng {idx + 1}: thiếu thành tiền (line_total).",
+                    message=f"Line {idx + 1}: missing line total (line_total).",
                 )
             )
             all_lines_valid = False
@@ -341,7 +341,7 @@ def _validate_line_items(
                         severity="error",
                         code="invalid_line_total",
                         field=f"{prefix}.line_total",
-                        message=f"Dòng {idx + 1}: thành tiền '{item.line_total}' không hợp lệ.",
+                        message=f"Line {idx + 1}: invalid line total '{item.line_total}'.",
                     )
                 )
                 all_lines_valid = False
@@ -362,8 +362,8 @@ def _validate_line_items(
                         code="negative_line_math",
                         field=f"{prefix}.line_discount",
                         message=(
-                            f"Dòng {idx + 1}: chiết khấu ({discount_dec}) vượt quá "
-                            f"số lượng × đơn giá ({qty_dec * unit_dec})."
+                            f"Line {idx + 1}: discount ({discount_dec}) exceeds "
+                            f"quantity × unit_price ({qty_dec * unit_dec})."
                         ),
                     )
                 )
@@ -375,7 +375,7 @@ def _validate_line_items(
                         code="line_total_mismatch",
                         field=f"{prefix}.line_total",
                         message=(
-                            f"Dòng {idx + 1}: thành tiền {line_total_dec} không khớp "
+                            f"Line {idx + 1}: line total {line_total_dec} does not match "
                             f"ROUND_HALF_UP({qty_dec} × {unit_dec} - {discount_dec}) = {expected_line}."
                         ),
                     )
@@ -400,7 +400,7 @@ def _validate_totals(
                 severity="error",
                 code="missing_subtotal",
                 field="subtotal",
-                message="Thiếu tạm tính (subtotal).",
+                message="Missing subtotal.",
             )
         )
     else:
@@ -411,7 +411,7 @@ def _validate_totals(
                     severity="error",
                     code="invalid_subtotal",
                     field="subtotal",
-                    message=f"Tạm tính '{data.subtotal}' không hợp lệ.",
+                    message=f"Invalid subtotal '{data.subtotal}'.",
                 )
             )
 
@@ -425,7 +425,7 @@ def _validate_totals(
                     severity="error",
                     code="invalid_tax_total",
                     field="tax_total",
-                    message=f"Tiền thuế '{data.tax_total}' không hợp lệ.",
+                    message=f"Invalid tax total '{data.tax_total}'.",
                 )
             )
             tax_valid = False
@@ -442,7 +442,7 @@ def _validate_totals(
                     severity="error",
                     code="invalid_shipping_total",
                     field="shipping_total",
-                    message=f"Phí vận chuyển '{data.shipping_total}' không hợp lệ.",
+                    message=f"Invalid shipping total '{data.shipping_total}'.",
                 )
             )
             shipping_valid = False
@@ -456,7 +456,7 @@ def _validate_totals(
                 severity="error",
                 code="missing_total",
                 field="total",
-                message="Thiếu tổng tiền thanh toán (total).",
+                message="Missing total amount (total).",
             )
         )
     else:
@@ -467,7 +467,7 @@ def _validate_totals(
                     severity="error",
                     code="invalid_total",
                     field="total",
-                    message=f"Tổng tiền '{data.total}' không hợp lệ.",
+                    message=f"Invalid total '{data.total}'.",
                 )
             )
         elif total_dec <= Decimal("0.00"):
@@ -476,7 +476,7 @@ def _validate_totals(
                     severity="error",
                     code="non_positive_total",
                     field="total",
-                    message="Tổng tiền thanh toán phải lớn hơn 0.00.",
+                    message="Total amount must be greater than 0.00.",
                 )
             )
 
@@ -492,7 +492,7 @@ def _validate_totals(
                 code="subtotal_mismatch",
                 field="subtotal",
                 message=(
-                    f"Tạm tính {subtotal_dec} không khớp tổng các dòng hàng ({computed_subtotal})."
+                    f"Subtotal {subtotal_dec} does not match sum of line items ({computed_subtotal})."
                 ),
             )
         )
@@ -506,7 +506,7 @@ def _validate_totals(
                     code="total_mismatch",
                     field="total",
                     message=(
-                        f"Tổng tiền {total_dec} không khớp "
+                        f"Total {total_dec} does not match "
                         f"subtotal ({subtotal_dec}) + tax ({tax_dec}) + shipping ({shipping_dec}) = {expected_total}."
                     ),
                 )
@@ -524,20 +524,24 @@ def _validate_evidence(
                 severity="warning",
                 code="missing_evidence",
                 field="evidence",
-                message="Chưa có trích dẫn/vị trí nguồn (evidence).",
+                message="Missing source quote/location (evidence).",
             )
         )
         return
 
     for idx, ev in enumerate(data.evidence):
         if ev.page < 1 or (page_count is not None and ev.page > page_count):
-            max_page_note = f" (tài liệu chỉ có {page_count} trang)" if page_count else ""
+            max_page_note = (
+                f" (document only has {page_count} page{'s' if page_count != 1 else ''})"
+                if page_count
+                else ""
+            )
             issues.append(
                 ValidationIssue(
                     severity="error",
                     code="evidence_page_out_of_bounds",
                     field=f"evidence[{idx}].page",
-                    message=f"Trang evidence={ev.page} nằm ngoài phạm vi chứng từ{max_page_note}.",
+                    message=f"Evidence page={ev.page} is out of bounds for this document{max_page_note}.",
                 )
             )
 
@@ -564,7 +568,7 @@ def validate_invoice(
                 code="duplicate_business_key",
                 field="invoice_number",
                 message=(
-                    f"Khóa nghiệp vụ ({business_key}) trùng với chứng từ đã duyệt {existing_approved_doc_id}."
+                    f"Business key ({business_key}) conflicts with approved document {existing_approved_doc_id}."
                 ),
             )
         )

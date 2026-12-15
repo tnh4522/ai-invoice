@@ -90,7 +90,7 @@
     try {
       payload = text ? JSON.parse(text) : {};
     } catch (_err) {
-      payload = { detail: text || "Phản hồi không hợp lệ" };
+      payload = { detail: text || "Invalid response" };
     }
     if (!res.ok) {
       const codePrefix = payload.code ? "[" + payload.code + "] " : "";
@@ -190,14 +190,14 @@
     const canExport = st === "approved" || st === "exported";
 
     els.btnExtract.classList.toggle("hidden", !canExtract);
-    els.btnExtract.textContent = st === "failed" ? "Thử trích xuất lại" : "Trích xuất AI";
+    els.btnExtract.textContent = st === "failed" ? "Retry Extraction" : "Extract with AI";
     els.btnRecover.classList.toggle("hidden", !isProcessing);
     els.btnSaveReview.classList.toggle("hidden", !canReview);
     els.btnApprove.classList.toggle("hidden", !canReview);
     els.btnReject.classList.toggle("hidden", !canReject);
     els.btnExport.classList.toggle("hidden", !canExport);
     els.btnExport.textContent =
-      st === "exported" ? "Xuất lại (Replay ERP Draft)" : "Xuất ERP Draft";
+      st === "exported" ? "Re-export (Replay ERP Draft)" : "Export ERP Draft";
 
     const hasBlockingErrors = Number(doc.blocking_error_count || 0) > 0;
     const confirmed = els.confirmCheckbox.checked;
@@ -222,7 +222,7 @@
     const docs = state.documents;
     els.docCount.textContent = String(docs.length);
     if (docs.length === 0) {
-      els.docList.innerHTML = '<div class="empty-state">Chưa có chứng từ nào.</div>';
+      els.docList.innerHTML = '<div class="empty-state">No documents yet.</div>';
       return;
     }
     els.docList.innerHTML = docs
@@ -230,7 +230,7 @@
         const active = state.selectedDoc && state.selectedDoc.id === doc.id ? " active" : "";
         const inv = doc.current_data && doc.current_data.invoice_number
           ? doc.current_data.invoice_number
-          : "Chưa trích xuất";
+          : "Not extracted";
         const total = doc.current_data && doc.current_data.total
           ? doc.current_data.total + " " + (doc.current_data.currency || "")
           : "";
@@ -257,7 +257,9 @@
           "</span>" +
           "<span>rev " +
           escapeHtml(doc.revision) +
-          (doc.blocking_error_count ? " • " + doc.blocking_error_count + " lỗi" : "") +
+          (doc.blocking_error_count
+            ? " • " + doc.blocking_error_count + (doc.blocking_error_count === 1 ? " error" : " errors")
+            : "") +
           "</span>" +
           "</div>" +
           "</div>"
@@ -268,22 +270,22 @@
 
   function renderPreview(doc) {
     if (!doc) {
-      els.previewMeta.textContent = "Chưa chọn chứng từ";
+      els.previewMeta.textContent = "No document selected";
       els.previewContainer.innerHTML =
-        '<div class="empty-state">Chọn hoặc tải lên một hóa đơn để xem bản gốc.</div>';
+        '<div class="empty-state">Select or upload an invoice to view the original file.</div>';
       els.techMeta.classList.add("hidden");
       return;
     }
 
     const kb = (doc.byte_size / 1024).toFixed(1);
     els.previewMeta.textContent =
-      doc.mime_type + " • " + doc.page_count + " trang • " + kb + " KiB";
+      doc.mime_type + " • " + doc.page_count + (doc.page_count === 1 ? " page" : " pages") + " • " + kb + " KiB";
     const fileUrl = "/api/documents/" + encodeURIComponent(doc.id) + "/file?rev=" + doc.revision;
     if (doc.mime_type === "application/pdf") {
       els.previewContainer.innerHTML =
         '<iframe class="preview-pdf" src="' +
         escapeHtml(fileUrl) +
-        '" title="Xem trước PDF"></iframe>';
+        '" title="PDF Preview"></iframe>';
     } else {
       els.previewContainer.innerHTML =
         '<img class="preview-image" src="' +
@@ -299,7 +301,7 @@
       doc.id +
       " | SHA-256: " +
       doc.sha256 +
-      (doc.business_key ? " | Khóa nghiệp vụ: " + doc.business_key : "");
+      (doc.business_key ? " | Business Key: " + doc.business_key : "");
   }
 
   function renderIssues(doc) {
@@ -308,7 +310,7 @@
         els.issuesPanel.classList.remove("hidden");
         els.issuesPanel.innerHTML =
           '<div class="issue-row" style="background:var(--ok-bg);border:1px solid var(--ok-border);color:#14532d;">' +
-          "<span>Không phát hiện lỗi số học hoặc quy tắc nghiệp vụ. Vẫn cần đối chiếu trực tiếp với bản gốc.</span>" +
+          "<span>No arithmetic or business-rule errors detected. Direct comparison with the source document is still required.</span>" +
           "</div>";
       } else {
         els.issuesPanel.classList.add("hidden");
@@ -320,7 +322,7 @@
     els.issuesPanel.innerHTML = doc.issues
       .map((issue) => {
         const cls = issue.severity === "error" ? "issue-error" : "issue-warning";
-        const label = issue.severity === "error" ? "CHẶN DUYỆT" : "CẢNH BÁO";
+        const label = issue.severity === "error" ? "BLOCKING" : "WARNING";
         return (
           '<div class="issue-row ' +
           cls +
@@ -362,7 +364,7 @@
         '<td><input data-line-field="line_total" type="text" value="' +
         escapeHtml(item.line_total ?? "") +
         '"></td>' +
-        '<td><button type="button" class="btn btn-sm btn-ghost btn-remove-line">Xóa</button></td>';
+        '<td><button type="button" class="btn btn-sm btn-ghost btn-remove-line">Remove</button></td>';
       tr.querySelectorAll("input").forEach((inp) => {
         inp.addEventListener("input", recomputeDirty);
       });
@@ -381,7 +383,7 @@
     els.actionReason.value = "";
     els.confirmCheckbox.checked = false;
     if (!doc) {
-      els.selectedSubtitle.textContent = "Chọn một chứng từ ở danh sách bên trái";
+      els.selectedSubtitle.textContent = "Select a document from the list on the left";
       els.selectedBadges.innerHTML = "";
       els.reviewFormWrap.classList.add("hidden");
       els.issuesPanel.classList.add("hidden");
@@ -392,7 +394,7 @@
     }
 
     els.selectedSubtitle.textContent =
-      doc.filename + " • revision " + doc.revision + (doc.approved_by ? " • duyệt bởi " + doc.approved_by : "");
+      doc.filename + " • revision " + doc.revision + (doc.approved_by ? " • approved by " + doc.approved_by : "");
     els.selectedBadges.innerHTML =
       '<span class="pill ' +
       statusPillClass(doc.status) +
@@ -412,7 +414,7 @@
         if (input) input.value = "";
       });
       els.lineItemsTbody.innerHTML = "";
-      els.evidenceList.innerHTML = "<li>Chưa trích xuất dữ liệu.</li>";
+      els.evidenceList.innerHTML = "<li>No data extracted yet.</li>";
       state.draftFormData = null;
       state.isDirty = false;
       updateActionStates();
@@ -435,15 +437,15 @@
 
     const evList = draft.evidence;
     if (evList.length === 0) {
-      els.evidenceList.innerHTML = "<li>Không có evidence.</li>";
+      els.evidenceList.innerHTML = "<li>No evidence entries.</li>";
     } else {
       els.evidenceList.innerHTML = evList
         .map(
           (ev, index) => `
             <li>
-              <label>Trang
+              <label>Page
                 <input type="number" required min="1" max="${doc.page_count}" step="1"
-                  aria-label="Trang trích dẫn ${index + 1} cho ${escapeHtml(ev.field)}"
+                  aria-label="Evidence page ${index + 1} for ${escapeHtml(ev.field)}"
                   value="${escapeHtml(ev.page)}">
                 / ${doc.page_count}
               </label>
@@ -458,20 +460,20 @@
 
   function renderInspectorTabs(doc) {
     if (!doc) {
-      els.auditContent.innerHTML = '<div class="empty-state">Chưa có dữ liệu audit.</div>';
-      els.originalContent.innerHTML = '<div class="empty-state">Chưa có lần trích xuất nào.</div>';
+      els.auditContent.innerHTML = '<div class="empty-state">No audit records yet.</div>';
+      els.originalContent.innerHTML = '<div class="empty-state">No extraction runs yet.</div>';
     } else {
       const audits = doc.audit_log || [];
       if (audits.length === 0) {
-        els.auditContent.innerHTML = '<div class="empty-state">Chưa có bản ghi audit.</div>';
+        els.auditContent.innerHTML = '<div class="empty-state">No audit entries recorded.</div>';
       } else {
         els.auditContent.innerHTML =
-          '<table class="data-table"><thead><tr><th>Rev</th><th>Sự kiện</th><th>Actor</th><th>Lý do</th><th>Thời gian</th><th>Chi tiết</th></tr></thead><tbody>' +
+          '<table class="data-table"><thead><tr><th>Rev</th><th>Event</th><th>Actor</th><th>Reason</th><th>Timestamp</th><th>Details</th></tr></thead><tbody>' +
           audits
             .map((a) => {
               const diffText =
                 a.before || a.after
-                  ? "<details><summary>Trước / Sau</summary><pre class=\"code-block\">" +
+                  ? "<details><summary>Before / After</summary><pre class=\"code-block\">" +
                     escapeHtml(JSON.stringify({ before: a.before, after: a.after }, null, 2)) +
                     "</pre></details>"
                   : "—";
@@ -500,11 +502,11 @@
         ? '<pre class="code-block">' +
           escapeHtml(JSON.stringify(doc.original_data, null, 2)) +
           "</pre>"
-        : '<div class="empty-state">Chưa có original_data.</div>';
+        : '<div class="empty-state">No original_data yet.</div>';
       const runsHtml =
         runs.length === 0
-          ? '<div class="empty-state">Chưa có lượt chạy extraction_runs.</div>'
-          : '<table class="data-table"><thead><tr><th>Provider / Model</th><th>Trạng thái</th><th>Attempts</th><th>Latency</th><th>Tokens (in/out)</th><th>Lỗi</th></tr></thead><tbody>' +
+          ? '<div class="empty-state">No extraction_runs yet.</div>'
+          : '<table class="data-table"><thead><tr><th>Provider / Model</th><th>Status</th><th>Attempts</th><th>Latency</th><th>Tokens (in/out)</th><th>Error</th></tr></thead><tbody>' +
             runs
               .map(
                 (r) =>
@@ -532,9 +534,9 @@
             "</tbody></table>";
 
       els.originalContent.innerHTML =
-        '<div class="split-json"><div><h4>original_data (AI gốc — không đổi khi sửa)</h4>' +
+        '<div class="split-json"><div><h4>original_data (raw AI — preserved on edits)</h4>' +
         origHtml +
-        "</div><div><h4>Lịch sử extraction_runs</h4>" +
+        "</div><div><h4>extraction_runs History</h4>" +
         runsHtml +
         "</div></div>";
     }
@@ -548,19 +550,19 @@
       let html = "";
       if (currentDraft) {
         html +=
-          "<h4>Bản nháp của chứng từ đang chọn: <code>" +
+          "<h4>Draft for selected document: <code>" +
           escapeHtml(currentDraft.id) +
           '</code></h4><pre class="code-block">' +
           escapeHtml(JSON.stringify(currentDraft, null, 2)) +
           "</pre>";
       }
       if (drafts.length === 0) {
-        html += '<div class="empty-state">Chưa có bản nháp ERP nào được tạo.</div>';
+        html += '<div class="empty-state">No ERP drafts created yet.</div>';
       } else {
         html +=
-          "<h4>Tất cả bản nháp ERP cục bộ (" +
+          "<h4>All Local ERP Drafts (" +
           drafts.length +
-          ')</h4><table class="data-table"><thead><tr><th>Draft ID</th><th>Document ID</th><th>Business Key</th><th>Export Rev</th><th>Thời gian</th></tr></thead><tbody>' +
+          ')</h4><table class="data-table"><thead><tr><th>Draft ID</th><th>Document ID</th><th>Business Key</th><th>Export Rev</th><th>Created At</th></tr></thead><tbody>' +
           drafts
             .map(
               (d) =>
@@ -590,7 +592,7 @@
       const res = await apiJson("/api/reports");
       const reports = res.reports || [];
       els.reportSelect.innerHTML =
-        '<option value="">-- Chọn file báo cáo JSON --</option>' +
+        '<option value="">-- Select a JSON report file --</option>' +
         reports
           .map(
             (r) =>
@@ -622,22 +624,22 @@
     const failures = Object.entries(metrics.extraction_errors || {})
       .map(([code, count]) => escapeHtml(code) + " × " + escapeHtml(count));
     const incomplete = metrics.missing_predictions > 0
-      ? `<div class="alert alert-warning">Kết quả tạm thời. Còn ${escapeHtml(metrics.missing_predictions)}
-          chứng từ chưa chạy. Các tỷ lệ bên dưới tính trên toàn bộ tập ${escapeHtml(data.split)}.</div>`
+      ? `<div class="alert alert-warning">Partial result. ${escapeHtml(metrics.missing_predictions)}
+          document(s) not yet run. Rates below use the full ${escapeHtml(data.split)} split as denominator.</div>`
       : "";
     const details = [
-      ["Phiên bản prompt", data.prompt_version],
-      ["Qua kiểm tra nghiệp vụ", metrics.business_valid_count + "/" + metrics.total_documents],
-      ["Số lượt gọi", usage.total_attempts],
-      ["Thử lại", usage.retries],
-      ["Token đầu vào", usage.input_tokens],
-      ["Token trả lời", usage.output_tokens],
-      ["Token suy luận", usage.thinking_tokens],
-      ["Lượt thiếu dữ liệu token", usage.attempts_without_full_usage],
-      ["Độ trễ p50 / p95 (ms)", latency?.p50 != null ? latency.p50 + " / " + latency.p95 : null],
-      ["Ước tính cả lượt (USD)", cost?.estimated?.total ?? "Chưa đủ dữ liệu"],
-      ["Ước tính mỗi hóa đơn (USD)", cost?.estimated?.per_invoice],
-      ["Đối soát (USD)", cost?.billed?.total ?? "Chưa có"],
+      ["Prompt version", data.prompt_version],
+      ["Passed business rules", metrics.business_valid_count + "/" + metrics.total_documents],
+      ["Total API attempts", usage.total_attempts],
+      ["Retries", usage.retries],
+      ["Input tokens", usage.input_tokens],
+      ["Output tokens", usage.output_tokens],
+      ["Thinking tokens", usage.thinking_tokens],
+      ["Attempts missing token usage", usage.attempts_without_full_usage],
+      ["Latency p50 / p95 (ms)", latency?.p50 != null ? latency.p50 + " / " + latency.p95 : null],
+      ["Estimated run cost (USD)", cost?.estimated?.total ?? "Insufficient usage data"],
+      ["Estimated cost / invoice (USD)", cost?.estimated?.per_invoice],
+      ["Billed cost (USD)", cost?.billed?.total ?? "Not reconciled"],
     ];
     const cards = details.filter(([, value]) => value != null).map(([label, value]) =>
       `<div class="metric-card"><div class="metric-label">${label}</div>
@@ -646,15 +648,15 @@
     const missed = metrics.business_valid_but_incorrect || [];
     return `<h3 class="section-title">${escapeHtml(data.model || data.requested_model)} · ${escapeHtml(data.dataset_version)}</h3>
       <div class="metrics-grid">${cards.join("")}</div>
-      ${failures.length ? "<p>Lỗi trích xuất gồm " + failures.join(", ") + ".</p>" : ""}
-      ${missed.length ? '<p>Đã qua kiểm tra nghiệp vụ nhưng sai đáp án: ' + escapeHtml(missed.join(", ")) + '</p>' : ""}
+      ${failures.length ? "<p>Extraction errors: " + failures.join(", ") + ".</p>" : ""}
+      ${missed.length ? '<p>Passed business validation but mismatched gold labels: ' + escapeHtml(missed.join(", ")) + '</p>' : ""}
       ${incomplete}`;
   }
 
   async function loadReportDetail(name) {
     if (!name) {
       els.reportsContent.innerHTML =
-        '<div class="empty-state">Chọn một file báo cáo JSON trong thư mục reports/.</div>';
+        '<div class="empty-state">Select a JSON report file from the reports/ directory.</div>';
       return;
     }
     try {
@@ -662,7 +664,7 @@
       if (data.metrics) {
         const m = data.metrics;
         const banner = data.is_simulated
-          ? '<div class="alert alert-warning" style="margin:0 0 12px;">BÁO CÁO MÔ PHỎNG (Fixture): kiểm tra bộ chấm điểm và lỗi cố ý, KHÔNG phải độ chính xác của Gemini thật.</div>'
+          ? '<div class="alert alert-warning" style="margin:0 0 12px;">SIMULATED REPORT (Fixture): verifies scorer and intentional defects — NOT real Gemini model accuracy.</div>'
           : "";
         const fieldRows = Object.entries(m.field_accuracy || {})
           .map(
@@ -681,7 +683,7 @@
         els.reportsContent.innerHTML =
           banner + renderGeminiSummary(data) +
           '<div class="metrics-grid">' +
-          '<div class="metric-card"><div class="metric-label">Split / Mẫu số</div><div class="metric-value">' +
+          '<div class="metric-card"><div class="metric-label">Split / Denominator</div><div class="metric-value">' +
           escapeHtml(data.split) +
           " (" +
           escapeHtml(m.total_documents) +
@@ -710,10 +712,10 @@
           escapeHtml(m.null_hallucination.opportunities) +
           "</div></div>" +
           "</div>" +
-          '<table class="data-table"><thead><tr><th>Trường</th><th>Đúng / Tổng</th><th>Accuracy</th></tr></thead><tbody>' +
+          '<table class="data-table"><thead><tr><th>Field</th><th>Correct / Total</th><th>Accuracy</th></tr></thead><tbody>' +
           fieldRows +
           "</tbody></table>" +
-          '<details style="margin-top:12px;"><summary>JSON chi tiết</summary><pre class="code-block">' +
+          '<details style="margin-top:12px;"><summary>Detailed JSON</summary><pre class="code-block">' +
           escapeHtml(JSON.stringify(data, null, 2)) +
           "</pre></details>";
       } else {
@@ -738,7 +740,7 @@
   }
 
   function confirmDiscard() {
-    return !state.isDirty || window.confirm("Bỏ các chỉnh sửa chưa lưu? Chọn Hủy để tiếp tục sửa.");
+    return !state.isDirty || window.confirm("Discard unsaved edits? Click Cancel to keep editing.");
   }
 
   async function refreshDocuments(selectDocId) {
@@ -792,12 +794,12 @@
     const dialog = document.getElementById("review-conflict");
     const rows = document.getElementById("conflict-fields");
     document.getElementById("conflict-title").textContent =
-      "Chứng từ đã thay đổi từ phiên bản " + doc.revision + " sang " + latest.revision;
+      "Document changed from revision " + doc.revision + " to " + latest.revision;
     document.getElementById("conflict-hint").textContent = canEdit
-      ? "Chọn các giá trị muốn giữ. Các mục còn lại dùng dữ liệu trên máy chủ. Với dòng hàng và trích dẫn, mỗi lựa chọn áp dụng cho cả danh sách."
-      : "Chứng từ đã chuyển sang " + latest.status + ". Bạn có thể đối chiếu hoặc mở bản mới.";
+      ? "Select the edits you want to keep. Unchecked items will use the server values. Line items and evidence apply as full lists."
+      : "Document moved to " + latest.status + ". You can inspect the differences or open the latest revision.";
     document.getElementById("apply-comparison").textContent =
-      canEdit ? "Áp dụng vào biểu mẫu" : "Mở bản mới";
+      canEdit ? "Apply to Form" : "Open Latest";
     rows.replaceChildren();
     for (const [field, local] of Object.entries(edited)) {
       const remote = latest.current_data[field];
@@ -806,7 +808,7 @@
       const row = rows.insertRow();
       row.insertCell().textContent = field;
       for (const value of [remote, local]) {
-        row.insertCell().textContent = Array.isArray(value) ? JSON.stringify(value, null, 2) : value ?? "Trống";
+        row.insertCell().textContent = Array.isArray(value) ? JSON.stringify(value, null, 2) : value ?? "Empty";
       }
       const choice = row.insertCell();
       if (canEdit && !deepEqual(local, base)) {
@@ -814,7 +816,7 @@
         input.type = "checkbox";
         input.value = field;
         input.checked = deepEqual(remote, base);
-        input.setAttribute("aria-label", "Giữ bản sửa " + field);
+        input.setAttribute("aria-label", "Keep edit for " + field);
         choice.appendChild(input);
       }
     }
@@ -827,7 +829,7 @@
       });
       showDocument(latest, draft);
       if (state.isDirty) els.actionReason.value = reason;
-      showToast(state.isDirty ? "Kiểm tra biểu mẫu và lưu lại các thay đổi." : "Đã mở bản mới nhất.", "info");
+      showToast(state.isDirty ? "Review the form and save your changes." : "Opened the latest revision.", "info");
     };
     dialog.showModal();
   }
@@ -838,10 +840,10 @@
       state.health = health;
       els.providerSelect.value = health.default_provider || "fixture";
       if (health.gemini_configured) {
-        els.geminiPill.textContent = "Gemini sẵn sàng (" + health.gemini_model + ")";
+        els.geminiPill.textContent = "Gemini ready (" + health.gemini_model + ")";
         els.geminiPill.className = "pill pill-ok";
       } else {
-        els.geminiPill.textContent = "Chưa cấu hình GEMINI_API_KEY / GEMINI_MODEL";
+        els.geminiPill.textContent = "GEMINI_API_KEY / GEMINI_MODEL not configured";
         els.geminiPill.className = "pill pill-muted";
       }
     } catch (_err) {
@@ -861,24 +863,24 @@
         btn.addEventListener("click", async () => {
           try {
             const fileRes = await fetch(sample.download_url);
-            if (!fileRes.ok) throw new Error("Không tải được file mẫu " + sample.filename);
+            if (!fileRes.ok) throw new Error("Failed to download sample file " + sample.filename);
             const blob = await fileRes.blob();
             const form = new FormData();
             form.append("file", blob, sample.filename);
             const uploadRes = await apiJson("/api/documents", { method: "POST", body: form });
             if (uploadRes.duplicate) {
               showToast(
-                "Upload trùng SHA-256 (" +
+                "Duplicate SHA-256 upload (" +
                   sample.filename +
-                  "): trả lại chứng từ " +
+                  "): returned existing document " +
                   uploadRes.document.id +
-                  " (trạng thái: " +
+                  " (status: " +
                   uploadRes.document.status +
                   ").",
                 "warning"
               );
             } else {
-              showToast("Đã tải lên mẫu " + sample.filename + " thành công.", "success");
+              showToast("Uploaded demo sample " + sample.filename + " successfully.", "success");
             }
             await refreshDocuments(uploadRes.document.id);
           } catch (err) {
@@ -896,14 +898,14 @@
     const file = els.fileInput.files && els.fileInput.files[0];
     els.fileLabelText.textContent = file
       ? file.name + " (" + (file.size / 1024).toFixed(1) + " KiB)"
-      : "Chọn hóa đơn PDF / PNG / JPEG (tối đa 10 MiB, 10 trang)";
+      : "Choose invoice PDF / PNG / JPEG (max 10 MiB, 10 pages)";
   });
 
   els.uploadForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const file = els.fileInput.files && els.fileInput.files[0];
     if (!file) {
-      showToast("Vui lòng chọn file PDF, PNG hoặc JPEG trước khi tải lên.", "warning");
+      showToast("Please select a PDF, PNG, or JPEG file before uploading.", "warning");
       return;
     }
     const form = new FormData();
@@ -913,7 +915,7 @@
       const res = await apiJson("/api/documents", { method: "POST", body: form });
       if (res.duplicate) {
         showToast(
-          "Upload trùng SHA-256: giữ nguyên chứng từ " +
+          "Duplicate SHA-256 upload: kept existing document " +
             res.document.id +
             " (status=" +
             res.document.status +
@@ -923,7 +925,7 @@
           "warning"
         );
       } else {
-        showToast("Đã tiếp nhận chứng từ " + res.document.filename + ".", "success");
+        showToast("Uploaded document " + res.document.filename + ".", "success");
       }
       await refreshDocuments(res.document.id);
     } catch (err) {
@@ -993,9 +995,9 @@
       });
       const updated = res.document;
       if (updated.status === "failed") {
-        showToast("Trích xuất thất bại. Xem tab Dữ liệu AI gốc & Runs để chẩn đoán.", "error");
+        showToast("Extraction failed. Inspect the Original AI Data & Runs tab for details.", "error");
       } else {
-        showToast("Trích xuất xong (" + els.providerSelect.value + ") — đang chờ đối chiếu.", "info");
+        showToast("Extraction completed (" + els.providerSelect.value + ") — awaiting review.", "info");
       }
       await refreshDocuments(updated.id);
     } catch (err) {
@@ -1009,14 +1011,14 @@
   els.btnRecover.addEventListener("click", async () => {
     const doc = state.selectedDoc;
     if (!doc) return;
-    const reason = els.actionReason.value.trim() || "Khôi phục phiên xử lý bị gián đoạn";
+    const reason = els.actionReason.value.trim() || "Recover interrupted processing attempt";
     try {
       const res = await apiJson("/api/documents/" + encodeURIComponent(doc.id) + "/recover", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ expected_revision: doc.revision, reason }),
       });
-      showToast("Đã chuyển sang trạng thái failed để thử trích xuất lại.", "warning");
+      showToast("Moved document to failed status so extraction can be retried.", "warning");
       await refreshDocuments(res.document.id);
     } catch (err) {
       showToast(err.message, "error");
@@ -1028,13 +1030,13 @@
     if (!doc) return;
     const invalidPage = els.evidenceList.querySelector("input:invalid");
     if (invalidPage) {
-      showToast("Số trang trích dẫn phải là số nguyên từ 1 đến " + doc.page_count + ".", "warning");
+      showToast("Evidence page must be an integer between 1 and " + doc.page_count + ".", "warning");
       invalidPage.reportValidity();
       return;
     }
     const reason = els.actionReason.value.trim();
     if (!reason) {
-      showToast("Vui lòng nhập lý do chỉnh sửa trước khi lưu.", "warning");
+      showToast("Please enter an edit reason before saving.", "warning");
       els.actionReason.focus();
       return;
     }
@@ -1054,7 +1056,7 @@
       if (state.selectedDoc !== doc) return;
       showDocument(res.document);
       showToast(
-        "Đã lưu chỉnh sửa (rev " + res.document.revision + ") và chạy lại kiểm tra nghiệp vụ.",
+        "Saved edits (rev " + res.document.revision + ") and re-ran business validation.",
         "success"
       );
     } catch (err) {
@@ -1087,7 +1089,7 @@
       });
       if (state.selectedDoc !== doc) return;
       els.actionReason.value = "";
-      showToast("Đã duyệt chứng từ (khóa dữ liệu & giữ khóa nghiệp vụ).", "success");
+      showToast("Document approved (data locked & business key reserved).", "success");
       await refreshDocuments(res.document.id);
     } catch (err) {
       showToast(err.message, "error");
@@ -1106,11 +1108,11 @@
       const draftId = res.erp_draft ? res.erp_draft.id : "";
       if (res.replayed) {
         showToast(
-          "Replay idempotent: trả lại bản nháp ERP sẵn có (" + draftId + "), không tạo trùng.",
+          "Idempotent replay: returned existing ERP draft (" + draftId + "), no duplicate created.",
           "info"
         );
       } else {
-        showToast("Đã tạo bản nháp ERP cục bộ: " + draftId, "success");
+        showToast("Created local ERP draft: " + draftId, "success");
       }
       await refreshDocuments(res.document.id);
     } catch (err) {
@@ -1123,7 +1125,7 @@
     if (!doc) return;
     const reason = els.actionReason.value.trim();
     if (!reason) {
-      showToast("Vui lòng nhập lý do từ chối chứng từ.", "warning");
+      showToast("Please enter a reason to reject this document.", "warning");
       els.actionReason.focus();
       return;
     }
@@ -1136,7 +1138,7 @@
       });
       if (state.selectedDoc !== doc) return;
       showDocument(res.document);
-      showToast("Đã từ chối chứng từ.", "warning");
+      showToast("Document rejected.", "warning");
       await refreshDocuments(res.document.id);
     } catch (err) {
       showToast(err.message, "error");
