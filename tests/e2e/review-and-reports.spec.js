@@ -63,14 +63,15 @@ test("fixture test report displays denominator and per-document results", async 
   await expect(cards.filter({ hasText: "All Scored Fields Correct" }).locator(".metric-value")).toHaveText("7/15");
 });
 
-test("Gemini report distinguishes unattempted items, quota errors, and cost", async ({ page }) => {
+test("Archived Gemini baseline report distinguishes unattempted items, quota errors, and cost", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Evaluation Reports" }).click();
   const report = page.locator("#reports-content");
   await expect(report.getByText("Split / Denominator", { exact: true })).toBeVisible();
-  await page.locator("#report-select").selectOption("gemini-dev-v1-part2-evaluation.json");
+  await page.locator("#report-select").selectOption("archived/gemini-dev-v1-part2-evaluation.json");
   await expect(report.locator("h3")).toContainText("gemini-4-hydrogen");
-  await expect(report.locator(".alert")).toContainText(/13\s+document\(s\) not yet run/);
+  await expect(report.locator(".alert").filter({ hasText: "ARCHIVED REFERENCE BASELINE" })).toBeVisible();
+  await expect(report.locator(".alert").filter({ hasText: /Partial result/ })).toContainText(/13\s+document\(s\) not yet run/);
   await expect(report.getByText("Extraction errors: http_429 × 1.")).toBeVisible();
   const cards = report.locator(".metric-card");
   await expect(cards.filter({ hasText: "Prompt version" }).locator(".metric-value")).toHaveText("invoice-extraction-v1.0");

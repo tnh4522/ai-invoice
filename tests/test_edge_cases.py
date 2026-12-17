@@ -15,7 +15,7 @@ from pydantic import ValidationError
 
 from invoice_intake.api import create_app
 from invoice_intake.evaluate import evaluate_predictions
-from invoice_intake.provider import ExtractionResult, GeminiProvider, PROMPT_VERSION
+from invoice_intake.provider import ExtractionResult, LocalAIProvider, PIPELINE_VERSION as PROMPT_VERSION
 from invoice_intake.run_batch import run_batch
 from invoice_intake.schema import InvoiceExtraction
 from invoice_intake.store import InvoiceStore, StoreError
@@ -97,6 +97,10 @@ class TestEdgeCases(unittest.TestCase):
     def test_schema_rejects_extra_evidence_key(self) -> None:
         p = _base_invoice()
         p["evidence"][0]["confidence"] = 0.9
+        parsed = InvoiceExtraction.model_validate(p)
+        self.assertEqual(parsed.evidence[0].confidence, 0.9)
+
+        p["evidence"][0]["unexpected_key"] = "nope"
         with self.assertRaises(ValidationError):
             InvoiceExtraction.model_validate(p)
 
@@ -500,42 +504,54 @@ class TestEdgeCases(unittest.TestCase):
             report = evaluate_predictions(predictions_path=ppath, split="test", manifest_path=mpath, root_dir=troot)
             self.assertEqual(report["metrics"]["field_accuracy"]["invoice_number"]["correct"], 0)
 
-    def test_batch_with_mocked_gemini_provider_records_tokens_and_latency(self) -> None:
-        def handler(_req: httpx.Request) -> httpx.Response:
-            return httpx.Response(
-                200,
-                json={
-                    "modelVersion": "gemini-mock-v1",
-                    "candidates": [
-                        {
-                            "finishReason": "STOP",
-                            "content": {"parts": [{"text": json.dumps(_base_invoice())}]},
-                        }
-                    ],
-                    "usageMetadata": {"promptTokenCount": 300, "candidatesTokenCount": 90},
-                },
-            )
+    def test_batch_with_mocked_local_ai_provider_records_tokens_and_latency(self) -> None:
+        from invoice_intake.inference_runtime import ModelPrediction
 
-        gemini = GeminiProvider(
-            api_key="test-key",
-            model="gemini-mock-v1",
-            transport=httpx.MockTransport(handler),
-        )
+        class StubRunner:
+            model_id = "local-stub-v1"
+            architecture = "lilt_multihead"
+
+            def predict(self, document):
+                ext = InvoiceExtraction.model_validate(_base_invoice())
+                return ModelPrediction(
+                    model_id=self.model_id,
+                    architecture=self.architecture,
+                    extraction=ext,
+                    field_confidences={"total": 0.98, "invoice_number": 0.95},
+                    document_type_probs={"invoice": 0.99, "credit_note": 0.005, "other": 0.005},
+                    page_tag_ids=[[0] * len(p.tokens) for p in document.pages],
+                    page_token_confidences=[[0.99] * len(p.tokens) for p in document.pages],
+                    inference_ms=12,
+                    postprocess_ms=2,
+                    model_sha256="a" * 64,
+                    quantization="fp32",
+                    row_grouping_mode="biaffine",
+                )
+
+        from invoice_intake.ingestion import WordToken
+
+        class StubOcr:
+            name = "stub-ocr"
+
+            def recognize(self, image):
+                _ = image
+                return [WordToken(text="INVOICE", bbox=(10, 10, 100, 30), confidence=0.99, source="ocr")]
+
+        local_provider = LocalAIProvider(runner=StubRunner(), ocr_engine=StubOcr())
         with tempfile.TemporaryDirectory() as tmp:
-            out_path = Path(tmp) / "gemini-batch.json"
+            out_path = Path(tmp) / "local-batch.json"
             report = run_batch(
-                provider_name="gemini",
+                provider_name="local_ai",
                 split="test",
                 limit=2,
                 output_path=out_path,
-                provider=gemini,
+                provider=local_provider,
                 root_dir=ROOT,
             )
             meta = report["run_metadata"]
             self.assertFalse(meta["simulated"])
             self.assertEqual(meta["processed_count"], 2)
-            self.assertEqual(meta["usage_totals"]["input_tokens"], 600)
-            self.assertEqual(meta["usage_totals"]["output_tokens"], 180)
+            self.assertGreater(meta["usage_totals"]["total_word_tokens"], 0)
             self.assertEqual(meta["usage_totals"]["total_attempts"], 2)
 
 

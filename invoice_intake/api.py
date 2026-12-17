@@ -12,14 +12,28 @@ import re
 import time
 from typing import Any
 
-from fastapi import Body, FastAPI, File, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi import Body, FastAPI, File, Query, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 import pymupdf
 
-from .gemini_config import gemini_config
-from .provider import ExtractionProvider, ExtractionResult, FixtureProvider, GeminiProvider, PROMPT_VERSION
+from .config import (
+    inspect_model_dir,
+    list_available_models,
+    load_local_ai_config,
+    resolve_default_model_dir,
+)
+from .evaluate import compare_reports
+from .inference_runtime import is_onnx_runtime_available
+from .ingestion import RapidOcrEngine, render_page_png
+from .provider import (
+    ExtractionProvider,
+    ExtractionResult,
+    FixtureProvider,
+    LocalAIProvider,
+    PIPELINE_VERSION,
+)
 from .schema import (
     ApproveRequest,
     ExtractRequest,
@@ -33,7 +47,7 @@ from .store import InvoiceStore, StoreError
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # 10 MiB
 MAX_PDF_PAGES = 10
 MAX_IMAGE_PIXELS = 20_000_000
-SAFE_REPORT_NAME = re.compile(r"^[A-Za-z0-9._-]+\.json$")
+SAFE_REPORT_PATH = re.compile(r"^[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+){0,2}\.(?:json|md|html|png|svg)$")
 
 
 @dataclass(frozen=True)
@@ -155,6 +169,21 @@ def _project_root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
+def _resolve_safe_report_path(reports_dir: Path, report_name: str) -> Path:
+    normalized = report_name.replace("\\", "/").strip("/")
+    if ".." in normalized or not SAFE_REPORT_PATH.fullmatch(normalized):
+        raise StoreError(400, "invalid_report_name", "Invalid report filename.")
+    reports_root = reports_dir.resolve()
+    path = (reports_root / normalized).resolve()
+    try:
+        path.relative_to(reports_root)
+    except ValueError as exc:
+        raise StoreError(400, "invalid_report_name", "Invalid report filename.") from exc
+    if not path.is_file():
+        raise StoreError(404, "report_not_found", f"Report '{normalized}' not found.")
+    return path
+
+
 def create_app(
     *,
     db_path: Path | str | None = None,
@@ -163,6 +192,8 @@ def create_app(
     providers: dict[str, ExtractionProvider] | None = None,
     reports_dir: Path | str | None = None,
     demo_dir: Path | str | None = None,
+    models_dir: Path | str | None = None,
+    model_dir: Path | str | None = None,
 ) -> FastAPI:
     """Create a configured FastAPI application instance."""
     root = _project_root()
@@ -173,26 +204,37 @@ def create_app(
     resolved_demo = Path(demo_dir or root / "demo")
     static_dir = root / "static"
 
+    ai_cfg = load_local_ai_config(root, model_dir_override=model_dir)
+    resolved_models_root = Path(models_dir) if models_dir else ai_cfg.models_root
+    resolved_model_dir = Path(model_dir) if model_dir else resolve_default_model_dir(ai_cfg)
+
     store = InvoiceStore(db_path=resolved_db, storage_dir=resolved_storage)
-    gemini_key, gemini_model = gemini_config(root)
+    local_provider = LocalAIProvider(
+        model_dir=resolved_model_dir,
+        models_root=resolved_models_root,
+        ocr_mode=ai_cfg.ocr_mode,
+    )
     provider_map: dict[str, ExtractionProvider] = providers or {
         "fixture": FixtureProvider(),
-        "gemini": GeminiProvider(api_key=gemini_key, model=gemini_model),
+        "local_ai": local_provider,
     }
     configured_default_provider = (
         default_provider or os.environ.get("INVOICE_INTAKE_PROVIDER", "fixture")
     ).strip().lower()
 
     app = FastAPI(
-        title="AI Invoice Intake & Review",
-        description="Purchase invoice intake, structured AI extraction, human review/approval, and local mock ERP draft creation.",
-        version="1.0.0",
+        title="AI Invoice Intake & Review (Pure-AI Local KIE)",
+        description="Offline purchase invoice intake, self-trained ONNX Document AI extraction, Decimal validation, human review, and mock ERP draft creation.",
+        version="2.0.0",
     )
     app.state.store = store
     app.state.providers = provider_map
     app.state.default_provider = configured_default_provider
     app.state.reports_dir = resolved_reports
     app.state.demo_dir = resolved_demo
+    app.state.models_dir = resolved_models_root
+    app.state.page_cache_dir = data_dir / "page_cache"
+    app.state.ai_config = ai_cfg
 
     @app.exception_handler(StoreError)
     async def store_error_handler(_request: Request, exc: StoreError) -> JSONResponse:
@@ -212,14 +254,41 @@ def create_app(
 
     @app.get("/api/health")
     async def health() -> dict[str, Any]:
-        gemini_ready = bool(gemini_key and gemini_model)
+        active_provider = app.state.providers.get("local_ai")
+        local_ready = bool(
+            active_provider is not None
+            and hasattr(active_provider, "is_ready")
+            and active_provider.is_ready()
+            and (is_onnx_runtime_available() or getattr(active_provider, "_fixed_runner", None) is not None)
+        )
+        active_model_info = (
+            inspect_model_dir(active_provider.model_dir)
+            if isinstance(active_provider, LocalAIProvider) and active_provider.model_dir is not None
+            else None
+        )
         return {
             "status": "ok",
             "default_provider": app.state.default_provider,
             "available_providers": list(app.state.providers.keys()),
-            "gemini_configured": gemini_ready,
-            "gemini_model": gemini_model or None,
-            "prompt_version": PROMPT_VERSION,
+            "local_ai_ready": local_ready,
+            "local_ai_model": getattr(active_provider, "model", None) if active_provider else None,
+            "local_ai_architecture": active_model_info.get("architecture") if active_model_info else None,
+            "local_ai_license": active_model_info.get("license") if active_model_info else None,
+            "ocr_mode": ai_cfg.ocr_mode,
+            "ocr_available": RapidOcrEngine.is_available(),
+            "onnxruntime_available": is_onnx_runtime_available(),
+            "confidence_threshold": ai_cfg.confidence_threshold,
+            "pipeline_version": PIPELINE_VERSION,
+        }
+
+    @app.get("/api/models")
+    async def list_models() -> dict[str, Any]:
+        models = list_available_models(app.state.models_dir)
+        active_provider = app.state.providers.get("local_ai")
+        return {
+            "active_model": getattr(active_provider, "model", None) if active_provider else None,
+            "models": models,
+            "total": len(models),
         }
 
     @app.post("/api/documents", status_code=201)
@@ -264,6 +333,43 @@ def create_app(
             headers={"X-Content-Type-Options": "nosniff"},
         )
 
+    @app.get("/api/documents/{document_id}/pages/{page}")
+    def get_document_page_image(
+        document_id: str,
+        page: int,
+        dpi: int = Query(default=150, ge=72, le=300),
+    ) -> Response:
+        info = store.get_document_file_info(document_id)
+        doc_record = store.get_document(document_id)
+        if page < 1 or page > int(doc_record["page_count"]):
+            raise StoreError(404, "page_not_found", f"Page {page} does not exist for this document.")
+        path = Path(info["storage_path"])
+        if not path.exists():
+            raise StoreError(404, "stored_file_missing", "Original stored file is missing on disk.")
+
+        cache_dir: Path = app.state.page_cache_dir
+        cache_file = cache_dir / f"{doc_record['sha256']}_p{page}_d{dpi}.png"
+        if cache_file.is_file():
+            png_bytes = cache_file.read_bytes()
+        else:
+            try:
+                png_bytes, _, _ = render_page_png(path.read_bytes(), info["mime_type"], page, dpi=dpi)
+                cache_dir.mkdir(parents=True, exist_ok=True)
+                cache_file.write_bytes(png_bytes)
+            except OSError as exc:
+                raise StoreError(500, "page_render_failed", f"Unable to render page: {exc}") from exc
+            except Exception as exc:
+                raise StoreError(400, "page_render_failed", f"Unable to render page: {exc}") from exc
+
+        return Response(
+            content=png_bytes,
+            media_type="image/png",
+            headers={
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, max-age=3600",
+            },
+        )
+
     @app.post("/api/documents/{document_id}/extract")
     def extract_document(
         document_id: str,
@@ -280,8 +386,8 @@ def create_app(
             )
 
         configured_model = req.model
-        if provider_name == "gemini" and not configured_model:
-            configured_model = gemini_model or None
+        if provider_name == "local_ai" and not configured_model:
+            configured_model = getattr(provider, "model", None)
         elif provider_name == "fixture" and not configured_model:
             configured_model = "fixture-sim-v1"
 
@@ -290,10 +396,9 @@ def create_app(
             expected_revision=req.expected_revision,
             provider=provider_name,
             model=configured_model,
-            prompt_version=PROMPT_VERSION,
+            prompt_version=PIPELINE_VERSION,
             actor=req.actor,
         )
-        # Complete the claimed attempt even when the file or provider fails unexpectedly.
         started = time.monotonic()
 
         def failure(code: str, message: str, attempts: int) -> ExtractionResult:
@@ -301,7 +406,7 @@ def create_app(
                 ok=False,
                 provider=provider_name,
                 model=configured_model,
-                prompt_version=PROMPT_VERSION,
+                prompt_version=PIPELINE_VERSION,
                 data=None,
                 raw_response=None,
                 attempts=attempts,
@@ -316,13 +421,16 @@ def create_app(
             result = failure("file_read_failed", "Unable to read source file. Check the file before retrying.", 0)
         else:
             try:
-                result = provider.extract(
-                    file_bytes=file_bytes,
-                    mime_type=doc_meta["mime_type"],
-                    filename=doc_meta["filename"],
-                    sha256=doc_meta["sha256"],
-                    model_override=req.model,
-                )
+                extract_kwargs: dict[str, Any] = {
+                    "file_bytes": file_bytes,
+                    "mime_type": doc_meta["mime_type"],
+                    "filename": doc_meta["filename"],
+                    "sha256": doc_meta["sha256"],
+                    "model_override": req.model,
+                }
+                if req.ocr_mode is not None:
+                    extract_kwargs["ocr_mode"] = req.ocr_mode
+                result = provider.extract(**extract_kwargs)
             except Exception:
                 result = failure("provider_exception", "Extraction provider failed with an unexpected error.", 1)
         updated_doc, discarded = store.finalize_extraction(
@@ -435,21 +543,67 @@ def create_app(
         reports: list[dict[str, Any]] = []
         rdir: Path = app.state.reports_dir
         if rdir.exists():
-            for path in sorted(rdir.glob("*.json")):
-                reports.append({"name": path.name, "size": path.stat().st_size})
+            for path in sorted(rdir.rglob("*.json")):
+                rel = path.relative_to(rdir).as_posix()
+                if not SAFE_REPORT_PATH.fullmatch(rel):
+                    continue
+                archived = rel.startswith("archived/")
+                reports.append(
+                    {
+                        "name": rel,
+                        "size": path.stat().st_size,
+                        "archived": archived,
+                    }
+                )
         return {"reports": reports}
 
-    @app.get("/api/reports/{report_name}")
-    async def get_report(report_name: str) -> JSONResponse:
-        if ".." in report_name or not SAFE_REPORT_NAME.fullmatch(report_name):
-            raise StoreError(400, "invalid_report_name", "Invalid report filename.")
-        reports_root = app.state.reports_dir.resolve()
-        path = (reports_root / report_name).resolve()
-        if path.parent != reports_root:
-            raise StoreError(400, "invalid_report_name", "Invalid report filename.")
-        if not path.exists():
-            raise StoreError(404, "report_not_found", f"Report '{report_name}' not found.")
-        return JSONResponse(content=json.loads(path.read_text(encoding="utf-8")))
+    @app.get("/api/reports/compare")
+    async def compare_report_files(
+        a: str = Query(..., description="Baseline report relative path under reports/"),
+        b: str = Query(..., description="Candidate report relative path under reports/"),
+    ) -> JSONResponse:
+        path_a = _resolve_safe_report_path(app.state.reports_dir, a)
+        path_b = _resolve_safe_report_path(app.state.reports_dir, b)
+        if path_a.suffix != ".json" or path_b.suffix != ".json":
+            raise StoreError(400, "invalid_report_name", "Only JSON evaluation reports can be compared.")
+        data_a = json.loads(path_a.read_text(encoding="utf-8"))
+        data_b = json.loads(path_b.read_text(encoding="utf-8"))
+        if "metrics" not in data_a or "metrics" not in data_b:
+            raise StoreError(400, "not_evaluation_report", "Both files must be evaluation reports with 'metrics'.")
+        return JSONResponse(content=compare_reports(data_a, data_b))
+
+    @app.get("/api/reports/{report_name:path}")
+    async def get_report(report_name: str) -> Response:
+        path = _resolve_safe_report_path(app.state.reports_dir, report_name)
+        suffix = path.suffix.lower()
+        if suffix == ".json":
+            return JSONResponse(content=json.loads(path.read_text(encoding="utf-8")))
+        media_map = {
+            ".md": "text/markdown; charset=utf-8",
+            ".html": "text/html; charset=utf-8",
+            ".png": "image/png",
+            ".svg": "image/svg+xml",
+        }
+        return FileResponse(
+            path=path,
+            media_type=media_map.get(suffix, "application/octet-stream"),
+            headers={"X-Content-Type-Options": "nosniff"},
+        )
+
+    @app.post("/api/feedback/export")
+    def export_feedback(edited_only: bool = Query(default=False)) -> dict[str, Any]:
+        samples = store.export_feedback_samples(edited_only=edited_only)
+        out_dir = data_dir / "feedback"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_file = out_dir / "approved_feedback.jsonl"
+        lines = [json.dumps(item, ensure_ascii=False) for item in samples]
+        out_file.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+        return {
+            "count": len(samples),
+            "edited_count": sum(1 for s in samples if s["was_edited"]),
+            "output_path": str(out_file),
+            "samples": samples,
+        }
 
     return app
 

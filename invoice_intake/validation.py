@@ -517,6 +517,7 @@ def _validate_evidence(
     data: InvoiceExtraction,
     page_count: int | None,
     issues: list[ValidationIssue],
+    confidence_threshold: float | None = 0.80,
 ) -> None:
     if len(data.evidence) == 0:
         issues.append(
@@ -544,6 +545,22 @@ def _validate_evidence(
                     message=f"Evidence page={ev.page} is out of bounds for this document{max_page_note}.",
                 )
             )
+        if (
+            confidence_threshold is not None
+            and ev.confidence is not None
+            and ev.confidence < confidence_threshold
+        ):
+            issues.append(
+                ValidationIssue(
+                    severity="warning",
+                    code="low_confidence_field",
+                    field=ev.field,
+                    message=(
+                        f"Low model confidence ({ev.confidence * 100:.1f}%) for '{ev.field}' "
+                        f"(threshold {confidence_threshold * 100:.0f}%); verify directly against the document."
+                    ),
+                )
+            )
 
 
 def validate_invoice(
@@ -551,6 +568,7 @@ def validate_invoice(
     *,
     page_count: int | None = None,
     existing_approved_doc_id: str | None = None,
+    confidence_threshold: float | None = 0.80,
 ) -> ValidationResult:
     """Validate an InvoiceExtraction against all MVP business rules."""
     issues: list[ValidationIssue] = []
@@ -558,7 +576,7 @@ def validate_invoice(
     _validate_header_identity(data, issues)
     computed_subtotal, all_lines_valid = _validate_line_items(data, issues)
     _validate_totals(data, computed_subtotal, all_lines_valid, issues)
-    _validate_evidence(data, page_count, issues)
+    _validate_evidence(data, page_count, issues, confidence_threshold=confidence_threshold)
 
     business_key = compute_business_key(data)
     if existing_approved_doc_id is not None:

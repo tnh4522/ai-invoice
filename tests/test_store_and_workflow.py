@@ -202,7 +202,7 @@ class TestStoreAndWorkflow(unittest.TestCase):
         token, claim_rev, _ = self.store.claim_extraction(
             doc["id"],
             expected_revision=doc["revision"],
-            provider="gemini",
+            provider="local_ai",
             model="m",
             prompt_version=PROMPT_VERSION,
         )
@@ -219,7 +219,7 @@ class TestStoreAndWorkflow(unittest.TestCase):
             claim_revision=claim_rev,
             result=ExtractionResult(
                 ok=True,
-                provider="gemini",
+                provider="local_ai",
                 model="m",
                 prompt_version=PROMPT_VERSION,
                 data=make_extraction(),

@@ -1,0 +1,5212 @@
+{
+  "evaluated_at": "2026-12-16T14:11:34.783+00:00",
+  "predictions_file": "data/benchmark/bilstm-v1-ood-test.json",
+  "resume_from": null,
+  "resumed_count": 0,
+  "completed_at": "2026-12-16T14:11:33.856+00:00",
+  "is_partial": false,
+  "split": "ood_test",
+  "is_simulated": false,
+  "provider": "local_ai",
+  "model": "bilstm-crf-v1",
+  "models": [
+    "bilstm-crf-v1"
+  ],
+  "requested_model": "bilstm-crf-v1",
+  "model_card": {
+    "model_id": "bilstm-crf-v1",
+    "architecture": "bilstm_crf",
+    "backbone": null,
+    "license": "MIT (trained from scratch, zero pretrained weights)",
+    "commercial_safe": true,
+    "parameters_total": 3294306,
+    "parameters_trainable": 3294306,
+    "trained_at": "2026-12-16T10:18:14+00:00",
+    "training_duration_seconds": 1969.26,
+    "hardware": "NVIDIA GeForce GTX 1650 Ti",
+    "torch_version": "2.14.1+cu126",
+    "git_commit": "2baff5859725d588567cd18a971a75d848c015e4",
+    "dataset_version": "synth-v2.0",
+    "train_documents": 6000,
+    "val_documents": 800,
+    "hyperparameters": {
+      "epochs": 12,
+      "batch_size": 32,
+      "grad_accum": 1,
+      "lr": 0.0025,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.08,
+      "max_length": 512,
+      "doctype_weight": 0.3,
+      "row_weight": 0.5,
+      "aug_prob": 0.5,
+      "seed": 42,
+      "use_row_head": true,
+      "use_crf": true
+    },
+    "best_epoch": 7,
+    "best_val_metrics": {
+      "val_loss": 0.00953,
+      "val_micro_f1": 0.9975,
+      "val_macro_f1": 0.999,
+      "val_precision": 0.9988,
+      "val_recall": 0.9962,
+      "val_doctype_acc": 0.9988,
+      "val_row_pair_f1": 0.996,
+      "val_seqeval_pages": 822,
+      "val_per_entity": {
+        "CURRENCY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 480
+        },
+        "DUE_DATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 612
+        },
+        "INVOICE_DATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 800
+        },
+        "INVOICE_NUMBER": {
+          "precision": 0.9938,
+          "recall": 0.9988,
+          "f1-score": 0.9963,
+          "support": 800
+        },
+        "LINE_DESC": {
+          "precision": 0.9955,
+          "recall": 0.9839,
+          "f1-score": 0.9897,
+          "support": 5168
+        },
+        "LINE_DISCOUNT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 993
+        },
+        "LINE_QTY": {
+          "precision": 1.0,
+          "recall": 0.997,
+          "f1-score": 0.9985,
+          "support": 4057
+        },
+        "LINE_TOTAL": {
+          "precision": 0.9998,
+          "recall": 1.0,
+          "f1-score": 0.9999,
+          "support": 4057
+        },
+        "LINE_UNIT_PRICE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4057
+        },
+        "SHIPPING_TOTAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 476
+        },
+        "SUBTOTAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 800
+        },
+        "SUPPLIER_NAME": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 800
+        },
+        "SUPPLIER_TAX_ID": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 646
+        },
+        "TAX_TOTAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 703
+        },
+        "TOTAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 800
+        }
+      }
+    },
+    "labels": [
+      "O",
+      "B-SUPPLIER_NAME",
+      "I-SUPPLIER_NAME",
+      "B-SUPPLIER_TAX_ID",
+      "I-SUPPLIER_TAX_ID",
+      "B-INVOICE_NUMBER",
+      "I-INVOICE_NUMBER",
+      "B-INVOICE_DATE",
+      "I-INVOICE_DATE",
+      "B-DUE_DATE",
+      "I-DUE_DATE",
+      "B-CURRENCY",
+      "I-CURRENCY",
+      "B-SUBTOTAL",
+      "I-SUBTOTAL",
+      "B-TAX_TOTAL",
+      "I-TAX_TOTAL",
+      "B-SHIPPING_TOTAL",
+      "I-SHIPPING_TOTAL",
+      "B-TOTAL",
+      "I-TOTAL",
+      "B-LINE_DESC",
+      "I-LINE_DESC",
+      "B-LINE_QTY",
+      "I-LINE_QTY",
+      "B-LINE_UNIT_PRICE",
+      "I-LINE_UNIT_PRICE",
+      "B-LINE_DISCOUNT",
+      "I-LINE_DISCOUNT",
+      "B-LINE_TOTAL",
+      "I-LINE_TOTAL"
+    ],
+    "export": {
+      "onnx_fp32_file": "model.onnx",
+      "onnx_fp32_mb": 11.56,
+      "onnx_fp32_sha256": "6b1e810d77181e070a9018f5001650dde95d88250698103fcc90473ee4448ea9",
+      "max_bio_logit_diff": 4.77e-06,
+      "max_doctype_logit_diff": 2.4e-07,
+      "opset": 17,
+      "row_head_onnx_file": "row_head.onnx",
+      "row_head_mb": 1.03,
+      "row_head_sha256": "b1f7b3d2f067baee71f516c192a0f1f5afb248704e24b9677488c84c274ae363",
+      "onnx_int8_file": "model_int8.onnx",
+      "onnx_int8_mb": 2.94,
+      "onnx_int8_sha256": "f57e0c26a1795dafc306f586917a0dcb5971bea179d3b8a3eff5b93b3cdb1041"
+    }
+  },
+  "ocr_mode": "auto",
+  "pipeline_version": "pure-ai-kie-v2.0",
+  "prompt_version": null,
+  "git_commit": "2baff5859725d588567cd18a971a75d848c015e4",
+  "source_modified": true,
+  "schema_sha256": "123a498b4d71625b8e09545be34cde0216541b2ce18409f422e3e38bef95a651",
+  "dataset_version": "synth-v2.0-eval",
+  "disclaimer": "Raw output evaluation. Denominator includes the entire split, including unattempted files and errors.",
+  "metrics": {
+    "total_documents": 99,
+    "predicted_documents": 99,
+    "missing_predictions": 0,
+    "schema_pass_count": 99,
+    "schema_pass_rate": 1.0,
+    "business_valid_count": 54,
+    "business_valid_rate": 0.5455,
+    "critical_header_fields": [
+      "document_type",
+      "supplier_name",
+      "invoice_number",
+      "invoice_date",
+      "currency",
+      "total"
+    ],
+    "critical_header_all_correct": {
+      "count": 51,
+      "total": 99,
+      "rate": 0.5152
+    },
+    "all_scored_fields_correct": {
+      "count": 37,
+      "total": 99,
+      "rate": 0.3737
+    },
+    "field_accuracy": {
+      "document_type": {
+        "correct": 99,
+        "total": 99,
+        "accuracy": 1.0
+      },
+      "supplier_name": {
+        "correct": 91,
+        "total": 99,
+        "accuracy": 0.9192
+      },
+      "supplier_tax_id": {
+        "correct": 73,
+        "total": 99,
+        "accuracy": 0.7374
+      },
+      "invoice_number": {
+        "correct": 78,
+        "total": 99,
+        "accuracy": 0.7879
+      },
+      "invoice_date": {
+        "correct": 82,
+        "total": 99,
+        "accuracy": 0.8283
+      },
+      "due_date": {
+        "correct": 82,
+        "total": 99,
+        "accuracy": 0.8283
+      },
+      "currency": {
+        "correct": 77,
+        "total": 99,
+        "accuracy": 0.7778
+      },
+      "subtotal": {
+        "correct": 91,
+        "total": 99,
+        "accuracy": 0.9192
+      },
+      "tax_total": {
+        "correct": 92,
+        "total": 99,
+        "accuracy": 0.9293
+      },
+      "shipping_total": {
+        "correct": 94,
+        "total": 99,
+        "accuracy": 0.9495
+      },
+      "total": {
+        "correct": 95,
+        "total": 99,
+        "accuracy": 0.9596
+      }
+    },
+    "entity_prf": {
+      "document_type": {
+        "tp": 99,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "supplier_name": {
+        "tp": 91,
+        "fp": 6,
+        "fn": 8,
+        "precision": 0.9381,
+        "recall": 0.9192,
+        "f1": 0.9286
+      },
+      "supplier_tax_id": {
+        "tp": 63,
+        "fp": 1,
+        "fn": 26,
+        "precision": 0.9844,
+        "recall": 0.7079,
+        "f1": 0.8235
+      },
+      "invoice_number": {
+        "tp": 78,
+        "fp": 16,
+        "fn": 21,
+        "precision": 0.8298,
+        "recall": 0.7879,
+        "f1": 0.8083
+      },
+      "invoice_date": {
+        "tp": 82,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.8283,
+        "f1": 0.9061
+      },
+      "due_date": {
+        "tp": 66,
+        "fp": 0,
+        "fn": 17,
+        "precision": 1.0,
+        "recall": 0.7952,
+        "f1": 0.8859
+      },
+      "currency": {
+        "tp": 77,
+        "fp": 0,
+        "fn": 22,
+        "precision": 1.0,
+        "recall": 0.7778,
+        "f1": 0.875
+      },
+      "subtotal": {
+        "tp": 91,
+        "fp": 6,
+        "fn": 8,
+        "precision": 0.9381,
+        "recall": 0.9192,
+        "f1": 0.9286
+      },
+      "tax_total": {
+        "tp": 83,
+        "fp": 4,
+        "fn": 6,
+        "precision": 0.954,
+        "recall": 0.9326,
+        "f1": 0.9432
+      },
+      "shipping_total": {
+        "tp": 50,
+        "fp": 3,
+        "fn": 3,
+        "precision": 0.9434,
+        "recall": 0.9434,
+        "f1": 0.9434
+      },
+      "total": {
+        "tp": 95,
+        "fp": 2,
+        "fn": 4,
+        "precision": 0.9794,
+        "recall": 0.9596,
+        "f1": 0.9694
+      },
+      "line.description": {
+        "tp": 197,
+        "fp": 148,
+        "fn": 149,
+        "precision": 0.571,
+        "recall": 0.5694,
+        "f1": 0.5702
+      },
+      "line.quantity": {
+        "tp": 296,
+        "fp": 49,
+        "fn": 50,
+        "precision": 0.858,
+        "recall": 0.8555,
+        "f1": 0.8567
+      },
+      "line.unit_price": {
+        "tp": 235,
+        "fp": 110,
+        "fn": 111,
+        "precision": 0.6812,
+        "recall": 0.6792,
+        "f1": 0.6802
+      },
+      "line.line_discount": {
+        "tp": 54,
+        "fp": 10,
+        "fn": 11,
+        "precision": 0.8438,
+        "recall": 0.8308,
+        "f1": 0.8372
+      },
+      "line.line_total": {
+        "tp": 235,
+        "fp": 115,
+        "fn": 111,
+        "precision": 0.6714,
+        "recall": 0.6792,
+        "f1": 0.6753
+      }
+    },
+    "micro_prf": {
+      "tp": 1892,
+      "fp": 470,
+      "fn": 564,
+      "precision": 0.801,
+      "recall": 0.7704,
+      "f1": 0.7854
+    },
+    "macro_f1": 0.852,
+    "header_micro_prf": {
+      "tp": 875,
+      "fp": 38,
+      "fn": 132,
+      "precision": 0.9584,
+      "recall": 0.8689,
+      "f1": 0.9115
+    },
+    "header_macro_f1": 0.9102,
+    "null_hallucination": {
+      "opportunities": 363,
+      "hallucinations": 7,
+      "rate": 0.0193
+    },
+    "line_cell_accuracy": {
+      "correct_cells": 1294,
+      "total_cells": 1820,
+      "accuracy": 0.711
+    },
+    "line_item_alignment": {
+      "row_count_exact_docs": 90,
+      "row_count_exact_rate": 0.9091,
+      "gold_rows": 346,
+      "predicted_rows": 364,
+      "exact_row_match": {
+        "tp": 199,
+        "fp": 165,
+        "fn": 147,
+        "precision": 0.5467,
+        "recall": 0.5751,
+        "f1": 0.5606
+      },
+      "aligned_cell_accuracy": 0.778,
+      "aligned_cell_prf": {
+        "tp": 1135,
+        "fp": 314,
+        "fn": 314,
+        "precision": 0.7833,
+        "recall": 0.7833,
+        "f1": 0.7833
+      }
+    },
+    "calibration": {
+      "scored_field_samples": 2337,
+      "ece": 0.1643,
+      "brier_score": 0.1799,
+      "reliability_bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "count": 2,
+          "avg_confidence": 0.0891,
+          "accuracy": 0.0
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "count": 3,
+          "avg_confidence": 0.1694,
+          "accuracy": 0.6667
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "count": 5,
+          "avg_confidence": 0.2331,
+          "accuracy": 0.8
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "count": 3,
+          "avg_confidence": 0.3565,
+          "accuracy": 0.6667
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "count": 26,
+          "avg_confidence": 0.4709,
+          "accuracy": 0.7308
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "count": 36,
+          "avg_confidence": 0.5369,
+          "accuracy": 0.75
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "count": 59,
+          "avg_confidence": 0.658,
+          "accuracy": 0.7288
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "count": 92,
+          "avg_confidence": 0.7509,
+          "accuracy": 0.7609
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "count": 88,
+          "avg_confidence": 0.8501,
+          "accuracy": 0.6705
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "count": 2023,
+          "avg_confidence": 0.9932,
+          "accuracy": 0.8235
+        }
+      ],
+      "accuracy_vs_coverage": [
+        {
+          "threshold": 0.5,
+          "accepted_documents": 65,
+          "total_documents": 99,
+          "coverage": 0.6566,
+          "accuracy": 0.4462
+        },
+        {
+          "threshold": 0.6,
+          "accepted_documents": 45,
+          "total_documents": 99,
+          "coverage": 0.4545,
+          "accuracy": 0.4667
+        },
+        {
+          "threshold": 0.7,
+          "accepted_documents": 23,
+          "total_documents": 99,
+          "coverage": 0.2323,
+          "accuracy": 0.6087
+        },
+        {
+          "threshold": 0.75,
+          "accepted_documents": 10,
+          "total_documents": 99,
+          "coverage": 0.101,
+          "accuracy": 0.7
+        },
+        {
+          "threshold": 0.8,
+          "accepted_documents": 1,
+          "total_documents": 99,
+          "coverage": 0.0101,
+          "accuracy": 1.0
+        },
+        {
+          "threshold": 0.85,
+          "accepted_documents": 0,
+          "total_documents": 99,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.9,
+          "accepted_documents": 0,
+          "total_documents": 99,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.95,
+          "accepted_documents": 0,
+          "total_documents": 99,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.98,
+          "accepted_documents": 0,
+          "total_documents": 99,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.99,
+          "accepted_documents": 0,
+          "total_documents": 99,
+          "coverage": 0.0,
+          "accuracy": null
+        }
+      ]
+    },
+    "latency_ms": {
+      "p50": 481.0,
+      "p95": 6495.0,
+      "total": 252739,
+      "docs_per_sec": 0.392
+    },
+    "usage_totals": {
+      "total_attempts": 99,
+      "retries": 0,
+      "documents_attempted": 99,
+      "attempts_without_full_usage": 0,
+      "input_tokens": 9299,
+      "cached_input_tokens": 0,
+      "output_tokens": 9299,
+      "thinking_tokens": 0,
+      "total_word_tokens": 9299,
+      "stage_latency_ms": {
+        "ingestion_p50": 44.0,
+        "ingestion_p95": 6453.0,
+        "inference_p50": 25.0,
+        "inference_p95": 54.0,
+        "postprocess_p50": 7.0,
+        "postprocess_p95": 30.0
+      },
+      "pages_by_source": {
+        "pdf_text": 51,
+        "ocr": 49
+      }
+    },
+    "cost": {
+      "currency": "USD",
+      "mode": "offline_local",
+      "documents_attempted": 99,
+      "estimated": {
+        "total": "0.00",
+        "per_invoice": "0.000000"
+      },
+      "billed": null
+    },
+    "extraction_errors": {},
+    "error_taxonomy": {
+      "hallucinated_null": 3,
+      "label_confusion": 7,
+      "missing_entity": 97,
+      "ocr_near_match": 5,
+      "row_count_mismatch": 9,
+      "wrong_value": 23
+    },
+    "confusion_matrix": {
+      "NULL": {
+        "shipping_total": 2,
+        "tax_total": 1
+      },
+      "currency": {
+        "NULL": 22,
+        "currency": 77
+      },
+      "document_type": {
+        "document_type": 99
+      },
+      "due_date": {
+        "NULL": 17,
+        "due_date": 66
+      },
+      "invoice_date": {
+        "NULL": 17,
+        "invoice_date": 82
+      },
+      "invoice_number": {
+        "NULL": 5,
+        "OCR_TYPO": 1,
+        "OTHER": 13,
+        "invoice_number": 78,
+        "supplier_tax_id": 2
+      },
+      "shipping_total": {
+        "NULL": 2,
+        "shipping_total": 50,
+        "subtotal": 1
+      },
+      "subtotal": {
+        "NULL": 2,
+        "OTHER": 4,
+        "shipping_total": 1,
+        "subtotal": 91,
+        "tax_total": 1
+      },
+      "supplier_name": {
+        "NULL": 2,
+        "OCR_TYPO": 3,
+        "OTHER": 3,
+        "supplier_name": 91
+      },
+      "supplier_tax_id": {
+        "NULL": 25,
+        "OCR_TYPO": 1,
+        "supplier_tax_id": 63
+      },
+      "tax_total": {
+        "NULL": 3,
+        "OTHER": 1,
+        "subtotal": 1,
+        "tax_total": 83,
+        "total": 1
+      },
+      "total": {
+        "NULL": 2,
+        "OTHER": 2,
+        "total": 95
+      }
+    },
+    "business_valid_but_incorrect": [
+      "sv2-ood_test-00005-scan",
+      "sv2-ood_test-00007",
+      "sv2-ood_test-00010-scan",
+      "sv2-ood_test-00014-scan",
+      "sv2-ood_test-00017-scan",
+      "sv2-ood_test-00022-scan",
+      "sv2-ood_test-00025-scan",
+      "sv2-ood_test-00027",
+      "sv2-ood_test-00027-scan",
+      "sv2-ood_test-00031",
+      "sv2-ood_test-00031-scan",
+      "sv2-ood_test-00032-scan",
+      "sv2-ood_test-00037",
+      "sv2-ood_test-00037-scan",
+      "sv2-ood_test-00042",
+      "sv2-ood_test-00047",
+      "sv2-ood_test-00049-scan"
+    ]
+  },
+  "by_layout": {
+    "L24": {
+      "total": 19,
+      "schema_pass": 19,
+      "critical_header_correct": 14,
+      "all_scored_correct": 10
+    },
+    "L25": {
+      "total": 20,
+      "schema_pass": 20,
+      "critical_header_correct": 12,
+      "all_scored_correct": 5
+    },
+    "L26": {
+      "total": 20,
+      "schema_pass": 20,
+      "critical_header_correct": 0,
+      "all_scored_correct": 0
+    },
+    "L27": {
+      "total": 20,
+      "schema_pass": 20,
+      "critical_header_correct": 14,
+      "all_scored_correct": 12
+    },
+    "L28": {
+      "total": 20,
+      "schema_pass": 20,
+      "critical_header_correct": 11,
+      "all_scored_correct": 10
+    }
+  },
+  "by_input_source": {
+    "pdf_text": {
+      "total": 50,
+      "schema_pass": 50,
+      "critical_header_correct": 40,
+      "all_scored_correct": 34
+    },
+    "ocr": {
+      "total": 49,
+      "schema_pass": 49,
+      "critical_header_correct": 11,
+      "all_scored_correct": 3
+    }
+  },
+  "by_noise": {
+    "clean": {
+      "total": 50,
+      "schema_pass": 50,
+      "critical_header_correct": 40,
+      "all_scored_correct": 34
+    },
+    "scan_mild": {
+      "total": 17,
+      "schema_pass": 17,
+      "critical_header_correct": 7,
+      "all_scored_correct": 2
+    },
+    "scan_medium": {
+      "total": 17,
+      "schema_pass": 17,
+      "critical_header_correct": 2,
+      "all_scored_correct": 1
+    },
+    "scan_heavy": {
+      "total": 15,
+      "schema_pass": 15,
+      "critical_header_correct": 2,
+      "all_scored_correct": 0
+    }
+  },
+  "by_page_count": {
+    "1": {
+      "total": 98,
+      "schema_pass": 98,
+      "critical_header_correct": 50,
+      "all_scored_correct": 36
+    },
+    "2+": {
+      "total": 1,
+      "schema_pass": 1,
+      "critical_header_correct": 1,
+      "all_scored_correct": 1
+    }
+  },
+  "per_document": [
+    {
+      "doc_id": "sv2-ood_test-00001",
+      "layout_id": "L24",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 481,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.5013
+    },
+    {
+      "doc_id": "sv2-ood_test-00001-scan",
+      "layout_id": "L24",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 7133,
+      "validation_errors": [
+        "missing_invoice_date",
+        "missing_line_description",
+        "missing_unit_price",
+        "missing_line_total",
+        "missing_line_description",
+        "missing_unit_price",
+        "missing_line_total",
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_date",
+        "due_date"
+      ],
+      "header_diffs": {
+        "invoice_date": {
+          "gold": "2026-11-12",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2026-11-26",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_date:missing_entity",
+        "due_date:missing_entity",
+        "line_items:row_count_mismatch"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_discount",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_discount",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].quantity",
+        "line_items[2].unit_price",
+        "line_items[2].line_discount",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].quantity",
+        "line_items[3].unit_price",
+        "line_items[3].line_discount",
+        "line_items[3].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 2,
+      "line_cells_correct": 0,
+      "line_cells_total": 30,
+      "min_field_confidence": 0.4878
+    },
+    {
+      "doc_id": "sv2-ood_test-00002",
+      "layout_id": "L25",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 108,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 60,
+      "line_cells_total": 60,
+      "min_field_confidence": 0.4497
+    },
+    {
+      "doc_id": "sv2-ood_test-00002-scan",
+      "layout_id": "L25",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 8980,
+      "validation_errors": [
+        "missing_supplier_name",
+        "missing_invoice_date",
+        "missing_unit_price",
+        "missing_line_description",
+        "missing_line_quantity",
+        "missing_line_total",
+        "missing_unit_price",
+        "missing_line_quantity",
+        "missing_line_total",
+        "missing_line_description",
+        "missing_unit_price",
+        "missing_line_quantity",
+        "missing_line_total",
+        "missing_line_description",
+        "missing_unit_price",
+        "missing_unit_price",
+        "missing_line_quantity",
+        "missing_unit_price",
+        "line_total_mismatch",
+        "missing_line_description",
+        "missing_line_quantity",
+        "missing_unit_price"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id",
+        "invoice_date",
+        "due_date"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Dominguez Kelly and Gomez",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "supplier_tax_id": {
+          "gold": "US688896450",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_date": {
+          "gold": "2026-06-29",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2026-08-13",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:missing_entity",
+        "supplier_tax_id:missing_entity",
+        "invoice_date:missing_entity",
+        "due_date:missing_entity",
+        "line_items:row_count_mismatch"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].quantity",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].quantity",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].quantity",
+        "line_items[4].unit_price",
+        "line_items[4].line_total",
+        "line_items[5].description",
+        "line_items[5].quantity",
+        "line_items[5].unit_price",
+        "line_items[5].line_total",
+        "line_items[6].description",
+        "line_items[6].quantity",
+        "line_items[6].unit_price",
+        "line_items[6].line_total",
+        "line_items[7].description",
+        "line_items[7].quantity",
+        "line_items[7].unit_price",
+        "line_items[7].line_total",
+        "line_items[8].description",
+        "line_items[8].quantity",
+        "line_items[8].unit_price",
+        "line_items[8].line_total",
+        "line_items[9].description",
+        "line_items[9].unit_price",
+        "line_items[9].line_total",
+        "line_items[10].description",
+        "line_items[10].quantity",
+        "line_items[10].unit_price",
+        "line_items[10].line_total",
+        "line_items[11].description",
+        "line_items[11].quantity",
+        "line_items[11].unit_price",
+        "line_items[11].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 5,
+      "line_cells_correct": 15,
+      "line_cells_total": 85,
+      "min_field_confidence": 0.4565
+    },
+    {
+      "doc_id": "sv2-ood_test-00003",
+      "layout_id": "L26",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 34,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 2,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.5012
+    },
+    {
+      "doc_id": "sv2-ood_test-00003-scan",
+      "layout_id": "L26",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5633,
+      "validation_errors": [
+        "unsupported_currency",
+        "missing_invoice_date",
+        "line_total_mismatch",
+        "missing_subtotal"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number",
+        "invoice_date",
+        "currency",
+        "subtotal",
+        "tax_total"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "BL/2026/1812",
+          "pred": "WV98880",
+          "error_type": "wrong_value"
+        },
+        "invoice_date": {
+          "gold": "2025-03-06",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "subtotal": {
+          "gold": "2737.74",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "tax_total": {
+          "gold": "273.77",
+          "pred": "2737.74",
+          "error_type": "label_confusion"
+        }
+      },
+      "error_types": [
+        "invoice_number:wrong_value",
+        "invoice_date:missing_entity",
+        "currency:missing_entity",
+        "subtotal:missing_entity",
+        "tax_total:label_confusion"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 2,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.5106
+    },
+    {
+      "doc_id": "sv2-ood_test-00004",
+      "layout_id": "L27",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 70,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6487
+    },
+    {
+      "doc_id": "sv2-ood_test-00004-scan",
+      "layout_id": "L27",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5355,
+      "validation_errors": [
+        "missing_invoice_date"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number",
+        "invoice_date",
+        "due_date"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "B-132547",
+          "pred": "DE67150",
+          "error_type": "wrong_value"
+        },
+        "invoice_date": {
+          "gold": "2025-05-07",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2025-05-21",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_number:wrong_value",
+        "invoice_date:missing_entity",
+        "due_date:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6936
+    },
+    {
+      "doc_id": "sv2-ood_test-00005",
+      "layout_id": "L28",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 32,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.7368
+    },
+    {
+      "doc_id": "sv2-ood_test-00005-scan",
+      "layout_id": "L28",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4363,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "008814-J",
+          "pred": "89853",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "invoice_number:wrong_value"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.6366
+    },
+    {
+      "doc_id": "sv2-ood_test-00006",
+      "layout_id": "L24",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 49,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.8086
+    },
+    {
+      "doc_id": "sv2-ood_test-00006-scan",
+      "layout_id": "L24",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4783,
+      "validation_errors": [
+        "subtotal_mismatch",
+        "total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "subtotal"
+      ],
+      "header_diffs": {
+        "subtotal": {
+          "gold": "2575.40",
+          "pred": "2.00",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "subtotal:wrong_value"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.5277
+    },
+    {
+      "doc_id": "sv2-ood_test-00007",
+      "layout_id": "L25",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 52,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "US126727594",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.7105
+    },
+    {
+      "doc_id": "sv2-ood_test-00007-scan",
+      "layout_id": "L25",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4991,
+      "validation_errors": [
+        "total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "tax_total",
+        "shipping_total"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "US126727594",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "tax_total": {
+          "gold": "1685.35",
+          "pred": "5211299.00",
+          "error_type": "wrong_value"
+        },
+        "shipping_total": {
+          "gold": null,
+          "pred": "1685.35",
+          "error_type": "hallucinated_null"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "tax_total:wrong_value",
+        "shipping_total:hallucinated_null"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.547
+    },
+    {
+      "doc_id": "sv2-ood_test-00008",
+      "layout_id": "L26",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 55,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].unit_price",
+        "line_items[4].line_total",
+        "line_items[5].description",
+        "line_items[5].unit_price",
+        "line_items[5].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 30,
+      "min_field_confidence": 0.5136
+    },
+    {
+      "doc_id": "sv2-ood_test-00008-scan",
+      "layout_id": "L26",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5251,
+      "validation_errors": [
+        "unsupported_currency",
+        "missing_invoice_number",
+        "missing_line_quantity",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number",
+        "currency"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "009233-C",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_number:missing_entity",
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].unit_price",
+        "line_items[4].line_total",
+        "line_items[5].description",
+        "line_items[5].unit_price",
+        "line_items[5].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 13,
+      "line_cells_total": 30,
+      "min_field_confidence": 0.4648
+    },
+    {
+      "doc_id": "sv2-ood_test-00009",
+      "layout_id": "L27",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 70,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.2298
+    },
+    {
+      "doc_id": "sv2-ood_test-00009-scan",
+      "layout_id": "L27",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4598,
+      "validation_errors": [
+        "missing_line_quantity",
+        "line_total_mismatch",
+        "missing_line_description",
+        "missing_unit_price",
+        "missing_line_total",
+        "missing_line_quantity",
+        "missing_line_description",
+        "missing_unit_price",
+        "missing_line_total",
+        "missing_line_quantity",
+        "missing_line_total",
+        "total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number",
+        "due_date",
+        "total"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "FX/2026/0260",
+          "pred": "05-Aug-2025",
+          "error_type": "wrong_value"
+        },
+        "due_date": {
+          "gold": "2025-08-05",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "total": {
+          "gold": "3484.06",
+          "pred": "3829.00",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "invoice_number:wrong_value",
+        "due_date:missing_entity",
+        "total:wrong_value",
+        "line_items:row_count_mismatch"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[2].description",
+        "line_items[2].quantity",
+        "line_items[2].unit_price",
+        "line_items[2].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 3,
+      "line_cells_correct": 7,
+      "line_cells_total": 30,
+      "min_field_confidence": 0.3882
+    },
+    {
+      "doc_id": "sv2-ood_test-00010",
+      "layout_id": "L28",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 48,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.7781
+    },
+    {
+      "doc_id": "sv2-ood_test-00010-scan",
+      "layout_id": "L28",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5007,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 8,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.6886
+    },
+    {
+      "doc_id": "sv2-ood_test-00011",
+      "layout_id": "L24",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 74,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 30,
+      "line_cells_total": 30,
+      "min_field_confidence": 0.7665
+    },
+    {
+      "doc_id": "sv2-ood_test-00011-scan",
+      "layout_id": "L24",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 6369,
+      "validation_errors": [
+        "missing_invoice_date",
+        "missing_line_description",
+        "missing_unit_price",
+        "missing_line_total",
+        "missing_line_description",
+        "missing_line_quantity",
+        "line_total_mismatch",
+        "missing_line_description",
+        "missing_unit_price",
+        "missing_line_total",
+        "line_total_mismatch",
+        "total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_date",
+        "due_date",
+        "tax_total",
+        "shipping_total"
+      ],
+      "header_diffs": {
+        "invoice_date": {
+          "gold": "2026-01-08",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2026-01-15",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "tax_total": {
+          "gold": "1327.28",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "shipping_total": {
+          "gold": "0.00",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_date:missing_entity",
+        "due_date:missing_entity",
+        "tax_total:missing_entity",
+        "shipping_total:missing_entity",
+        "line_items:row_count_mismatch"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].quantity",
+        "line_items[2].unit_price",
+        "line_items[2].line_discount",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].quantity",
+        "line_items[3].unit_price",
+        "line_items[3].line_discount",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].quantity",
+        "line_items[4].unit_price",
+        "line_items[4].line_discount",
+        "line_items[4].line_total",
+        "line_items[5].description",
+        "line_items[5].quantity",
+        "line_items[5].unit_price",
+        "line_items[5].line_discount",
+        "line_items[5].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 2,
+      "line_cells_correct": 2,
+      "line_cells_total": 40,
+      "min_field_confidence": 0.0818
+    },
+    {
+      "doc_id": "sv2-ood_test-00012",
+      "layout_id": "L25",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 55,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 25,
+      "line_cells_total": 25,
+      "min_field_confidence": 0.7777
+    },
+    {
+      "doc_id": "sv2-ood_test-00012-scan",
+      "layout_id": "L25",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5923,
+      "validation_errors": [
+        "subtotal_mismatch",
+        "total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "subtotal"
+      ],
+      "header_diffs": {
+        "subtotal": {
+          "gold": "10060.60",
+          "pred": "10.00",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "subtotal:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[2].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 24,
+      "line_cells_total": 25,
+      "min_field_confidence": 0.7884
+    },
+    {
+      "doc_id": "sv2-ood_test-00013",
+      "layout_id": "L26",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 123,
+      "validation_errors": [
+        "unsupported_currency",
+        "missing_line_description",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].unit_price",
+        "line_items[4].line_total",
+        "line_items[5].description",
+        "line_items[5].unit_price",
+        "line_items[5].line_total",
+        "line_items[6].description",
+        "line_items[6].unit_price",
+        "line_items[6].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 35,
+      "min_field_confidence": 0.5672
+    },
+    {
+      "doc_id": "sv2-ood_test-00013-scan",
+      "layout_id": "L26",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 6495,
+      "validation_errors": [
+        "unsupported_currency",
+        "missing_line_description",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "currency"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "76-3507091",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].unit_price",
+        "line_items[4].line_total",
+        "line_items[5].description",
+        "line_items[5].unit_price",
+        "line_items[5].line_total",
+        "line_items[6].description",
+        "line_items[6].unit_price",
+        "line_items[6].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 35,
+      "min_field_confidence": 0.6136
+    },
+    {
+      "doc_id": "sv2-ood_test-00014",
+      "layout_id": "L27",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 37,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.6373
+    },
+    {
+      "doc_id": "sv2-ood_test-00014-scan",
+      "layout_id": "L27",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4175,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "US579529861",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.6432
+    },
+    {
+      "doc_id": "sv2-ood_test-00015",
+      "layout_id": "L28",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 68,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.5503
+    },
+    {
+      "doc_id": "sv2-ood_test-00015-scan",
+      "layout_id": "L28",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4656,
+      "validation_errors": [
+        "missing_line_description",
+        "missing_total",
+        "subtotal_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number",
+        "due_date",
+        "subtotal",
+        "tax_total",
+        "shipping_total",
+        "total"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "RC/2026/3385",
+          "pred": "67150",
+          "error_type": "wrong_value"
+        },
+        "due_date": {
+          "gold": "2025-09-28",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "subtotal": {
+          "gold": "3259.30",
+          "pred": "0.00",
+          "error_type": "label_confusion"
+        },
+        "tax_total": {
+          "gold": null,
+          "pred": "3259.30",
+          "error_type": "hallucinated_null"
+        },
+        "shipping_total": {
+          "gold": "0.00",
+          "pred": "3259.30",
+          "error_type": "label_confusion"
+        },
+        "total": {
+          "gold": "3259.30",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_number:wrong_value",
+        "due_date:missing_entity",
+        "subtotal:label_confusion",
+        "tax_total:hallucinated_null",
+        "shipping_total:label_confusion",
+        "total:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 8,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.4669
+    },
+    {
+      "doc_id": "sv2-ood_test-00016",
+      "layout_id": "L24",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 63,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.6293
+    },
+    {
+      "doc_id": "sv2-ood_test-00016-scan",
+      "layout_id": "L24",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4987,
+      "validation_errors": [
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "44-5118373",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[1].description",
+        "line_items[1].line_discount",
+        "line_items[3].description",
+        "line_items[3].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 16,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.6251
+    },
+    {
+      "doc_id": "sv2-ood_test-00017",
+      "layout_id": "L25",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 40,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.4849
+    },
+    {
+      "doc_id": "sv2-ood_test-00017-scan",
+      "layout_id": "L25",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4747,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id",
+        "invoice_number"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Miller Inc",
+          "pred": "Wilkerson-Pierce Ltd.",
+          "error_type": "wrong_value"
+        },
+        "supplier_tax_id": {
+          "gold": "EIN-480-8202",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_number": {
+          "gold": "SI/2025/8856",
+          "pred": "S/2025/8856",
+          "error_type": "ocr_near_match"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value",
+        "supplier_tax_id:missing_entity",
+        "invoice_number:ocr_near_match"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[1].description",
+        "line_items[2].description",
+        "line_items[3].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 16,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.4961
+    },
+    {
+      "doc_id": "sv2-ood_test-00018",
+      "layout_id": "L26",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 30,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 2,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.6522
+    },
+    {
+      "doc_id": "sv2-ood_test-00018-scan",
+      "layout_id": "L26",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3619,
+      "validation_errors": [
+        "unsupported_currency",
+        "missing_invoice_date",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_date",
+        "currency"
+      ],
+      "header_diffs": {
+        "invoice_date": {
+          "gold": "2024-03-07",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_date:missing_entity",
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 2,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.2368
+    },
+    {
+      "doc_id": "sv2-ood_test-00019",
+      "layout_id": "L27",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 49,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.4959
+    },
+    {
+      "doc_id": "sv2-ood_test-00019-scan",
+      "layout_id": "L27",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4608,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.5041
+    },
+    {
+      "doc_id": "sv2-ood_test-00020",
+      "layout_id": "L28",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 50,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.7418
+    },
+    {
+      "doc_id": "sv2-ood_test-00020-scan",
+      "layout_id": "L28",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4032,
+      "validation_errors": [
+        "unsupported_currency"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "due_date",
+        "currency"
+      ],
+      "header_diffs": {
+        "due_date": {
+          "gold": "2024-10-19",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "due_date:missing_entity",
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.7455
+    },
+    {
+      "doc_id": "sv2-ood_test-00021",
+      "layout_id": "L24",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 164,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 110,
+      "line_cells_total": 110,
+      "min_field_confidence": 0.7396
+    },
+    {
+      "doc_id": "sv2-ood_test-00022",
+      "layout_id": "L25",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 55,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 25,
+      "line_cells_total": 25,
+      "min_field_confidence": 0.4568
+    },
+    {
+      "doc_id": "sv2-ood_test-00022-scan",
+      "layout_id": "L25",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 6563,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id",
+        "invoice_number"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Wong Fletcher and Brown Ltd.",
+          "pred": "Wong Fletcherand Brown Ltd.",
+          "error_type": "ocr_near_match"
+        },
+        "supplier_tax_id": {
+          "gold": "VAT-54569C",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_number": {
+          "gold": "RC/2024/5615",
+          "pred": "VAT-54569C",
+          "error_type": "label_confusion"
+        }
+      },
+      "error_types": [
+        "supplier_name:ocr_near_match",
+        "supplier_tax_id:missing_entity",
+        "invoice_number:label_confusion"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[1].description",
+        "line_items[2].description",
+        "line_items[4].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 21,
+      "line_cells_total": 25,
+      "min_field_confidence": 0.3403
+    },
+    {
+      "doc_id": "sv2-ood_test-00023",
+      "layout_id": "L26",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 26,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 2,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.643
+    },
+    {
+      "doc_id": "sv2-ood_test-00023-scan",
+      "layout_id": "L26",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3889,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 2,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.61
+    },
+    {
+      "doc_id": "sv2-ood_test-00024",
+      "layout_id": "L27",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 76,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 35,
+      "line_cells_total": 35,
+      "min_field_confidence": 0.5621
+    },
+    {
+      "doc_id": "sv2-ood_test-00024-scan",
+      "layout_id": "L27",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 6670,
+      "validation_errors": [
+        "missing_invoice_number",
+        "missing_invoice_date",
+        "missing_line_description",
+        "missing_unit_price",
+        "missing_line_total",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number",
+        "invoice_date",
+        "subtotal"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "INV500134-5",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_date": {
+          "gold": "2024-10-23",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "subtotal": {
+          "gold": "16662.33",
+          "pred": "16.00",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "invoice_number:missing_entity",
+        "invoice_date:missing_entity",
+        "subtotal:wrong_value",
+        "line_items:row_count_mismatch"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_discount",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_discount",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].quantity",
+        "line_items[2].unit_price",
+        "line_items[2].line_discount",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].quantity",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].quantity",
+        "line_items[4].unit_price",
+        "line_items[4].line_discount",
+        "line_items[4].line_total",
+        "line_items[5].description",
+        "line_items[5].quantity",
+        "line_items[5].unit_price",
+        "line_items[5].line_discount",
+        "line_items[5].line_total",
+        "line_items[6].description",
+        "line_items[6].quantity",
+        "line_items[6].unit_price",
+        "line_items[6].line_discount",
+        "line_items[6].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 1,
+      "line_cells_correct": 1,
+      "line_cells_total": 40,
+      "min_field_confidence": 0.4123
+    },
+    {
+      "doc_id": "sv2-ood_test-00025",
+      "layout_id": "L28",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 35,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.7978
+    },
+    {
+      "doc_id": "sv2-ood_test-00025-scan",
+      "layout_id": "L28",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4496,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "INV-2024-54210",
+          "pred": "19087",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "invoice_number:wrong_value"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.7472
+    },
+    {
+      "doc_id": "sv2-ood_test-00026",
+      "layout_id": "L24",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 24,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.721
+    },
+    {
+      "doc_id": "sv2-ood_test-00026-scan",
+      "layout_id": "L24",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3711,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.7367
+    },
+    {
+      "doc_id": "sv2-ood_test-00027",
+      "layout_id": "L25",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 57,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "US783840475",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.4952
+    },
+    {
+      "doc_id": "sv2-ood_test-00027-scan",
+      "layout_id": "L25",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4168,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "invoice_number",
+        "tax_total"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "US783840475",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_number": {
+          "gold": "INV184077-1",
+          "pred": "US783840475",
+          "error_type": "label_confusion"
+        },
+        "tax_total": {
+          "gold": "0.00",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "invoice_number:label_confusion",
+        "tax_total:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.3411
+    },
+    {
+      "doc_id": "sv2-ood_test-00028",
+      "layout_id": "L26",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 89,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].unit_price",
+        "line_items[4].line_total",
+        "line_items[5].description",
+        "line_items[5].unit_price",
+        "line_items[5].line_total",
+        "line_items[6].description",
+        "line_items[6].unit_price",
+        "line_items[6].line_total",
+        "line_items[7].description",
+        "line_items[7].unit_price",
+        "line_items[7].line_total",
+        "line_items[8].description",
+        "line_items[9].description",
+        "line_items[9].unit_price",
+        "line_items[9].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 22,
+      "line_cells_total": 50,
+      "min_field_confidence": 0.6171
+    },
+    {
+      "doc_id": "sv2-ood_test-00028-scan",
+      "layout_id": "L26",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 6087,
+      "validation_errors": [
+        "unsupported_currency",
+        "missing_invoice_date",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "missing_line_quantity",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_date",
+        "due_date",
+        "currency"
+      ],
+      "header_diffs": {
+        "invoice_date": {
+          "gold": "2026-05-04",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2026-07-03",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_date:missing_entity",
+        "due_date:missing_entity",
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].unit_price",
+        "line_items[4].line_total",
+        "line_items[5].description",
+        "line_items[5].unit_price",
+        "line_items[5].line_total",
+        "line_items[6].description",
+        "line_items[6].unit_price",
+        "line_items[6].line_total",
+        "line_items[7].description",
+        "line_items[7].unit_price",
+        "line_items[7].line_total",
+        "line_items[8].description",
+        "line_items[8].quantity",
+        "line_items[9].description",
+        "line_items[9].unit_price",
+        "line_items[9].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 21,
+      "line_cells_total": 50,
+      "min_field_confidence": 0.6431
+    },
+    {
+      "doc_id": "sv2-ood_test-00029",
+      "layout_id": "L27",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 53,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.5002
+    },
+    {
+      "doc_id": "sv2-ood_test-00029-scan",
+      "layout_id": "L27",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4462,
+      "validation_errors": [
+        "missing_invoice_date"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number",
+        "invoice_date",
+        "due_date"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "INV394914-3",
+          "pred": "NV09072",
+          "error_type": "wrong_value"
+        },
+        "invoice_date": {
+          "gold": "2024-08-27",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2024-09-03",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_number:wrong_value",
+        "invoice_date:missing_entity",
+        "due_date:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.2398
+    },
+    {
+      "doc_id": "sv2-ood_test-00030",
+      "layout_id": "L28",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 49,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.6485
+    },
+    {
+      "doc_id": "sv2-ood_test-00030-scan",
+      "layout_id": "L28",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3997,
+      "validation_errors": [
+        "missing_invoice_number",
+        "missing_line_quantity",
+        "missing_unit_price",
+        "missing_unit_price"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number",
+        "due_date"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "0106328",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2026-11-13",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_number:missing_entity",
+        "due_date:missing_entity",
+        "line_items:row_count_mismatch"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 1,
+      "line_cells_correct": 6,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.4422
+    },
+    {
+      "doc_id": "sv2-ood_test-00031",
+      "layout_id": "L24",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 54,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "US369615018",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.5026
+    },
+    {
+      "doc_id": "sv2-ood_test-00031-scan",
+      "layout_id": "L24",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4632,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "US369615018",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.509
+    },
+    {
+      "doc_id": "sv2-ood_test-00032",
+      "layout_id": "L25",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 73,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.4848
+    },
+    {
+      "doc_id": "sv2-ood_test-00032-scan",
+      "layout_id": "L25",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4731,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "invoice_number"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "TIN265225",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_number": {
+          "gold": "RC/2025/5297",
+          "pred": "OH07916",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "invoice_number:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 8,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.4997
+    },
+    {
+      "doc_id": "sv2-ood_test-00033",
+      "layout_id": "L26",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 59,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].unit_price",
+        "line_items[4].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 25,
+      "min_field_confidence": 0.6356
+    },
+    {
+      "doc_id": "sv2-ood_test-00033-scan",
+      "layout_id": "L26",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5649,
+      "validation_errors": [
+        "unsupported_currency",
+        "missing_invoice_date",
+        "missing_line_description",
+        "missing_unit_price",
+        "missing_line_total",
+        "line_total_mismatch",
+        "missing_line_description",
+        "missing_line_quantity",
+        "missing_line_total",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "missing_total"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "invoice_number",
+        "invoice_date",
+        "due_date",
+        "currency",
+        "subtotal",
+        "tax_total",
+        "total"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "US126727594",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_number": {
+          "gold": "AR/2026/8571",
+          "pred": "ND26361",
+          "error_type": "wrong_value"
+        },
+        "invoice_date": {
+          "gold": "2024-10-14",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2024-10-29",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "subtotal": {
+          "gold": "10644.68",
+          "pred": "638.68",
+          "error_type": "label_confusion"
+        },
+        "tax_total": {
+          "gold": "638.68",
+          "pred": "11283.36",
+          "error_type": "label_confusion"
+        },
+        "total": {
+          "gold": "11283.36",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "invoice_number:wrong_value",
+        "invoice_date:missing_entity",
+        "due_date:missing_entity",
+        "currency:missing_entity",
+        "subtotal:label_confusion",
+        "tax_total:label_confusion",
+        "total:missing_entity",
+        "line_items:row_count_mismatch"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].quantity",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].quantity",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].quantity",
+        "line_items[4].unit_price",
+        "line_items[4].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 2,
+      "line_cells_correct": 5,
+      "line_cells_total": 35,
+      "min_field_confidence": 0.0964
+    },
+    {
+      "doc_id": "sv2-ood_test-00034",
+      "layout_id": "L27",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 37,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.7562
+    },
+    {
+      "doc_id": "sv2-ood_test-00034-scan",
+      "layout_id": "L27",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4127,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.6443
+    },
+    {
+      "doc_id": "sv2-ood_test-00035",
+      "layout_id": "L28",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 48,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.6754
+    },
+    {
+      "doc_id": "sv2-ood_test-00035-scan",
+      "layout_id": "L28",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4079,
+      "validation_errors": [
+        "missing_invoice_date"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id",
+        "invoice_number",
+        "invoice_date",
+        "due_date"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Hayes-Weber Services",
+          "pred": "Hayes-Weber Services 29926 Ray Ramp, West Jessica,",
+          "error_type": "wrong_value"
+        },
+        "supplier_tax_id": {
+          "gold": "US293830271",
+          "pred": "05293830271",
+          "error_type": "ocr_near_match"
+        },
+        "invoice_number": {
+          "gold": "INV-2025-08775",
+          "pred": "34873",
+          "error_type": "wrong_value"
+        },
+        "invoice_date": {
+          "gold": "2025-09-01",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2025-10-31",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value",
+        "supplier_tax_id:ocr_near_match",
+        "invoice_number:wrong_value",
+        "invoice_date:missing_entity",
+        "due_date:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.1648
+    },
+    {
+      "doc_id": "sv2-ood_test-00036",
+      "layout_id": "L24",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 49,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.526
+    },
+    {
+      "doc_id": "sv2-ood_test-00036-scan",
+      "layout_id": "L24",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4718,
+      "validation_errors": [
+        "missing_invoice_date",
+        "missing_subtotal"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "invoice_number",
+        "invoice_date",
+        "subtotal"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "EIN-214-8874",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_number": {
+          "gold": "20250120-927",
+          "pred": "EIN-124-9195",
+          "error_type": "wrong_value"
+        },
+        "invoice_date": {
+          "gold": "2024-07-29",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "subtotal": {
+          "gold": "6403.80",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "invoice_number:wrong_value",
+        "invoice_date:missing_entity",
+        "subtotal:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 4,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.526
+    },
+    {
+      "doc_id": "sv2-ood_test-00037",
+      "layout_id": "L25",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 67,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "37-7861660",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6716
+    },
+    {
+      "doc_id": "sv2-ood_test-00037-scan",
+      "layout_id": "L25",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5100,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id",
+        "due_date"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Parker Yoder and Lewis",
+          "pred": "Parker Yoderand Lewis",
+          "error_type": "ocr_near_match"
+        },
+        "supplier_tax_id": {
+          "gold": "37-7861660",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2025-05-15",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:ocr_near_match",
+        "supplier_tax_id:missing_entity",
+        "due_date:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[2].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.5687
+    },
+    {
+      "doc_id": "sv2-ood_test-00038",
+      "layout_id": "L26",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 78,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].unit_price",
+        "line_items[4].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 25,
+      "min_field_confidence": 0.622
+    },
+    {
+      "doc_id": "sv2-ood_test-00038-scan",
+      "layout_id": "L26",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4787,
+      "validation_errors": [
+        "unsupported_currency",
+        "missing_invoice_date",
+        "missing_line_description",
+        "missing_line_quantity",
+        "missing_unit_price",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "invoice_date",
+        "currency"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "EIN-598-7267",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_date": {
+          "gold": "2024-03-27",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "invoice_date:missing_entity",
+        "currency:missing_entity",
+        "line_items:row_count_mismatch"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].quantity",
+        "line_items[2].unit_price",
+        "line_items[2].line_total",
+        "line_items[3].description",
+        "line_items[3].quantity",
+        "line_items[3].unit_price",
+        "line_items[3].line_total",
+        "line_items[4].description",
+        "line_items[4].quantity",
+        "line_items[4].unit_price",
+        "line_items[4].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 1,
+      "line_cells_correct": 5,
+      "line_cells_total": 30,
+      "min_field_confidence": 0.4454
+    },
+    {
+      "doc_id": "sv2-ood_test-00039",
+      "layout_id": "L27",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 55,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.5027
+    },
+    {
+      "doc_id": "sv2-ood_test-00039-scan",
+      "layout_id": "L27",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5649,
+      "validation_errors": [
+        "missing_invoice_number",
+        "subtotal_mismatch",
+        "total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "invoice_number",
+        "subtotal",
+        "total"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "US369615018",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_number": {
+          "gold": "20250313-845",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "subtotal": {
+          "gold": "24677.60",
+          "pred": "24.00",
+          "error_type": "wrong_value"
+        },
+        "total": {
+          "gold": "26651.81",
+          "pred": "26.00",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "invoice_number:missing_entity",
+        "subtotal:wrong_value",
+        "total:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[2].description",
+        "line_items[3].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 17,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.4964
+    },
+    {
+      "doc_id": "sv2-ood_test-00040",
+      "layout_id": "L28",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 60,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.7324
+    },
+    {
+      "doc_id": "sv2-ood_test-00040-scan",
+      "layout_id": "L28",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4742,
+      "validation_errors": [
+        "unsupported_currency"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.7007
+    },
+    {
+      "doc_id": "sv2-ood_test-00041",
+      "layout_id": "L24",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 40,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.5661
+    },
+    {
+      "doc_id": "sv2-ood_test-00041-scan",
+      "layout_id": "L24",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4195,
+      "validation_errors": [
+        "missing_invoice_date",
+        "missing_unit_price",
+        "missing_line_total"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "invoice_date",
+        "due_date"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "42-7449292",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_date": {
+          "gold": "2024-07-03",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2024-07-18",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "invoice_date:missing_entity",
+        "due_date:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].unit_price",
+        "line_items[1].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 8,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.4666
+    },
+    {
+      "doc_id": "sv2-ood_test-00042",
+      "layout_id": "L25",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 32,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "US650298240",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.4986
+    },
+    {
+      "doc_id": "sv2-ood_test-00042-scan",
+      "layout_id": "L25",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4781,
+      "validation_errors": [
+        "missing_supplier_name"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id",
+        "invoice_number"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Barber Group",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "supplier_tax_id": {
+          "gold": "US650298240",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_number": {
+          "gold": "C-124142",
+          "pred": "TIN697442",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:missing_entity",
+        "supplier_tax_id:missing_entity",
+        "invoice_number:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 4,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.7209
+    },
+    {
+      "doc_id": "sv2-ood_test-00043",
+      "layout_id": "L26",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 47,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].unit_price",
+        "line_items[2].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 6,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.7535
+    },
+    {
+      "doc_id": "sv2-ood_test-00043-scan",
+      "layout_id": "L26",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4987,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch",
+        "line_total_mismatch",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].unit_price",
+        "line_items[2].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 6,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.7594
+    },
+    {
+      "doc_id": "sv2-ood_test-00044",
+      "layout_id": "L27",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 31,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.2206
+    },
+    {
+      "doc_id": "sv2-ood_test-00044-scan",
+      "layout_id": "L27",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4400,
+      "validation_errors": [
+        "missing_invoice_date",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "invoice_date",
+        "due_date"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "EIN-524-8237",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_date": {
+          "gold": "2024-02-19",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2024-03-20",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "invoice_date:missing_entity",
+        "due_date:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[1].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.2384
+    },
+    {
+      "doc_id": "sv2-ood_test-00045",
+      "layout_id": "L28",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 56,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6501
+    },
+    {
+      "doc_id": "sv2-ood_test-00045-scan",
+      "layout_id": "L28",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5692,
+      "validation_errors": [
+        "missing_invoice_number",
+        "missing_line_description",
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "20250926-165",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_number:missing_entity",
+        "line_items:row_count_mismatch"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].quantity",
+        "line_items[2].unit_price",
+        "line_items[2].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 1,
+      "line_cells_correct": 3,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.5438
+    },
+    {
+      "doc_id": "sv2-ood_test-00046",
+      "layout_id": "L24",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 63,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 35,
+      "line_cells_total": 35,
+      "min_field_confidence": 0.7049
+    },
+    {
+      "doc_id": "sv2-ood_test-00046-scan",
+      "layout_id": "L24",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 6337,
+      "validation_errors": [
+        "missing_line_quantity",
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Garcia Lopez and Howard Solutions",
+          "pred": "Garcia Lopezand Howard Solutions",
+          "error_type": "ocr_near_match"
+        }
+      },
+      "error_types": [
+        "supplier_name:ocr_near_match"
+      ],
+      "incorrect_line_cells": [
+        "line_items[2].description",
+        "line_items[4].quantity",
+        "line_items[6].description",
+        "line_items[6].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 31,
+      "line_cells_total": 35,
+      "min_field_confidence": 0.5825
+    },
+    {
+      "doc_id": "sv2-ood_test-00047",
+      "layout_id": "L25",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 83,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "TIN846851",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.6644
+    },
+    {
+      "doc_id": "sv2-ood_test-00047-scan",
+      "layout_id": "L25",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5008,
+      "validation_errors": [
+        "missing_invoice_date",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id",
+        "invoice_number",
+        "invoice_date",
+        "due_date",
+        "tax_total",
+        "shipping_total"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Clark Inc Ltd.",
+          "pred": "Clark Inc Ltd. 951 Barrera Vista.West Kimton, CA51035",
+          "error_type": "wrong_value"
+        },
+        "supplier_tax_id": {
+          "gold": "TIN846851",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_number": {
+          "gold": "20250325-858",
+          "pred": "EIN-139-1709",
+          "error_type": "wrong_value"
+        },
+        "invoice_date": {
+          "gold": "2025-07-20",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2025-08-03",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "tax_total": {
+          "gold": "939.59",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "shipping_total": {
+          "gold": null,
+          "pred": "939.59",
+          "error_type": "hallucinated_null"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value",
+        "supplier_tax_id:missing_entity",
+        "invoice_number:wrong_value",
+        "invoice_date:missing_entity",
+        "due_date:missing_entity",
+        "tax_total:missing_entity",
+        "shipping_total:hallucinated_null"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[3].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 18,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.4838
+    },
+    {
+      "doc_id": "sv2-ood_test-00048",
+      "layout_id": "L26",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 32,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 2,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.4947
+    },
+    {
+      "doc_id": "sv2-ood_test-00048-scan",
+      "layout_id": "L26",
+      "noise_tag": "scan_heavy",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4726,
+      "validation_errors": [
+        "unsupported_currency",
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "currency",
+        "shipping_total"
+      ],
+      "header_diffs": {
+        "currency": {
+          "gold": "USD",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "shipping_total": {
+          "gold": "0.00",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "currency:missing_entity",
+        "shipping_total:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 2,
+      "line_cells_total": 5,
+      "min_field_confidence": 0.4979
+    },
+    {
+      "doc_id": "sv2-ood_test-00049",
+      "layout_id": "L27",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 56,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.1557
+    },
+    {
+      "doc_id": "sv2-ood_test-00049-scan",
+      "layout_id": "L27",
+      "noise_tag": "scan_mild",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5520,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[1].description",
+        "line_items[2].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 13,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.1878
+    },
+    {
+      "doc_id": "sv2-ood_test-00050",
+      "layout_id": "L28",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 50,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 25,
+      "line_cells_total": 25,
+      "min_field_confidence": 0.7503
+    },
+    {
+      "doc_id": "sv2-ood_test-00050-scan",
+      "layout_id": "L28",
+      "noise_tag": "scan_medium",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5845,
+      "validation_errors": [
+        "missing_invoice_date"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_date",
+        "due_date"
+      ],
+      "header_diffs": {
+        "invoice_date": {
+          "gold": "2025-07-04",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "due_date": {
+          "gold": "2025-07-19",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_date:missing_entity",
+        "due_date:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 24,
+      "line_cells_total": 25,
+      "min_field_confidence": 0.7474
+    }
+  ]
+}

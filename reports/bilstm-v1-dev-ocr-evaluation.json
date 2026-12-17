@@ -1,0 +1,2077 @@
+{
+  "evaluated_at": "2026-12-16T13:59:19.035+00:00",
+  "predictions_file": "data/benchmark/bilstm-v1-dev-ocr.json",
+  "resume_from": null,
+  "resumed_count": 0,
+  "completed_at": "2026-12-16T13:59:18.463+00:00",
+  "is_partial": false,
+  "split": "dev",
+  "is_simulated": false,
+  "provider": "local_ai",
+  "model": "bilstm-crf-v1",
+  "models": [
+    "bilstm-crf-v1"
+  ],
+  "requested_model": "bilstm-crf-v1",
+  "model_card": {
+    "model_id": "bilstm-crf-v1",
+    "architecture": "bilstm_crf",
+    "backbone": null,
+    "license": "MIT (trained from scratch, zero pretrained weights)",
+    "commercial_safe": true,
+    "parameters_total": 3294306,
+    "parameters_trainable": 3294306,
+    "trained_at": "2026-12-16T10:18:14+00:00",
+    "training_duration_seconds": 1969.26,
+    "hardware": "NVIDIA GeForce GTX 1650 Ti",
+    "torch_version": "2.14.1+cu126",
+    "git_commit": "2baff5859725d588567cd18a971a75d848c015e4",
+    "dataset_version": "synth-v2.0",
+    "train_documents": 6000,
+    "val_documents": 800,
+    "hyperparameters": {
+      "epochs": 12,
+      "batch_size": 32,
+      "grad_accum": 1,
+      "lr": 0.0025,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.08,
+      "max_length": 512,
+      "doctype_weight": 0.3,
+      "row_weight": 0.5,
+      "aug_prob": 0.5,
+      "seed": 42,
+      "use_row_head": true,
+      "use_crf": true
+    },
+    "best_epoch": 7,
+    "best_val_metrics": {
+      "val_loss": 0.00953,
+      "val_micro_f1": 0.9975,
+      "val_macro_f1": 0.999,
+      "val_precision": 0.9988,
+      "val_recall": 0.9962,
+      "val_doctype_acc": 0.9988,
+      "val_row_pair_f1": 0.996,
+      "val_seqeval_pages": 822,
+      "val_per_entity": {
+        "CURRENCY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 480
+        },
+        "DUE_DATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 612
+        },
+        "INVOICE_DATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 800
+        },
+        "INVOICE_NUMBER": {
+          "precision": 0.9938,
+          "recall": 0.9988,
+          "f1-score": 0.9963,
+          "support": 800
+        },
+        "LINE_DESC": {
+          "precision": 0.9955,
+          "recall": 0.9839,
+          "f1-score": 0.9897,
+          "support": 5168
+        },
+        "LINE_DISCOUNT": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 993
+        },
+        "LINE_QTY": {
+          "precision": 1.0,
+          "recall": 0.997,
+          "f1-score": 0.9985,
+          "support": 4057
+        },
+        "LINE_TOTAL": {
+          "precision": 0.9998,
+          "recall": 1.0,
+          "f1-score": 0.9999,
+          "support": 4057
+        },
+        "LINE_UNIT_PRICE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4057
+        },
+        "SHIPPING_TOTAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 476
+        },
+        "SUBTOTAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 800
+        },
+        "SUPPLIER_NAME": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 800
+        },
+        "SUPPLIER_TAX_ID": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 646
+        },
+        "TAX_TOTAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 703
+        },
+        "TOTAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 800
+        }
+      }
+    },
+    "labels": [
+      "O",
+      "B-SUPPLIER_NAME",
+      "I-SUPPLIER_NAME",
+      "B-SUPPLIER_TAX_ID",
+      "I-SUPPLIER_TAX_ID",
+      "B-INVOICE_NUMBER",
+      "I-INVOICE_NUMBER",
+      "B-INVOICE_DATE",
+      "I-INVOICE_DATE",
+      "B-DUE_DATE",
+      "I-DUE_DATE",
+      "B-CURRENCY",
+      "I-CURRENCY",
+      "B-SUBTOTAL",
+      "I-SUBTOTAL",
+      "B-TAX_TOTAL",
+      "I-TAX_TOTAL",
+      "B-SHIPPING_TOTAL",
+      "I-SHIPPING_TOTAL",
+      "B-TOTAL",
+      "I-TOTAL",
+      "B-LINE_DESC",
+      "I-LINE_DESC",
+      "B-LINE_QTY",
+      "I-LINE_QTY",
+      "B-LINE_UNIT_PRICE",
+      "I-LINE_UNIT_PRICE",
+      "B-LINE_DISCOUNT",
+      "I-LINE_DISCOUNT",
+      "B-LINE_TOTAL",
+      "I-LINE_TOTAL"
+    ],
+    "export": {
+      "onnx_fp32_file": "model.onnx",
+      "onnx_fp32_mb": 11.56,
+      "onnx_fp32_sha256": "6b1e810d77181e070a9018f5001650dde95d88250698103fcc90473ee4448ea9",
+      "max_bio_logit_diff": 4.77e-06,
+      "max_doctype_logit_diff": 2.4e-07,
+      "opset": 17,
+      "row_head_onnx_file": "row_head.onnx",
+      "row_head_mb": 1.03,
+      "row_head_sha256": "b1f7b3d2f067baee71f516c192a0f1f5afb248704e24b9677488c84c274ae363",
+      "onnx_int8_file": "model_int8.onnx",
+      "onnx_int8_mb": 2.94,
+      "onnx_int8_sha256": "f57e0c26a1795dafc306f586917a0dcb5971bea179d3b8a3eff5b93b3cdb1041"
+    }
+  },
+  "ocr_mode": "force",
+  "pipeline_version": "pure-ai-kie-v2.0",
+  "prompt_version": null,
+  "git_commit": "2baff5859725d588567cd18a971a75d848c015e4",
+  "source_modified": true,
+  "schema_sha256": "123a498b4d71625b8e09545be34cde0216541b2ce18409f422e3e38bef95a651",
+  "dataset_version": "synthetic-v1.0",
+  "disclaimer": "Raw output evaluation. Denominator includes the entire split, including unattempted files and errors.",
+  "metrics": {
+    "total_documents": 45,
+    "predicted_documents": 45,
+    "missing_predictions": 0,
+    "schema_pass_count": 45,
+    "schema_pass_rate": 1.0,
+    "business_valid_count": 29,
+    "business_valid_rate": 0.6444,
+    "critical_header_fields": [
+      "document_type",
+      "supplier_name",
+      "invoice_number",
+      "invoice_date",
+      "currency",
+      "total"
+    ],
+    "critical_header_all_correct": {
+      "count": 39,
+      "total": 45,
+      "rate": 0.8667
+    },
+    "all_scored_fields_correct": {
+      "count": 18,
+      "total": 45,
+      "rate": 0.4
+    },
+    "field_accuracy": {
+      "document_type": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "supplier_name": {
+        "correct": 42,
+        "total": 45,
+        "accuracy": 0.9333
+      },
+      "supplier_tax_id": {
+        "correct": 43,
+        "total": 45,
+        "accuracy": 0.9556
+      },
+      "invoice_number": {
+        "correct": 43,
+        "total": 45,
+        "accuracy": 0.9556
+      },
+      "invoice_date": {
+        "correct": 44,
+        "total": 45,
+        "accuracy": 0.9778
+      },
+      "due_date": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "currency": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "subtotal": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "tax_total": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "shipping_total": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "total": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      }
+    },
+    "entity_prf": {
+      "document_type": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "supplier_name": {
+        "tp": 42,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9333,
+        "f1": 0.9655
+      },
+      "supplier_tax_id": {
+        "tp": 33,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9429,
+        "f1": 0.9706
+      },
+      "invoice_number": {
+        "tp": 43,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.9773,
+        "recall": 0.9556,
+        "f1": 0.9663
+      },
+      "invoice_date": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9778,
+        "f1": 0.9888
+      },
+      "due_date": {
+        "tp": 39,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "currency": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "subtotal": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tax_total": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "shipping_total": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "total": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "line.description": {
+        "tp": 118,
+        "fp": 17,
+        "fn": 17,
+        "precision": 0.8741,
+        "recall": 0.8741,
+        "f1": 0.8741
+      },
+      "line.quantity": {
+        "tp": 120,
+        "fp": 1,
+        "fn": 15,
+        "precision": 0.9917,
+        "recall": 0.8889,
+        "f1": 0.9375
+      },
+      "line.unit_price": {
+        "tp": 135,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "line.line_discount": {
+        "tp": 67,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "line.line_total": {
+        "tp": 135,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "micro_prf": {
+      "tp": 1026,
+      "fp": 19,
+      "fn": 40,
+      "precision": 0.9818,
+      "recall": 0.9625,
+      "f1": 0.9721
+    },
+    "macro_f1": 0.9814,
+    "header_micro_prf": {
+      "tp": 451,
+      "fp": 1,
+      "fn": 8,
+      "precision": 0.9978,
+      "recall": 0.9826,
+      "f1": 0.9901
+    },
+    "header_macro_f1": 0.9901,
+    "null_hallucination": {
+      "opportunities": 104,
+      "hallucinations": 0,
+      "rate": 0.0
+    },
+    "line_cell_accuracy": {
+      "correct_cells": 643,
+      "total_cells": 675,
+      "accuracy": 0.9526
+    },
+    "line_item_alignment": {
+      "row_count_exact_docs": 45,
+      "row_count_exact_rate": 1.0,
+      "gold_rows": 135,
+      "predicted_rows": 135,
+      "exact_row_match": {
+        "tp": 105,
+        "fp": 30,
+        "fn": 30,
+        "precision": 0.7778,
+        "recall": 0.7778,
+        "f1": 0.7778
+      },
+      "aligned_cell_accuracy": 0.9526,
+      "aligned_cell_prf": {
+        "tp": 575,
+        "fp": 18,
+        "fn": 32,
+        "precision": 0.9696,
+        "recall": 0.9473,
+        "f1": 0.9583
+      }
+    },
+    "calibration": {
+      "scored_field_samples": 1046,
+      "ece": 0.0462,
+      "brier_score": 0.0325,
+      "reliability_bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "count": 1,
+          "avg_confidence": 0.0882,
+          "accuracy": 1.0
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "count": 3,
+          "avg_confidence": 0.1306,
+          "accuracy": 1.0
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "count": 4,
+          "avg_confidence": 0.256,
+          "accuracy": 1.0
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "count": 2,
+          "avg_confidence": 0.3663,
+          "accuracy": 1.0
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "count": 5,
+          "avg_confidence": 0.4831,
+          "accuracy": 1.0
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "count": 11,
+          "avg_confidence": 0.5482,
+          "accuracy": 0.8182
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "count": 73,
+          "avg_confidence": 0.6601,
+          "accuracy": 0.9178
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "count": 60,
+          "avg_confidence": 0.7382,
+          "accuracy": 0.9
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "count": 40,
+          "avg_confidence": 0.8545,
+          "accuracy": 1.0
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "count": 847,
+          "avg_confidence": 0.9937,
+          "accuracy": 0.9929
+        }
+      ],
+      "accuracy_vs_coverage": [
+        {
+          "threshold": 0.5,
+          "accepted_documents": 34,
+          "total_documents": 45,
+          "coverage": 0.7556,
+          "accuracy": 0.4118
+        },
+        {
+          "threshold": 0.6,
+          "accepted_documents": 25,
+          "total_documents": 45,
+          "coverage": 0.5556,
+          "accuracy": 0.44
+        },
+        {
+          "threshold": 0.7,
+          "accepted_documents": 4,
+          "total_documents": 45,
+          "coverage": 0.0889,
+          "accuracy": 0.25
+        },
+        {
+          "threshold": 0.75,
+          "accepted_documents": 1,
+          "total_documents": 45,
+          "coverage": 0.0222,
+          "accuracy": 0.0
+        },
+        {
+          "threshold": 0.8,
+          "accepted_documents": 0,
+          "total_documents": 45,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.85,
+          "accepted_documents": 0,
+          "total_documents": 45,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.9,
+          "accepted_documents": 0,
+          "total_documents": 45,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.95,
+          "accepted_documents": 0,
+          "total_documents": 45,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.98,
+          "accepted_documents": 0,
+          "total_documents": 45,
+          "coverage": 0.0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.99,
+          "accepted_documents": 0,
+          "total_documents": 45,
+          "coverage": 0.0,
+          "accuracy": null
+        }
+      ]
+    },
+    "latency_ms": {
+      "p50": 4346.0,
+      "p95": 5186.0,
+      "total": 194276,
+      "docs_per_sec": 0.232
+    },
+    "usage_totals": {
+      "total_attempts": 45,
+      "retries": 0,
+      "documents_attempted": 45,
+      "attempts_without_full_usage": 0,
+      "input_tokens": 3829,
+      "cached_input_tokens": 0,
+      "output_tokens": 3829,
+      "thinking_tokens": 0,
+      "total_word_tokens": 3829,
+      "stage_latency_ms": {
+        "ingestion_p50": 4322.0,
+        "ingestion_p95": 5161.0,
+        "inference_p50": 21.0,
+        "inference_p95": 36.0,
+        "postprocess_p50": 8.0,
+        "postprocess_p95": 35.0
+      },
+      "pages_by_source": {
+        "pdf_text": 0,
+        "ocr": 45
+      }
+    },
+    "cost": {
+      "currency": "USD",
+      "mode": "offline_local",
+      "documents_attempted": 45,
+      "estimated": {
+        "total": "0.00",
+        "per_invoice": "0.000000"
+      },
+      "billed": null
+    },
+    "extraction_errors": {},
+    "error_taxonomy": {
+      "label_confusion": 1,
+      "missing_entity": 7
+    },
+    "confusion_matrix": {
+      "currency": {
+        "currency": 45
+      },
+      "document_type": {
+        "document_type": 45
+      },
+      "due_date": {
+        "due_date": 39
+      },
+      "invoice_date": {
+        "NULL": 1,
+        "invoice_date": 44
+      },
+      "invoice_number": {
+        "NULL": 1,
+        "invoice_number": 43,
+        "supplier_tax_id": 1
+      },
+      "shipping_total": {
+        "shipping_total": 30
+      },
+      "subtotal": {
+        "subtotal": 45
+      },
+      "supplier_name": {
+        "NULL": 3,
+        "supplier_name": 42
+      },
+      "supplier_tax_id": {
+        "NULL": 2,
+        "supplier_tax_id": 33
+      },
+      "tax_total": {
+        "tax_total": 40
+      },
+      "total": {
+        "total": 45
+      }
+    },
+    "business_valid_but_incorrect": [
+      "dev-004",
+      "dev-006",
+      "dev-009",
+      "dev-012",
+      "dev-015",
+      "dev-019",
+      "dev-027",
+      "dev-034",
+      "dev-035",
+      "dev-042",
+      "dev-043"
+    ]
+  },
+  "by_layout": {
+    "classic": {
+      "total": 15,
+      "schema_pass": 15,
+      "critical_header_correct": 14,
+      "all_scored_correct": 6
+    },
+    "banded": {
+      "total": 15,
+      "schema_pass": 15,
+      "critical_header_correct": 13,
+      "all_scored_correct": 4
+    },
+    "compact": {
+      "total": 15,
+      "schema_pass": 15,
+      "critical_header_correct": 12,
+      "all_scored_correct": 8
+    }
+  },
+  "by_input_source": {
+    "ocr": {
+      "total": 45,
+      "schema_pass": 45,
+      "critical_header_correct": 39,
+      "all_scored_correct": 18
+    }
+  },
+  "by_noise": {
+    "clean": {
+      "total": 45,
+      "schema_pass": 45,
+      "critical_header_correct": 39,
+      "all_scored_correct": 18
+    }
+  },
+  "by_page_count": {
+    "1": {
+      "total": 45,
+      "schema_pass": 45,
+      "critical_header_correct": 39,
+      "all_scored_correct": 18
+    }
+  },
+  "per_document": [
+    {
+      "doc_id": "dev-001",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5922,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.6649
+    },
+    {
+      "doc_id": "dev-002",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5338,
+      "validation_errors": [
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[2].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.1033
+    },
+    {
+      "doc_id": "dev-003",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5186,
+      "validation_errors": [
+        "missing_supplier_name",
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Cedar Grove Stationery",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[1].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 19,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.0882
+    },
+    {
+      "doc_id": "dev-004",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4621,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.5585
+    },
+    {
+      "doc_id": "dev-005",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4682,
+      "validation_errors": [
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[2].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.1877
+    },
+    {
+      "doc_id": "dev-006",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5010,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 19,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.2605
+    },
+    {
+      "doc_id": "dev-007",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3717,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.4632
+    },
+    {
+      "doc_id": "dev-008",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4676,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6531
+    },
+    {
+      "doc_id": "dev-009",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4719,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[3].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 19,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.5111
+    },
+    {
+      "doc_id": "dev-010",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4346,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.6234
+    },
+    {
+      "doc_id": "dev-011",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4679,
+      "validation_errors": [
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[0].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.1009
+    },
+    {
+      "doc_id": "dev-012",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4494,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[0].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 19,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.2517
+    },
+    {
+      "doc_id": "dev-013",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4312,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.2308
+    },
+    {
+      "doc_id": "dev-014",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4359,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.584
+    },
+    {
+      "doc_id": "dev-015",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4228,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[3].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 19,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.7046
+    },
+    {
+      "doc_id": "dev-016",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4563,
+      "validation_errors": [
+        "line_total_mismatch"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 8,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.6378
+    },
+    {
+      "doc_id": "dev-017",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3695,
+      "validation_errors": [
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[2].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6628
+    },
+    {
+      "doc_id": "dev-018",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5052,
+      "validation_errors": [
+        "missing_line_quantity",
+        "missing_line_quantity",
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[0].quantity",
+        "line_items[1].quantity",
+        "line_items[2].description",
+        "line_items[3].description",
+        "line_items[3].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.6799
+    },
+    {
+      "doc_id": "dev-019",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3972,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.7428
+    },
+    {
+      "doc_id": "dev-020",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3572,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6543
+    },
+    {
+      "doc_id": "dev-021",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4544,
+      "validation_errors": [
+        "missing_supplier_name"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Cedar Grove Stationery",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.767
+    },
+    {
+      "doc_id": "dev-022",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3999,
+      "validation_errors": [
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[0].quantity",
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 8,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.6938
+    },
+    {
+      "doc_id": "dev-023",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4311,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6744
+    },
+    {
+      "doc_id": "dev-024",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4728,
+      "validation_errors": [
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[1].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 19,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.6437
+    },
+    {
+      "doc_id": "dev-025",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4723,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.6677
+    },
+    {
+      "doc_id": "dev-026",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4493,
+      "validation_errors": [
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[1].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.504
+    },
+    {
+      "doc_id": "dev-027",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4399,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 19,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.6529
+    },
+    {
+      "doc_id": "dev-028",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3967,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.6265
+    },
+    {
+      "doc_id": "dev-029",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3987,
+      "validation_errors": [
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[2].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6867
+    },
+    {
+      "doc_id": "dev-030",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4496,
+      "validation_errors": [
+        "missing_supplier_name",
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Cedar Grove Stationery",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[3].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 18,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.6394
+    },
+    {
+      "doc_id": "dev-031",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3988,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.3602
+    },
+    {
+      "doc_id": "dev-032",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3828,
+      "validation_errors": [
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[2].quantity"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 13,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.5715
+    },
+    {
+      "doc_id": "dev-033",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3595,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.6309
+    },
+    {
+      "doc_id": "dev-034",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4177,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "TAX-DEV-107",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.6515
+    },
+    {
+      "doc_id": "dev-035",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3366,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[0].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 14,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6925
+    },
+    {
+      "doc_id": "dev-036",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3767,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.4638
+    },
+    {
+      "doc_id": "dev-037",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3937,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.709
+    },
+    {
+      "doc_id": "dev-038",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4619,
+      "validation_errors": [
+        "missing_invoice_date"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_date"
+      ],
+      "header_diffs": {
+        "invoice_date": {
+          "gold": "2026-10-02",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_date:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.4951
+    },
+    {
+      "doc_id": "dev-039",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4499,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.6179
+    },
+    {
+      "doc_id": "dev-040",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3746,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.6116
+    },
+    {
+      "doc_id": "dev-041",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3743,
+      "validation_errors": [
+        "missing_invoice_number"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_number"
+      ],
+      "header_diffs": {
+        "invoice_number": {
+          "gold": "00140-A",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_number:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.6419
+    },
+    {
+      "doc_id": "dev-042",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4474,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [
+        "line_items[3].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 19,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.5262
+    },
+    {
+      "doc_id": "dev-043",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3978,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id",
+        "invoice_number"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "TAX-DEV-107",
+          "pred": null,
+          "error_type": "missing_entity"
+        },
+        "invoice_number": {
+          "gold": "INV-00142",
+          "pred": "TAX-DEV-107",
+          "error_type": "label_confusion"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity",
+        "invoice_number:label_confusion"
+      ],
+      "incorrect_line_cells": [
+        "line_items[1].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.5686
+    },
+    {
+      "doc_id": "dev-044",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3888,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.5868
+    },
+    {
+      "doc_id": "dev-045",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 3881,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.5147
+    }
+  ]
+}

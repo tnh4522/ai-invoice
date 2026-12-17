@@ -1,0 +1,2213 @@
+{
+  "evaluated_at": "2026-12-16T13:55:02.868+00:00",
+  "predictions_file": "data/benchmark/lilt-v1-dev-int8.json",
+  "resume_from": null,
+  "resumed_count": 0,
+  "completed_at": "2026-12-16T13:55:02.244+00:00",
+  "is_partial": false,
+  "split": "dev",
+  "is_simulated": false,
+  "provider": "local_ai",
+  "model": "lilt-roberta-en-v1",
+  "models": [
+    "lilt-roberta-en-v1"
+  ],
+  "requested_model": "lilt-roberta-en-v1",
+  "model_card": {
+    "model_id": "lilt-roberta-en-v1",
+    "architecture": "lilt_multihead",
+    "backbone": "SCUT-DLVCLab/lilt-roberta-en-base",
+    "license": "MIT (SCUT-DLVCLab/lilt-roberta-en-base + custom heads)",
+    "commercial_safe": true,
+    "parameters_total": 131803108,
+    "parameters_trainable": 31179044,
+    "trained_at": "2026-12-16T12:38:20+00:00",
+    "training_duration_seconds": 4107.8,
+    "hardware": "NVIDIA GeForce GTX 1650 Ti",
+    "torch_version": "2.14.1+cu126",
+    "git_commit": "2baff5859725d588567cd18a971a75d848c015e4",
+    "dataset_version": "synth-v2.0",
+    "train_documents": 2400,
+    "val_documents": 400,
+    "hyperparameters": {
+      "epochs": 3,
+      "batch_size": 4,
+      "grad_accum": 2,
+      "lr": 0.0001,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "max_length": 320,
+      "doctype_weight": 0.3,
+      "row_weight": 0.5,
+      "aug_prob": 0.5,
+      "seed": 42,
+      "use_row_head": true,
+      "use_crf": false,
+      "freeze_backbone_layers": 8
+    },
+    "best_epoch": 2,
+    "best_val_metrics": {
+      "val_loss": 0.0341,
+      "val_macro_f1": 0.9993,
+      "val_micro_f1": 0.9985,
+      "val_row_pair_f1": 0.9926,
+      "val_doctype_acc": 0.9756
+    },
+    "labels": [
+      "O",
+      "B-SUPPLIER_NAME",
+      "I-SUPPLIER_NAME",
+      "B-SUPPLIER_TAX_ID",
+      "I-SUPPLIER_TAX_ID",
+      "B-INVOICE_NUMBER",
+      "I-INVOICE_NUMBER",
+      "B-INVOICE_DATE",
+      "I-INVOICE_DATE",
+      "B-DUE_DATE",
+      "I-DUE_DATE",
+      "B-CURRENCY",
+      "I-CURRENCY",
+      "B-SUBTOTAL",
+      "I-SUBTOTAL",
+      "B-TAX_TOTAL",
+      "I-TAX_TOTAL",
+      "B-SHIPPING_TOTAL",
+      "I-SHIPPING_TOTAL",
+      "B-TOTAL",
+      "I-TOTAL",
+      "B-LINE_DESC",
+      "I-LINE_DESC",
+      "B-LINE_QTY",
+      "I-LINE_QTY",
+      "B-LINE_UNIT_PRICE",
+      "I-LINE_UNIT_PRICE",
+      "B-LINE_DISCOUNT",
+      "I-LINE_DISCOUNT",
+      "B-LINE_TOTAL",
+      "I-LINE_TOTAL"
+    ],
+    "notes": "Local GTX 1650 Ti 4GB run (embeddings + bottom 8 layers frozen, top 4 layers + 3 heads trainable on 2,400 synth_v2 docs). Full unfrozen 8,000-doc + CORD-v2 recipe in ml/notebooks/train_colab.ipynb.",
+    "export": {
+      "onnx_fp32_file": "model.onnx",
+      "onnx_fp32_mb": 496.43,
+      "onnx_fp32_sha256": "1751de54b72792a2f091741620f830e76ac2d913ed30027a88f195ca00bf10a3",
+      "max_bio_logit_diff": 8.11e-06,
+      "max_doctype_logit_diff": 6e-07,
+      "opset": 17,
+      "row_head_onnx_file": "row_head.onnx",
+      "row_head_mb": 3.15,
+      "row_head_sha256": "b4df6087db10eaffffec05d43ff838f80c300aca5e816abcf87e66f99f670ef3",
+      "onnx_int8_file": "model_int8.onnx",
+      "onnx_int8_mb": 125.26,
+      "onnx_int8_sha256": "50138c52f444079361d0b95f41b32a6cefc9172fe2391ba5833a5bc865460a95"
+    }
+  },
+  "ocr_mode": "auto",
+  "pipeline_version": "pure-ai-kie-v2.0",
+  "prompt_version": null,
+  "git_commit": "2baff5859725d588567cd18a971a75d848c015e4",
+  "source_modified": true,
+  "schema_sha256": "123a498b4d71625b8e09545be34cde0216541b2ce18409f422e3e38bef95a651",
+  "dataset_version": "synthetic-v1.0",
+  "disclaimer": "Raw output evaluation. Denominator includes the entire split, including unattempted files and errors.",
+  "metrics": {
+    "total_documents": 45,
+    "predicted_documents": 45,
+    "missing_predictions": 0,
+    "schema_pass_count": 45,
+    "schema_pass_rate": 1.0,
+    "business_valid_count": 40,
+    "business_valid_rate": 0.8889,
+    "critical_header_fields": [
+      "document_type",
+      "supplier_name",
+      "invoice_number",
+      "invoice_date",
+      "currency",
+      "total"
+    ],
+    "critical_header_all_correct": {
+      "count": 23,
+      "total": 45,
+      "rate": 0.5111
+    },
+    "all_scored_fields_correct": {
+      "count": 22,
+      "total": 45,
+      "rate": 0.4889
+    },
+    "field_accuracy": {
+      "document_type": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "supplier_name": {
+        "correct": 24,
+        "total": 45,
+        "accuracy": 0.5333
+      },
+      "supplier_tax_id": {
+        "correct": 40,
+        "total": 45,
+        "accuracy": 0.8889
+      },
+      "invoice_number": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "invoice_date": {
+        "correct": 44,
+        "total": 45,
+        "accuracy": 0.9778
+      },
+      "due_date": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "currency": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "subtotal": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "tax_total": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "shipping_total": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      },
+      "total": {
+        "correct": 45,
+        "total": 45,
+        "accuracy": 1.0
+      }
+    },
+    "entity_prf": {
+      "document_type": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "supplier_name": {
+        "tp": 24,
+        "fp": 17,
+        "fn": 21,
+        "precision": 0.5854,
+        "recall": 0.5333,
+        "f1": 0.5581
+      },
+      "supplier_tax_id": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231
+      },
+      "invoice_number": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "invoice_date": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9778,
+        "f1": 0.9888
+      },
+      "due_date": {
+        "tp": 39,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "currency": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "subtotal": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "tax_total": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "shipping_total": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "total": {
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "line.description": {
+        "tp": 110,
+        "fp": 25,
+        "fn": 25,
+        "precision": 0.8148,
+        "recall": 0.8148,
+        "f1": 0.8148
+      },
+      "line.quantity": {
+        "tp": 116,
+        "fp": 18,
+        "fn": 19,
+        "precision": 0.8657,
+        "recall": 0.8593,
+        "f1": 0.8625
+      },
+      "line.unit_price": {
+        "tp": 114,
+        "fp": 21,
+        "fn": 21,
+        "precision": 0.8444,
+        "recall": 0.8444,
+        "f1": 0.8444
+      },
+      "line.line_discount": {
+        "tp": 57,
+        "fp": 10,
+        "fn": 10,
+        "precision": 0.8507,
+        "recall": 0.8507,
+        "f1": 0.8507
+      },
+      "line.line_total": {
+        "tp": 114,
+        "fp": 21,
+        "fn": 21,
+        "precision": 0.8444,
+        "recall": 0.8444,
+        "f1": 0.8444
+      }
+    },
+    "micro_prf": {
+      "tp": 943,
+      "fp": 112,
+      "fn": 123,
+      "precision": 0.8938,
+      "recall": 0.8846,
+      "f1": 0.8892
+    },
+    "macro_f1": 0.9179,
+    "header_micro_prf": {
+      "tp": 432,
+      "fp": 17,
+      "fn": 27,
+      "precision": 0.9621,
+      "recall": 0.9412,
+      "f1": 0.9515
+    },
+    "header_macro_f1": 0.9518,
+    "null_hallucination": {
+      "opportunities": 104,
+      "hallucinations": 7,
+      "rate": 0.0673
+    },
+    "line_cell_accuracy": {
+      "correct_cells": 572,
+      "total_cells": 675,
+      "accuracy": 0.8474
+    },
+    "line_item_alignment": {
+      "row_count_exact_docs": 45,
+      "row_count_exact_rate": 1.0,
+      "gold_rows": 135,
+      "predicted_rows": 135,
+      "exact_row_match": {
+        "tp": 120,
+        "fp": 15,
+        "fn": 15,
+        "precision": 0.8889,
+        "recall": 0.8889,
+        "f1": 0.8889
+      },
+      "aligned_cell_accuracy": 0.9763,
+      "aligned_cell_prf": {
+        "tp": 591,
+        "fp": 15,
+        "fn": 16,
+        "precision": 0.9752,
+        "recall": 0.9736,
+        "f1": 0.9744
+      }
+    },
+    "calibration": {
+      "scored_field_samples": 1056,
+      "ece": 0.1042,
+      "brier_score": 0.1053,
+      "reliability_bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "count": 0,
+          "avg_confidence": null,
+          "accuracy": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "count": 3,
+          "avg_confidence": 0.7725,
+          "accuracy": 0.6667
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "count": 7,
+          "avg_confidence": 0.8714,
+          "accuracy": 0.7143
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "count": 1046,
+          "avg_confidence": 0.9986,
+          "accuracy": 0.8948
+        }
+      ],
+      "accuracy_vs_coverage": [
+        {
+          "threshold": 0.5,
+          "accepted_documents": 45,
+          "total_documents": 45,
+          "coverage": 1.0,
+          "accuracy": 0.4889
+        },
+        {
+          "threshold": 0.6,
+          "accepted_documents": 45,
+          "total_documents": 45,
+          "coverage": 1.0,
+          "accuracy": 0.4889
+        },
+        {
+          "threshold": 0.7,
+          "accepted_documents": 45,
+          "total_documents": 45,
+          "coverage": 1.0,
+          "accuracy": 0.4889
+        },
+        {
+          "threshold": 0.75,
+          "accepted_documents": 45,
+          "total_documents": 45,
+          "coverage": 1.0,
+          "accuracy": 0.4889
+        },
+        {
+          "threshold": 0.8,
+          "accepted_documents": 42,
+          "total_documents": 45,
+          "coverage": 0.9333,
+          "accuracy": 0.5238
+        },
+        {
+          "threshold": 0.85,
+          "accepted_documents": 41,
+          "total_documents": 45,
+          "coverage": 0.9111,
+          "accuracy": 0.5366
+        },
+        {
+          "threshold": 0.9,
+          "accepted_documents": 35,
+          "total_documents": 45,
+          "coverage": 0.7778,
+          "accuracy": 0.5143
+        },
+        {
+          "threshold": 0.95,
+          "accepted_documents": 28,
+          "total_documents": 45,
+          "coverage": 0.6222,
+          "accuracy": 0.5714
+        },
+        {
+          "threshold": 0.98,
+          "accepted_documents": 18,
+          "total_documents": 45,
+          "coverage": 0.4,
+          "accuracy": 0.6111
+        },
+        {
+          "threshold": 0.99,
+          "accepted_documents": 15,
+          "total_documents": 45,
+          "coverage": 0.3333,
+          "accuracy": 0.6
+        }
+      ]
+    },
+    "latency_ms": {
+      "p50": 247.0,
+      "p95": 4985.0,
+      "total": 40681,
+      "docs_per_sec": 1.106
+    },
+    "usage_totals": {
+      "total_attempts": 45,
+      "retries": 0,
+      "documents_attempted": 45,
+      "attempts_without_full_usage": 0,
+      "input_tokens": 4088,
+      "cached_input_tokens": 0,
+      "output_tokens": 4088,
+      "thinking_tokens": 0,
+      "total_word_tokens": 4088,
+      "stage_latency_ms": {
+        "ingestion_p50": 7.0,
+        "ingestion_p95": 4750.0,
+        "inference_p50": 226.0,
+        "inference_p95": 312.0,
+        "postprocess_p50": 6.0,
+        "postprocess_p95": 13.0
+      },
+      "pages_by_source": {
+        "pdf_text": 39,
+        "ocr": 6
+      }
+    },
+    "cost": {
+      "currency": "USD",
+      "mode": "offline_local",
+      "documents_attempted": 45,
+      "estimated": {
+        "total": "0.00",
+        "per_invoice": "0.000000"
+      },
+      "billed": null
+    },
+    "extraction_errors": {},
+    "error_taxonomy": {
+      "missing_entity": 10,
+      "wrong_value": 17
+    },
+    "confusion_matrix": {
+      "currency": {
+        "currency": 45
+      },
+      "document_type": {
+        "document_type": 45
+      },
+      "due_date": {
+        "due_date": 39
+      },
+      "invoice_date": {
+        "NULL": 1,
+        "invoice_date": 44
+      },
+      "invoice_number": {
+        "invoice_number": 45
+      },
+      "shipping_total": {
+        "shipping_total": 30
+      },
+      "subtotal": {
+        "subtotal": 45
+      },
+      "supplier_name": {
+        "NULL": 4,
+        "OTHER": 17,
+        "supplier_name": 24
+      },
+      "supplier_tax_id": {
+        "NULL": 5,
+        "supplier_tax_id": 30
+      },
+      "tax_total": {
+        "tax_total": 40
+      },
+      "total": {
+        "total": 45
+      }
+    },
+    "business_valid_but_incorrect": [
+      "dev-005",
+      "dev-008",
+      "dev-009",
+      "dev-017",
+      "dev-018",
+      "dev-021",
+      "dev-023",
+      "dev-025",
+      "dev-026",
+      "dev-027",
+      "dev-028",
+      "dev-032",
+      "dev-035",
+      "dev-036",
+      "dev-037",
+      "dev-040",
+      "dev-041",
+      "dev-045"
+    ]
+  },
+  "by_layout": {
+    "classic": {
+      "total": 15,
+      "schema_pass": 15,
+      "critical_header_correct": 11,
+      "all_scored_correct": 11
+    },
+    "banded": {
+      "total": 15,
+      "schema_pass": 15,
+      "critical_header_correct": 6,
+      "all_scored_correct": 6
+    },
+    "compact": {
+      "total": 15,
+      "schema_pass": 15,
+      "critical_header_correct": 6,
+      "all_scored_correct": 5
+    }
+  },
+  "by_input_source": {
+    "ocr": {
+      "total": 6,
+      "schema_pass": 6,
+      "critical_header_correct": 2,
+      "all_scored_correct": 2
+    },
+    "pdf_text": {
+      "total": 39,
+      "schema_pass": 39,
+      "critical_header_correct": 21,
+      "all_scored_correct": 20
+    }
+  },
+  "by_noise": {
+    "clean": {
+      "total": 45,
+      "schema_pass": 45,
+      "critical_header_correct": 23,
+      "all_scored_correct": 22
+    }
+  },
+  "by_page_count": {
+    "1": {
+      "total": 45,
+      "schema_pass": 45,
+      "critical_header_correct": 23,
+      "all_scored_correct": 22
+    }
+  },
+  "per_document": [
+    {
+      "doc_id": "dev-001",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 7073,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9215
+    },
+    {
+      "doc_id": "dev-002",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 238,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9981
+    },
+    {
+      "doc_id": "dev-003",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 257,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.8854
+    },
+    {
+      "doc_id": "dev-004",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 239,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9695
+    },
+    {
+      "doc_id": "dev-005",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 220,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Eastgate Cloud Services",
+          "pred": "Eastgate",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.999
+    },
+    {
+      "doc_id": "dev-006",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 239,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9988
+    },
+    {
+      "doc_id": "dev-007",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 207,
+      "validation_errors": [
+        "missing_supplier_name"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Granite Office Furnishings",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9398
+    },
+    {
+      "doc_id": "dev-008",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4985,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Harborview Janitorial Supply",
+          "pred": "Harborview",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9064
+    },
+    {
+      "doc_id": "dev-009",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 259,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Ironworks Safety Gear Inc.",
+          "pred": "Inc.",
+          "error_type": "wrong_value"
+        },
+        "supplier_tax_id": {
+          "gold": "TAX-DEV-109",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value",
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_discount",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_discount",
+        "line_items[1].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9572
+    },
+    {
+      "doc_id": "dev-010",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 217,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9954
+    },
+    {
+      "doc_id": "dev-011",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 236,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9777
+    },
+    {
+      "doc_id": "dev-012",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 253,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.886
+    },
+    {
+      "doc_id": "dev-013",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 200,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9875
+    },
+    {
+      "doc_id": "dev-014",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 215,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9736
+    },
+    {
+      "doc_id": "dev-015",
+      "layout_id": "classic",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 257,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9979
+    },
+    {
+      "doc_id": "dev-016",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4942,
+      "validation_errors": [
+        "missing_supplier_name",
+        "missing_line_quantity"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Granite Office Furnishings",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 2,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.8983
+    },
+    {
+      "doc_id": "dev-017",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 309,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Harborview Janitorial Supply",
+          "pred": "Harborview",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_discount",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_discount",
+        "line_items[1].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 5,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.8347
+    },
+    {
+      "doc_id": "dev-018",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 258,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Ironworks Safety Gear Inc.",
+          "pred": "Ironworks",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_discount",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_discount",
+        "line_items[1].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9905
+    },
+    {
+      "doc_id": "dev-019",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 209,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9991
+    },
+    {
+      "doc_id": "dev-020",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 241,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9944
+    },
+    {
+      "doc_id": "dev-021",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 241,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Cedar Grove Stationery",
+          "pred": "Cedar Grove",
+          "error_type": "wrong_value"
+        },
+        "supplier_tax_id": {
+          "gold": "TAX-DEV-103",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value",
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_discount",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_discount",
+        "line_items[1].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9616
+    },
+    {
+      "doc_id": "dev-022",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 206,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9002
+    },
+    {
+      "doc_id": "dev-023",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4327,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Eastgate Cloud Services",
+          "pred": "Eastgate",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9961
+    },
+    {
+      "doc_id": "dev-024",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 247,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9993
+    },
+    {
+      "doc_id": "dev-025",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 287,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Granite Office Furnishings",
+          "pred": "Granite",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_discount",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_discount",
+        "line_items[1].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 0,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.7912
+    },
+    {
+      "doc_id": "dev-026",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 358,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Harborview Janitorial Supply",
+          "pred": "Harborview",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9992
+    },
+    {
+      "doc_id": "dev-027",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 297,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Ironworks Safety Gear Inc.",
+          "pred": "Ironworks",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 19,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.8576
+    },
+    {
+      "doc_id": "dev-028",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 215,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Apex Industrial Supply Co.",
+          "pred": "Apex",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.755
+    },
+    {
+      "doc_id": "dev-029",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 262,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9927
+    },
+    {
+      "doc_id": "dev-030",
+      "layout_id": "banded",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 270,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9588
+    },
+    {
+      "doc_id": "dev-031",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 4402,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9889
+    },
+    {
+      "doc_id": "dev-032",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 231,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Eastgate Cloud Services",
+          "pred": "Eastgate",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9798
+    },
+    {
+      "doc_id": "dev-033",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 344,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9936
+    },
+    {
+      "doc_id": "dev-034",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 324,
+      "validation_errors": [
+        "missing_supplier_name"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Granite Office Furnishings",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9781
+    },
+    {
+      "doc_id": "dev-035",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 272,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Harborview Janitorial Supply",
+          "pred": "Harborview",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].unit_price",
+        "line_items[0].line_discount",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].unit_price",
+        "line_items[1].line_discount",
+        "line_items[1].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 7,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9859
+    },
+    {
+      "doc_id": "dev-036",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 270,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Ironworks Safety Gear Inc.",
+          "pred": "Inc.",
+          "error_type": "wrong_value"
+        },
+        "supplier_tax_id": {
+          "gold": "TAX-DEV-109",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value",
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 12,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9944
+    },
+    {
+      "doc_id": "dev-037",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 207,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name",
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Apex Industrial Supply Co.",
+          "pred": "Apex",
+          "error_type": "wrong_value"
+        },
+        "supplier_tax_id": {
+          "gold": "TAX-DEV-101",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value",
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9633
+    },
+    {
+      "doc_id": "dev-038",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "ocr",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 5195,
+      "validation_errors": [
+        "missing_invoice_date"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "invoice_date"
+      ],
+      "header_diffs": {
+        "invoice_date": {
+          "gold": "2026-10-02",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "invoice_date:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.9937
+    },
+    {
+      "doc_id": "dev-039",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 344,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.8612
+    },
+    {
+      "doc_id": "dev-040",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 220,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_tax_id"
+      ],
+      "header_diffs": {
+        "supplier_tax_id": {
+          "gold": "TAX-DEV-104",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_tax_id:missing_entity"
+      ],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.7713
+    },
+    {
+      "doc_id": "dev-041",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 224,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Eastgate Cloud Services",
+          "pred": "Eastgate",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_discount",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_discount",
+        "line_items[1].line_total",
+        "line_items[2].description",
+        "line_items[2].quantity",
+        "line_items[2].unit_price",
+        "line_items[2].line_discount",
+        "line_items[2].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 0,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.907
+    },
+    {
+      "doc_id": "dev-042",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 245,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 20,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9769
+    },
+    {
+      "doc_id": "dev-043",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 211,
+      "validation_errors": [
+        "missing_supplier_name"
+      ],
+      "schema_valid": true,
+      "business_valid": false,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Granite Office Furnishings",
+          "pred": null,
+          "error_type": "missing_entity"
+        }
+      },
+      "error_types": [
+        "supplier_name:missing_entity"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 9,
+      "line_cells_total": 10,
+      "min_field_confidence": 0.9404
+    },
+    {
+      "doc_id": "dev-044",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 197,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": true,
+      "all_scored_fields_correct": true,
+      "incorrect_header_fields": [],
+      "header_diffs": {},
+      "error_types": [],
+      "incorrect_line_cells": [],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 15,
+      "line_cells_total": 15,
+      "min_field_confidence": 0.8769
+    },
+    {
+      "doc_id": "dev-045",
+      "layout_id": "compact",
+      "noise_tag": "clean",
+      "input_source": "pdf_text",
+      "missing_prediction": false,
+      "error_code": null,
+      "previous_errors": [],
+      "attempts": 1,
+      "latency_ms": 231,
+      "validation_errors": [],
+      "schema_valid": true,
+      "business_valid": true,
+      "critical_header_all_correct": false,
+      "all_scored_fields_correct": false,
+      "incorrect_header_fields": [
+        "supplier_name"
+      ],
+      "header_diffs": {
+        "supplier_name": {
+          "gold": "Ironworks Safety Gear Inc.",
+          "pred": "Ironworks",
+          "error_type": "wrong_value"
+        }
+      },
+      "error_types": [
+        "supplier_name:wrong_value"
+      ],
+      "incorrect_line_cells": [
+        "line_items[0].description",
+        "line_items[0].quantity",
+        "line_items[0].unit_price",
+        "line_items[0].line_discount",
+        "line_items[0].line_total",
+        "line_items[1].description",
+        "line_items[1].quantity",
+        "line_items[1].unit_price",
+        "line_items[1].line_discount",
+        "line_items[1].line_total"
+      ],
+      "missing_lines": 0,
+      "extra_lines": 0,
+      "line_cells_correct": 10,
+      "line_cells_total": 20,
+      "min_field_confidence": 0.9469
+    }
+  ]
+}

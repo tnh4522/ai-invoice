@@ -1,10 +1,11 @@
-"""Strict Pydantic schemas and Gemini structured output schema contract."""
+"""Strict Pydantic data contracts for local pure-AI invoice extraction and review."""
 
 from __future__ import annotations
 
-from typing import Any
+import math
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr, field_validator
 
 
 class LineItem(BaseModel):
@@ -20,13 +21,43 @@ class LineItem(BaseModel):
 
 
 class EvidenceItem(BaseModel):
-    """Model-proposed page and text quote supporting an extracted field."""
+    """Document grounding (page, quote, optional normalized 0-1000 bbox & confidence)."""
 
     model_config = ConfigDict(strict=True, extra="forbid")
 
     field: StrictStr
     page: StrictInt
     quote: StrictStr
+    bbox: list[StrictInt] | None = None
+    confidence: float | None = None
+    source: Literal["pdf_text", "ocr", "manual"] | None = None
+
+    @field_validator("bbox")
+    @classmethod
+    def _validate_bbox(cls, value: list[int] | None) -> list[int] | None:
+        if value is None:
+            return None
+        if len(value) != 4:
+            raise ValueError("bbox must contain exactly 4 integers: [x0, y0, x1, y1].")
+        x0, y0, x1, y1 = value
+        if any(coord < 0 or coord > 1000 for coord in value):
+            raise ValueError("bbox coordinates must be normalized integers in [0, 1000].")
+        if x0 > x1 or y0 > y1:
+            raise ValueError("bbox must satisfy x0 <= x1 and y0 <= y1.")
+        return value
+
+    @field_validator("confidence", mode="before")
+    @classmethod
+    def _validate_confidence(cls, value: Any) -> float | None:
+        if value is None:
+            return None
+        # Accept JSON integer 0/1 (e.g. from JS JSON.stringify(1.0)) but reject bools and strings.
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError("confidence must be a finite number in [0.0, 1.0].")
+        numeric = float(value)
+        if not math.isfinite(numeric) or not (0.0 <= numeric <= 1.0):
+            raise ValueError("confidence must be a finite number in [0.0, 1.0].")
+        return numeric
 
 
 class InvoiceExtraction(BaseModel):
@@ -57,6 +88,7 @@ class ExtractRequest(BaseModel):
     expected_revision: StrictInt | None = None
     provider: StrictStr | None = None
     model: StrictStr | None = None
+    ocr_mode: Literal["auto", "force"] | None = None
     actor: StrictStr = "reviewer"
 
 
@@ -111,141 +143,6 @@ class ExportRequest(BaseModel):
     actor: StrictStr = "reviewer"
 
 
-def gemini_response_schema() -> dict[str, Any]:
-    """Return a Gemini generateContent OpenAPI 3.0 responseSchema matching InvoiceExtraction."""
-    return {
-        "type": "OBJECT",
-        "properties": {
-            "document_type": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "Document classification, e.g. 'invoice' or 'credit_note'.",
-            },
-            "supplier_name": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "Seller / vendor legal or trading name (not buyer).",
-            },
-            "supplier_tax_id": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "Seller tax ID / VAT / TIN if printed, else null.",
-            },
-            "invoice_number": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "Exact invoice identifier preserving punctuation and leading zeros.",
-            },
-            "invoice_date": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "Invoice issue date in YYYY-MM-DD format if unambiguous, else null.",
-            },
-            "due_date": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "Payment due date in YYYY-MM-DD format if unambiguous, else null.",
-            },
-            "currency": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "3-letter currency code such as 'USD' if unambiguous, else null.",
-            },
-            "subtotal": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "Subtotal string without currency symbols or thousands separators.",
-            },
-            "tax_total": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "Tax total string without symbols/commas, or null if absent.",
-            },
-            "shipping_total": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "Shipping total string without symbols/commas, or null if absent.",
-            },
-            "total": {
-                "type": "STRING",
-                "nullable": True,
-                "description": "Grand total string without currency symbols or thousands separators.",
-            },
-            "line_items": {
-                "type": "ARRAY",
-                "description": "Line items in the exact order printed on the document.",
-                "items": {
-                    "type": "OBJECT",
-                    "properties": {
-                        "description": {"type": "STRING", "nullable": True},
-                        "quantity": {"type": "STRING", "nullable": True},
-                        "unit_price": {"type": "STRING", "nullable": True},
-                        "line_discount": {
-                            "type": "STRING",
-                            "nullable": True,
-                            "description": "Total discount for the entire line (not per unit), or null if absent.",
-                        },
-                        "line_total": {"type": "STRING", "nullable": True},
-                    },
-                    "required": [
-                        "description",
-                        "quantity",
-                        "unit_price",
-                        "line_discount",
-                        "line_total",
-                    ],
-                    "propertyOrdering": [
-                        "description",
-                        "quantity",
-                        "unit_price",
-                        "line_discount",
-                        "line_total",
-                    ],
-                },
-            },
-            "evidence": {
-                "type": "ARRAY",
-                "description": "Supporting quotes and 1-based page numbers from the source document.",
-                "items": {
-                    "type": "OBJECT",
-                    "properties": {
-                        "field": {"type": "STRING"},
-                        "page": {"type": "INTEGER"},
-                        "quote": {"type": "STRING"},
-                    },
-                    "required": ["field", "page", "quote"],
-                    "propertyOrdering": ["field", "page", "quote"],
-                },
-            },
-        },
-        "required": [
-            "document_type",
-            "supplier_name",
-            "supplier_tax_id",
-            "invoice_number",
-            "invoice_date",
-            "due_date",
-            "currency",
-            "subtotal",
-            "tax_total",
-            "shipping_total",
-            "total",
-            "line_items",
-            "evidence",
-        ],
-        "propertyOrdering": [
-            "document_type",
-            "supplier_name",
-            "supplier_tax_id",
-            "invoice_number",
-            "invoice_date",
-            "due_date",
-            "currency",
-            "subtotal",
-            "tax_total",
-            "shipping_total",
-            "total",
-            "line_items",
-            "evidence",
-        ],
-    }
+def contract_json_schema() -> dict[str, Any]:
+    """Return the canonical JSON Schema dict for InvoiceExtraction (used for schema hashing)."""
+    return InvoiceExtraction.model_json_schema()

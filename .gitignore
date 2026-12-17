@@ -1,9 +1,12 @@
 .venv/
+.venv312/
+.venv314-backup/
 __pycache__/
 *.py[cod]
 *$py.class
 .env
 data/
+ml_cache/
 *.db
 *.sqlite3
 *.sqlite3-wal
@@ -19,3 +22,15 @@ test-results/
 playwright-report/
 AI-Invoice-Intake-Implementation.md
 COMPLETION-PLAN.md
+
+# Large trained ML weights & temporary training runs (commit JSON metadata/cards/reports only)
+artifacts/runs/
+artifacts/models/**/*.pt
+artifacts/models/**/*.pth
+artifacts/models/**/*.ckpt
+artifacts/models/**/*.bin
+artifacts/models/**/*.safetensors
+artifacts/models/**/*.onnx
+artifacts/models/**/*.onnx.data
+artifacts/models/**/tokenizer/
+artifacts/models/**/tokenizer.json

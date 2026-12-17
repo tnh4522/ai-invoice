@@ -15,6 +15,33 @@
     "total",
   ];
 
+  const FIELD_COLORS = {
+    supplier_name: "#2563eb",
+    supplier_tax_id: "#1d4ed8",
+    invoice_number: "#7c3aed",
+    invoice_date: "#0891b2",
+    due_date: "#0e7490",
+    currency: "#059669",
+    subtotal: "#d97706",
+    tax_total: "#ea580c",
+    shipping_total: "#b45309",
+    total: "#dc2626",
+    description: "#16a34a",
+    quantity: "#65a30d",
+    unit_price: "#0d9488",
+    line_discount: "#9333ea",
+    line_total: "#e11d48",
+  };
+
+  function colorForField(field) {
+    if (FIELD_COLORS[field]) return FIELD_COLORS[field];
+    const dot = field.lastIndexOf(".");
+    if (dot !== -1 && FIELD_COLORS[field.slice(dot + 1)]) {
+      return FIELD_COLORS[field.slice(dot + 1)];
+    }
+    return "#334155";
+  }
+
   const state = {
     documents: [],
     selectedDoc: null,
@@ -24,11 +51,19 @@
     selectionRequest: 0,
     activeTab: "audit",
     health: null,
+    previewPage: 1,
+    previewZoom: 100,
+    showBoxes: true,
+    activeField: null,
+    fieldConfidenceMap: {},
+    reportsList: [],
   };
 
   const els = {
     providerSelect: document.getElementById("provider-select"),
-    geminiPill: document.getElementById("gemini-status-pill"),
+    modelSelect: document.getElementById("model-select"),
+    ocrModeSelect: document.getElementById("ocr-mode-select"),
+    aiStatusPill: document.getElementById("ai-status-pill"),
     uploadForm: document.getElementById("upload-form"),
     fileInput: document.getElementById("file-input"),
     fileLabelText: document.getElementById("file-label-text"),
@@ -39,6 +74,15 @@
     statusFilter: document.getElementById("status-filter"),
     docList: document.getElementById("document-list"),
     previewMeta: document.getElementById("preview-meta"),
+    previewToolbar: document.getElementById("preview-toolbar"),
+    previewPageLabel: document.getElementById("preview-page-label"),
+    previewZoomLabel: document.getElementById("preview-zoom-label"),
+    btnPrevPage: document.getElementById("btn-prev-page"),
+    btnNextPage: document.getElementById("btn-next-page"),
+    btnZoomOut: document.getElementById("btn-zoom-out"),
+    btnZoomIn: document.getElementById("btn-zoom-in"),
+    toggleBboxes: document.getElementById("toggle-bboxes"),
+    btnOpenRaw: document.getElementById("btn-open-raw"),
     previewContainer: document.getElementById("preview-container"),
     techMeta: document.getElementById("doc-technical-meta"),
     selectedSubtitle: document.getElementById("selected-doc-subtitle"),
@@ -63,8 +107,13 @@
     originalContent: document.getElementById("original-content"),
     erpContent: document.getElementById("erp-content"),
     btnRefreshErp: document.getElementById("btn-refresh-erp"),
+    btnExportFeedback: document.getElementById("btn-export-feedback"),
     reportSelect: document.getElementById("report-select"),
+    reportCompareSelect: document.getElementById("report-compare-select"),
+    btnCompareReports: document.getElementById("btn-compare-reports"),
     btnRefreshReports: document.getElementById("btn-refresh-reports"),
+    reportDownloadLinks: document.getElementById("report-download-links"),
+    reportsCompareContent: document.getElementById("reports-compare-content"),
     reportsContent: document.getElementById("reports-content"),
   };
 
@@ -268,32 +317,160 @@
       .join("");
   }
 
+  function confidenceClass(score) {
+    if (score >= 0.9) return "conf-high";
+    if (score >= 0.7) return "conf-med";
+    return "conf-low";
+  }
+
+  function renderConfidenceBadgeHtml(score, source) {
+    if (score === null || score === undefined || Number.isNaN(Number(score))) return "";
+    const pct = Math.round(Number(score) * 100);
+    const src = source ? " · " + escapeHtml(source === "pdf_text" ? "PDF" : source.toUpperCase()) : "";
+    return '<span class="conf-badge ' + confidenceClass(score) + '" title="Calibrated confidence: ' + pct + '%">' + pct + "%" + src + "</span>";
+  }
+
+  function buildConfidenceMap(doc, draft) {
+    const map = {};
+    const runs = doc?.extraction_runs || [];
+    const latestOk = runs.find((r) => r.status === "succeeded" && r.usage_metadata?.field_confidences);
+    if (latestOk) {
+      Object.entries(latestOk.usage_metadata.field_confidences).forEach(([k, v]) => {
+        if (typeof v === "number") map[k] = { confidence: v, source: null };
+      });
+    }
+    const evList = draft?.evidence || doc?.current_data?.evidence || [];
+    evList.forEach((ev) => {
+      if (ev && ev.field && typeof ev.confidence === "number") {
+        map[ev.field] = { confidence: ev.confidence, source: ev.source || null, page: ev.page, bbox: ev.bbox || null };
+      } else if (ev && ev.field && Array.isArray(ev.bbox) && !map[ev.field]) {
+        map[ev.field] = { confidence: null, source: ev.source || null, page: ev.page, bbox: ev.bbox };
+      }
+    });
+    return map;
+  }
+
+  function highlightField(field, { scrollToPage = false } = {}) {
+    state.activeField = field || null;
+    if (scrollToPage && field && state.selectedDoc) {
+      const evList = state.draftFormData?.evidence || state.selectedDoc.current_data?.evidence || [];
+      const match = evList.find((ev) => ev.field === field && Array.isArray(ev.bbox));
+      if (match && match.page >= 1 && match.page <= state.selectedDoc.page_count && match.page !== state.previewPage) {
+        state.previewPage = match.page;
+        renderPreview(state.selectedDoc);
+      }
+    }
+    els.previewContainer.querySelectorAll(".bbox-rect").forEach((rect) => {
+      rect.classList.toggle("active", Boolean(field) && rect.getAttribute("data-field") === field);
+    });
+    els.reviewFormWrap.querySelectorAll(".input-highlighted").forEach((el) => el.classList.remove("input-highlighted"));
+    if (field) {
+      const input = findInputForField(field);
+      if (input) input.classList.add("input-highlighted");
+    }
+    els.evidenceList.querySelectorAll("li").forEach((li) => {
+      li.classList.toggle("evidence-item-active", Boolean(field) && li.getAttribute("data-ev-field") === field);
+    });
+  }
+
+  function findInputForField(field) {
+    if (!field) return null;
+    const hdr = els.reviewFormWrap.querySelector('[data-field="' + CSS.escape(field) + '"]');
+    if (hdr) return hdr;
+    const match = /^line_items\[(\d+)\]\.([a-z_]+)$/.exec(field);
+    if (!match) return null;
+    const rowIdx = Number(match[1]);
+    const col = match[2];
+    const rows = els.lineItemsTbody.querySelectorAll("tr");
+    if (!rows[rowIdx]) return null;
+    return rows[rowIdx].querySelector('[data-line-field="' + CSS.escape(col) + '"]');
+  }
+
+  function renderBboxOverlay(doc) {
+    const svg = els.previewContainer.querySelector(".bbox-overlay");
+    if (!svg) return;
+    svg.replaceChildren();
+    if (!doc || !state.showBoxes) return;
+    const evList = state.draftFormData?.evidence || doc.current_data?.evidence || [];
+    const ns = "http://www.w3.org/2000/svg";
+    evList.forEach((ev) => {
+      if (!ev || ev.page !== state.previewPage || !Array.isArray(ev.bbox) || ev.bbox.length !== 4) return;
+      const [x0, y0, x1, y1] = ev.bbox.map(Number);
+      const rect = document.createElementNS(ns, "rect");
+      const color = colorForField(ev.field);
+      rect.setAttribute("x", String(x0));
+      rect.setAttribute("y", String(y0));
+      rect.setAttribute("width", String(Math.max(4, x1 - x0)));
+      rect.setAttribute("height", String(Math.max(4, y1 - y0)));
+      rect.setAttribute("fill", color);
+      rect.setAttribute("stroke", color);
+      rect.setAttribute("class", "bbox-rect" + (state.activeField === ev.field ? " active" : ""));
+      rect.setAttribute("data-field", ev.field);
+      const title = document.createElementNS(ns, "title");
+      const confStr = typeof ev.confidence === "number" ? " (" + Math.round(ev.confidence * 100) + "%)" : "";
+      title.textContent = ev.field + confStr + ": " + ev.quote;
+      rect.appendChild(title);
+      rect.addEventListener("mouseenter", () => highlightField(ev.field));
+      rect.addEventListener("mouseleave", () => highlightField(null));
+      rect.addEventListener("click", () => {
+        highlightField(ev.field);
+        const inp = findInputForField(ev.field);
+        if (inp) {
+          inp.scrollIntoView({ behavior: "smooth", block: "center" });
+          inp.focus();
+        }
+      });
+      svg.appendChild(rect);
+    });
+  }
+
   function renderPreview(doc) {
     if (!doc) {
       els.previewMeta.textContent = "No document selected";
+      els.previewToolbar.classList.add("hidden");
       els.previewContainer.innerHTML =
         '<div class="empty-state">Select or upload an invoice to view the original file.</div>';
       els.techMeta.classList.add("hidden");
       return;
     }
 
+    const pageCount = Math.max(1, Number(doc.page_count || 1));
+    if (state.previewPage < 1) state.previewPage = 1;
+    if (state.previewPage > pageCount) state.previewPage = pageCount;
+
     const kb = (doc.byte_size / 1024).toFixed(1);
     els.previewMeta.textContent =
-      doc.mime_type + " • " + doc.page_count + (doc.page_count === 1 ? " page" : " pages") + " • " + kb + " KiB";
-    const fileUrl = "/api/documents/" + encodeURIComponent(doc.id) + "/file?rev=" + doc.revision;
-    if (doc.mime_type === "application/pdf") {
-      els.previewContainer.innerHTML =
-        '<iframe class="preview-pdf" src="' +
-        escapeHtml(fileUrl) +
-        '" title="PDF Preview"></iframe>';
-    } else {
-      els.previewContainer.innerHTML =
-        '<img class="preview-image" src="' +
-        escapeHtml(fileUrl) +
-        '" alt="' +
-        escapeHtml(doc.filename) +
-        '">';
-    }
+      doc.mime_type + " • " + pageCount + (pageCount === 1 ? " page" : " pages") + " • " + kb + " KiB";
+    els.previewToolbar.classList.remove("hidden");
+    els.previewPageLabel.textContent = state.previewPage + " / " + pageCount;
+    els.btnPrevPage.disabled = state.previewPage <= 1;
+    els.btnNextPage.disabled = state.previewPage >= pageCount;
+    els.previewZoomLabel.textContent = state.previewZoom + "%";
+    els.toggleBboxes.checked = state.showBoxes;
+
+    const rawUrl = "/api/documents/" + encodeURIComponent(doc.id) + "/file?rev=" + doc.revision;
+    els.btnOpenRaw.href = rawUrl;
+    const pageImgUrl =
+      doc.mime_type === "application/pdf"
+        ? "/api/documents/" + encodeURIComponent(doc.id) + "/pages/" + state.previewPage + "?dpi=150"
+        : rawUrl;
+    const titleAttr = doc.mime_type === "application/pdf" ? ' title="PDF Preview"' : "";
+
+    els.previewContainer.innerHTML =
+      '<div class="preview-stage" style="width:' +
+      state.previewZoom +
+      '%;">' +
+      '<img src="' +
+      escapeHtml(pageImgUrl) +
+      '" alt="' +
+      escapeHtml(doc.filename) +
+      '"' +
+      titleAttr +
+      ">" +
+      '<svg class="bbox-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Extracted field bounding boxes"></svg>' +
+      "</div>";
+
+    renderBboxOverlay(doc);
 
     els.techMeta.classList.remove("hidden");
     els.techMeta.textContent =
@@ -343,30 +520,46 @@
 
   function renderLineItems(lineItems) {
     els.lineItemsTbody.innerHTML = "";
+    const threshold = Number(state.health?.confidence_threshold ?? 0.8);
     (lineItems || []).forEach((item, index) => {
       const tr = document.createElement("tr");
+      const cellHtml = (col, placeholder) => {
+        const path = "line_items[" + index + "]." + col;
+        const info = state.fieldConfidenceMap[path];
+        const lowCls = info && typeof info.confidence === "number" && info.confidence < threshold ? " input-low-conf" : "";
+        const badge = info ? renderConfidenceBadgeHtml(info.confidence, null) : "";
+        return (
+          '<td><div class="cell-with-conf"><input class="' +
+          lowCls.trim() +
+          '" data-line-field="' +
+          col +
+          '" data-path="' +
+          path +
+          '" type="text"' +
+          (placeholder ? ' placeholder="' + placeholder + '"' : "") +
+          ' value="' +
+          escapeHtml(item[col] ?? "") +
+          '">' +
+          badge +
+          "</div></td>"
+        );
+      };
       tr.innerHTML =
         "<td>" +
         (index + 1) +
         "</td>" +
-        '<td><input data-line-field="description" type="text" value="' +
-        escapeHtml(item.description ?? "") +
-        '"></td>' +
-        '<td><input data-line-field="quantity" type="text" value="' +
-        escapeHtml(item.quantity ?? "") +
-        '"></td>' +
-        '<td><input data-line-field="unit_price" type="text" value="' +
-        escapeHtml(item.unit_price ?? "") +
-        '"></td>' +
-        '<td><input data-line-field="line_discount" type="text" placeholder="null" value="' +
-        escapeHtml(item.line_discount ?? "") +
-        '"></td>' +
-        '<td><input data-line-field="line_total" type="text" value="' +
-        escapeHtml(item.line_total ?? "") +
-        '"></td>' +
+        cellHtml("description", "") +
+        cellHtml("quantity", "") +
+        cellHtml("unit_price", "") +
+        cellHtml("line_discount", "null") +
+        cellHtml("line_total", "") +
         '<td><button type="button" class="btn btn-sm btn-ghost btn-remove-line">Remove</button></td>';
       tr.querySelectorAll("input").forEach((inp) => {
+        const path = inp.getAttribute("data-path");
         inp.addEventListener("input", recomputeDirty);
+        inp.addEventListener("mouseenter", () => highlightField(path));
+        inp.addEventListener("mouseleave", () => highlightField(null));
+        inp.addEventListener("focus", () => highlightField(path, { scrollToPage: true }));
       });
       tr.querySelector(".btn-remove-line").addEventListener("click", () => {
         tr.remove();
@@ -411,8 +604,14 @@
       els.reviewFormWrap.classList.remove("hidden");
       HEADER_FIELDS.forEach((f) => {
         const input = els.reviewFormWrap.querySelector('[data-field="' + f + '"]');
-        if (input) input.value = "";
+        if (input) {
+          input.value = "";
+          input.classList.remove("input-low-conf");
+        }
+        const slot = els.reviewFormWrap.querySelector('[data-conf-for="' + f + '"]');
+        if (slot) slot.innerHTML = "";
       });
+      state.fieldConfidenceMap = {};
       els.lineItemsTbody.innerHTML = "";
       els.evidenceList.innerHTML = "<li>No data extracted yet.</li>";
       state.draftFormData = null;
@@ -424,12 +623,22 @@
     els.reviewFormWrap.classList.remove("hidden");
     state.draftFormData = cloneData(draft);
     state.isDirty = !deepEqual(draft, doc.current_data);
+    state.fieldConfidenceMap = buildConfidenceMap(doc, draft);
+    const threshold = Number(state.health?.confidence_threshold ?? 0.8);
 
     HEADER_FIELDS.forEach((field) => {
       const input = els.reviewFormWrap.querySelector('[data-field="' + field + '"]');
       if (input) {
         const val = draft[field];
         input.value = val === null || val === undefined ? "" : String(val);
+        const info = state.fieldConfidenceMap[field];
+        const isLow = Boolean(info && typeof info.confidence === "number" && info.confidence < threshold);
+        input.classList.toggle("input-low-conf", isLow);
+      }
+      const slot = els.reviewFormWrap.querySelector('[data-conf-for="' + field + '"]');
+      if (slot) {
+        const info = state.fieldConfidenceMap[field];
+        slot.innerHTML = info ? renderConfidenceBadgeHtml(info.confidence, info.source) : "";
       }
     });
 
@@ -442,19 +651,25 @@
       els.evidenceList.innerHTML = evList
         .map(
           (ev, index) => `
-            <li>
+            <li data-ev-field="${escapeHtml(ev.field)}">
               <label>Page
                 <input type="number" required min="1" max="${doc.page_count}" step="1"
                   aria-label="Evidence page ${index + 1} for ${escapeHtml(ev.field)}"
                   value="${escapeHtml(ev.page)}">
                 / ${doc.page_count}
               </label>
-              <span><strong>${escapeHtml(ev.field)}</strong> “${escapeHtml(ev.quote)}”</span>
+              <span><strong>${escapeHtml(ev.field)}</strong> “${escapeHtml(ev.quote)}” ${renderConfidenceBadgeHtml(ev.confidence, ev.source)}</span>
             </li>`
         )
         .join("");
+      els.evidenceList.querySelectorAll("li[data-ev-field]").forEach((li) => {
+        const field = li.getAttribute("data-ev-field");
+        li.addEventListener("mouseenter", () => highlightField(field));
+        li.addEventListener("mouseleave", () => highlightField(null));
+      });
     }
 
+    renderBboxOverlay(doc);
     updateActionStates();
   }
 
@@ -591,21 +806,27 @@
     try {
       const res = await apiJson("/api/reports");
       const reports = res.reports || [];
-      els.reportSelect.innerHTML =
-        '<option value="">-- Select a JSON report file --</option>' +
-        reports
-          .map(
-            (r) =>
-              '<option value="' +
-              escapeHtml(r.name) +
-              '">' +
-              escapeHtml(r.name) +
-              " (" +
-              escapeHtml(r.size) +
-              " bytes)</option>"
-          )
-          .join("");
-      const preferred = reports.find((r) => r.name.includes("evaluation")) || reports[0];
+      state.reportsList = reports;
+      const optionsHtml = reports
+        .map(
+          (r) =>
+            '<option value="' +
+            escapeHtml(r.name) +
+            '">' +
+            escapeHtml(r.name) +
+            " (" +
+            escapeHtml(r.size) +
+            " bytes)</option>"
+        )
+        .join("");
+      els.reportSelect.innerHTML = '<option value="">-- Select a JSON report file --</option>' + optionsHtml;
+      els.reportCompareSelect.innerHTML = '<option value="">-- Select baseline A to compare --</option>' + optionsHtml;
+      const archivedBaseline = reports.find((r) => r.name.includes("part4-evaluation"));
+      if (archivedBaseline) els.reportCompareSelect.value = archivedBaseline.name;
+      const preferred =
+        reports.find((r) => r.name.includes("evaluation") && !r.archived && !r.name.includes("fixture")) ||
+        reports.find((r) => r.name.includes("evaluation")) ||
+        reports[0];
       if (preferred) {
         els.reportSelect.value = preferred.name;
         await loadReportDetail(preferred.name);
@@ -615,10 +836,10 @@
     }
   }
 
-  function renderGeminiSummary(data) {
+  function renderRunSummary(data) {
     const metrics = data.metrics;
     const usage = metrics.usage_totals;
-    if (data.provider !== "gemini" || data.is_simulated || !usage) return "";
+    if (data.is_simulated || !usage) return "";
     const latency = metrics.latency_ms;
     const cost = metrics.cost;
     const failures = Object.entries(metrics.extraction_errors || {})
@@ -627,48 +848,144 @@
       ? `<div class="alert alert-warning">Partial result. ${escapeHtml(metrics.missing_predictions)}
           document(s) not yet run. Rates below use the full ${escapeHtml(data.split)} split as denominator.</div>`
       : "";
-    const details = [
-      ["Prompt version", data.prompt_version],
-      ["Passed business rules", metrics.business_valid_count + "/" + metrics.total_documents],
-      ["Total API attempts", usage.total_attempts],
-      ["Retries", usage.retries],
-      ["Input tokens", usage.input_tokens],
-      ["Output tokens", usage.output_tokens],
-      ["Thinking tokens", usage.thinking_tokens],
-      ["Attempts missing token usage", usage.attempts_without_full_usage],
-      ["Latency p50 / p95 (ms)", latency?.p50 != null ? latency.p50 + " / " + latency.p95 : null],
-      ["Estimated run cost (USD)", cost?.estimated?.total ?? "Insufficient usage data"],
-      ["Estimated cost / invoice (USD)", cost?.estimated?.per_invoice],
-      ["Billed cost (USD)", cost?.billed?.total ?? "Not reconciled"],
-    ];
+    const archivedNote = data.provider === "gemini"
+      ? `<div class="alert alert-warning" style="margin:0 0 10px;">ARCHIVED REFERENCE BASELINE: Recorded prior to removing Gemini API runtime.</div>`
+      : "";
+
+    let details;
+    if (data.provider === "gemini") {
+      details = [
+        ["Prompt version", data.prompt_version],
+        ["Passed business rules", metrics.business_valid_count + "/" + metrics.total_documents],
+        ["Total API attempts", usage.total_attempts],
+        ["Retries", usage.retries],
+        ["Input tokens", usage.input_tokens],
+        ["Output tokens", usage.output_tokens],
+        ["Thinking tokens", usage.thinking_tokens],
+        ["Attempts missing token usage", usage.attempts_without_full_usage],
+        ["Latency p50 / p95 (ms)", latency?.p50 != null ? latency.p50 + " / " + latency.p95 : null],
+        ["Estimated run cost (USD)", cost?.estimated?.total ?? "Insufficient usage data"],
+        ["Estimated cost / invoice (USD)", cost?.estimated?.per_invoice],
+        ["Billed cost (USD)", cost?.billed?.total ?? "Not reconciled"],
+      ];
+    } else {
+      const card = data.model_card || {};
+      const stage = usage.stage_latency_ms || {};
+      details = [
+        ["Architecture", card.architecture || "local_ai"],
+        ["License", card.license],
+        ["OCR mode", data.ocr_mode || "auto"],
+        ["Passed business rules", metrics.business_valid_count + "/" + metrics.total_documents],
+        ["Word tokens processed", usage.total_word_tokens ?? usage.input_tokens],
+        ["Entity Macro-F1", metrics.macro_f1 != null ? (metrics.macro_f1 * 100).toFixed(2) + "%" : null],
+        ["Line Exact Row F1 (Hungarian)", metrics.line_item_alignment?.exact_row_match?.f1 != null ? (metrics.line_item_alignment.exact_row_match.f1 * 100).toFixed(2) + "%" : null],
+        ["Calibration ECE", metrics.calibration?.ece != null ? String(metrics.calibration.ece) : null],
+        ["Latency p50 / p95 (ms)", latency?.p50 != null ? latency.p50 + " / " + latency.p95 : null],
+        ["Throughput (docs/s)", latency?.docs_per_sec],
+        ["Infer / Ingest p50 (ms)", stage.inference_p50 != null ? stage.inference_p50 + " / " + (stage.ingestion_p50 ?? 0) : null],
+        ["Run cost (USD)", "0.00 (offline)"],
+      ];
+    }
     const cards = details.filter(([, value]) => value != null).map(([label, value]) =>
       `<div class="metric-card"><div class="metric-label">${label}</div>
        <div class="metric-value">${escapeHtml(value)}</div></div>`
     );
     const missed = metrics.business_valid_but_incorrect || [];
-    return `<h3 class="section-title">${escapeHtml(data.model || data.requested_model)} · ${escapeHtml(data.dataset_version)}</h3>
+    return `${archivedNote}<h3 class="section-title">${escapeHtml(data.model || data.requested_model || data.provider)} · ${escapeHtml(data.dataset_version)}</h3>
       <div class="metrics-grid">${cards.join("")}</div>
       ${failures.length ? "<p>Extraction errors: " + failures.join(", ") + ".</p>" : ""}
       ${missed.length ? '<p>Passed business validation but mismatched gold labels: ' + escapeHtml(missed.join(", ")) + '</p>' : ""}
       ${incomplete}`;
   }
 
+  function renderSliceTable(title, buckets) {
+    if (!buckets || Object.keys(buckets).length === 0) return "";
+    const rows = Object.keys(buckets).sort().map((k) => {
+      const b = buckets[k];
+      const t = Math.max(1, b.total || 1);
+      return `<tr><td><code>${escapeHtml(k)}</code></td><td>${escapeHtml(b.total)}</td>` +
+        `<td>${b.schema_pass}/${b.total} (${((b.schema_pass / t) * 100).toFixed(1)}%)</td>` +
+        `<td>${b.critical_header_correct}/${b.total} (${((b.critical_header_correct / t) * 100).toFixed(1)}%)</td>` +
+        `<td>${b.all_scored_correct}/${b.total} (${((b.all_scored_correct / t) * 100).toFixed(1)}%)</td></tr>`;
+    }).join("");
+    return `<h4 class="section-title">${escapeHtml(title)}</h4><table class="data-table"><thead><tr><th>Slice</th><th>Total</th><th>Schema Pass</th><th>Critical Header</th><th>All Scored</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  function encodeReportPath(rel) {
+    return rel.split("/").map(encodeURIComponent).join("/");
+  }
+
+  async function renderCompareReports() {
+    const a = els.reportCompareSelect.value;
+    const b = els.reportSelect.value;
+    if (!a || !b) {
+      showToast("Select both an evaluation report and a baseline A report to compare.", "warning");
+      return;
+    }
+    try {
+      const cmp = await apiJson("/api/reports/compare?a=" + encodeURIComponent(a) + "&b=" + encodeURIComponent(b));
+      const fmtVal = (k, v) => {
+        if (v === null || v === undefined) return "—";
+        if (k.includes("latency")) return Number(v).toFixed(1) + " ms";
+        if (k === "ece") return Number(v).toFixed(4);
+        return (Number(v) * 100).toFixed(2) + "%";
+      };
+      const fmtDelta = (k, d) => {
+        if (d === null || d === undefined) return "—";
+        const lowerBetter = k.includes("latency") || k === "ece" || k.includes("hallucination");
+        const good = lowerBetter ? d < 0 : d > 0;
+        const bad = lowerBetter ? d > 0 : d < 0;
+        const cls = good ? "delta-pos" : (bad ? "delta-neg" : "");
+        const sign = d > 0 ? "+" : "";
+        return '<span class="' + cls + '">' + sign + fmtVal(k, d) + "</span>";
+      };
+      const rows = Object.entries(cmp.metrics || {}).map(([k, v]) =>
+        `<tr><td><code>${escapeHtml(k)}</code></td><td>${fmtVal(k, v.a)}</td><td>${fmtVal(k, v.b)}</td><td>${fmtDelta(k, v.delta)}</td></tr>`
+      ).join("");
+      const partialWarn = cmp.a.is_partial || cmp.b.is_partial
+        ? '<div class="alert alert-warning" style="margin:6px 0 10px;">Note: At least one run is partial; rates use the full split denominator.</div>'
+        : "";
+      els.reportsCompareContent.classList.remove("hidden");
+      els.reportsCompareContent.innerHTML =
+        `<div class="panel" style="padding:12px;">` +
+        `<h3 class="section-title" style="margin-top:0;">Comparison: B (${escapeHtml(cmp.b.model || b)}) vs A (${escapeHtml(cmp.a.model || a)})</h3>` +
+        partialWarn +
+        `<table class="data-table"><thead><tr><th>Metric</th><th>Baseline A</th><th>Candidate B</th><th>Delta (B - A)</th></tr></thead><tbody>${rows}</tbody></table>` +
+        `<p class="meta-text" style="margin-top:8px;">Improved docs (${cmp.improved_documents.length}): ${escapeHtml(cmp.improved_documents.slice(0, 20).join(", ") || "None")} · Regressed docs (${cmp.regressed_documents.length}): ${escapeHtml(cmp.regressed_documents.slice(0, 20).join(", ") || "None")}</p>` +
+        `</div>`;
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  }
+
   async function loadReportDetail(name) {
+    els.reportDownloadLinks.innerHTML = "";
     if (!name) {
       els.reportsContent.innerHTML =
         '<div class="empty-state">Select a JSON report file from the reports/ directory.</div>';
       return;
     }
     try {
-      const data = await apiJson("/api/reports/" + encodeURIComponent(name));
+      const data = await apiJson("/api/reports/" + encodeReportPath(name));
+      // Offer links to generated Markdown/HTML sibling bundle if it exists (reports/<stem>/report.md).
+      if (name.endsWith(".json") && !name.includes("/")) {
+        const stem = name.slice(0, -5);
+        const mdUrl = "/api/reports/" + encodeReportPath(stem + "/report.md");
+        const htmlUrl = "/api/reports/" + encodeReportPath(stem + "/report.html");
+        els.reportDownloadLinks.innerHTML =
+          `<a class="btn btn-sm btn-ghost" href="${htmlUrl}" target="_blank" rel="noopener">Open HTML</a>` +
+          `<a class="btn btn-sm btn-ghost" href="${mdUrl}" target="_blank" rel="noopener">Markdown</a>`;
+      }
       if (data.metrics) {
         const m = data.metrics;
         const banner = data.is_simulated
-          ? '<div class="alert alert-warning" style="margin:0 0 12px;">SIMULATED REPORT (Fixture): verifies scorer and intentional defects — NOT real Gemini model accuracy.</div>'
+          ? '<div class="alert alert-warning" style="margin:0 0 12px;">SIMULATED REPORT (Fixture): verifies scorer and intentional defects — NOT real AI model accuracy.</div>'
           : "";
+        const prf = m.entity_prf || {};
         const fieldRows = Object.entries(m.field_accuracy || {})
-          .map(
-            ([field, stats]) =>
+          .map(([field, stats]) => {
+            const p = prf[field];
+            return (
               "<tr><td><code>" +
               escapeHtml(field) +
               "</code></td><td>" +
@@ -677,11 +994,47 @@
               escapeHtml(stats.total) +
               "</td><td>" +
               ((stats.accuracy || 0) * 100).toFixed(1) +
-              "%</td></tr>"
-          )
+              "%</td><td>" +
+              (p ? (p.precision * 100).toFixed(1) + "%" : "—") +
+              "</td><td>" +
+              (p ? (p.recall * 100).toFixed(1) + "%" : "—") +
+              "</td><td>" +
+              (p ? (p.f1 * 100).toFixed(1) + "%" : "—") +
+              "</td></tr>"
+            );
+          })
           .join("");
+
+        let plotsHtml = "";
+        if (name.endsWith(".json") && !name.includes("/") && !data.is_simulated) {
+          const stem = name.slice(0, -5);
+          const plotNames = ["learning_curve.png", "entity_f1.png", "layout_slicing.png", "calibration_curve.png", "confusion_matrix.png"];
+          plotsHtml = '<div class="report-plots">' + plotNames.map((pn) =>
+            `<img src="/api/reports/${encodeReportPath(stem + "/plots/" + pn)}" alt="${escapeHtml(pn)}" loading="lazy" onerror="this.remove()">`
+          ).join("") + "</div>";
+        }
+
+        const tax = m.error_taxonomy || {};
+        const taxHtml = Object.keys(tax).length
+          ? '<h4 class="section-title">Error Taxonomy</h4><div class="badge-group">' +
+            Object.entries(tax).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
+              `<span class="pill pill-warn">${escapeHtml(k)}: ${escapeHtml(v)}</span>`
+            ).join("") + "</div>"
+          : "";
+
+        const failedDocs = (data.per_document || []).filter((d) => !d.all_scored_fields_correct);
+        const failRows = failedDocs.slice(0, 40).map((d) => {
+          const diffs = Object.entries(d.header_diffs || {}).map(([f, v]) =>
+            `<div><code>${escapeHtml(f)}</code>: <del>${escapeHtml(v.gold ?? "null")}</del> → <strong>${escapeHtml(v.pred ?? "null")}</strong> <span class="meta-text">(${escapeHtml(v.error_type)})</span></div>`
+          ).join("");
+          return `<tr><td><code>${escapeHtml(d.doc_id)}</code></td><td><code>${escapeHtml(d.layout_id)}</code></td><td>${escapeHtml(d.input_source || "—")}</td><td>${escapeHtml(d.error_code || "—")}</td><td>${diffs || escapeHtml((d.incorrect_header_fields || []).join(", ") || "—")}</td><td>-${d.missing_lines || 0} / +${d.extra_lines || 0}</td></tr>`;
+        }).join("");
+        const failHtml = failedDocs.length
+          ? `<details style="margin-top:12px;"><summary><strong>Failed Documents Explorer (${failedDocs.length})</strong></summary><div class="table-scroll" style="margin-top:8px;"><table class="data-table"><thead><tr><th>Doc ID</th><th>Layout</th><th>Source</th><th>Error</th><th>Header Diffs</th><th>Lines</th></tr></thead><tbody>${failRows}</tbody></table></div></details>`
+          : "";
+
         els.reportsContent.innerHTML =
-          banner + renderGeminiSummary(data) +
+          banner + renderRunSummary(data) +
           '<div class="metrics-grid">' +
           '<div class="metric-card"><div class="metric-label">Split / Denominator</div><div class="metric-value">' +
           escapeHtml(data.split) +
@@ -712,9 +1065,15 @@
           escapeHtml(m.null_hallucination.opportunities) +
           "</div></div>" +
           "</div>" +
-          '<table class="data-table"><thead><tr><th>Field</th><th>Correct / Total</th><th>Accuracy</th></tr></thead><tbody>' +
+          plotsHtml +
+          '<table class="data-table"><thead><tr><th>Field</th><th>Correct / Total</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>' +
           fieldRows +
           "</tbody></table>" +
+          taxHtml +
+          renderSliceTable("By Layout", data.by_layout) +
+          renderSliceTable("By Input Source (PDF Text vs OCR)", data.by_input_source) +
+          renderSliceTable("By Noise Tag", data.by_noise) +
+          failHtml +
           '<details style="margin-top:12px;"><summary>Detailed JSON</summary><pre class="code-block">' +
           escapeHtml(JSON.stringify(data, null, 2)) +
           "</pre></details>";
@@ -728,13 +1087,18 @@
   }
 
   function showDocument(doc, draft) {
+    const switched = doc?.id !== state.selectedDoc?.id;
     state.selectedDoc = doc;
+    if (switched) {
+      state.previewPage = 1;
+      state.activeField = null;
+    }
     if (doc) {
       state.documents = state.documents.map((item) => item.id === doc.id ? doc : item);
     }
     renderDocumentList();
-    renderPreview(doc);
     renderReviewForm(doc, draft);
+    renderPreview(doc);
     renderInspectorTabs(doc);
     refreshErpDrafts();
   }
@@ -839,15 +1203,41 @@
       const health = await apiJson("/api/health");
       state.health = health;
       els.providerSelect.value = health.default_provider || "fixture";
-      if (health.gemini_configured) {
-        els.geminiPill.textContent = "Gemini ready (" + health.gemini_model + ")";
-        els.geminiPill.className = "pill pill-ok";
+      if (health.ocr_mode && els.ocrModeSelect) {
+        els.ocrModeSelect.value = health.ocr_mode;
+      }
+      if (health.local_ai_ready) {
+        const ocrNote = health.ocr_available ? "OCR ready" : "OCR missing";
+        els.aiStatusPill.textContent = "Local AI ready (" + (health.local_ai_model || "ONNX") + " · " + ocrNote + ")";
+        els.aiStatusPill.className = "pill pill-ok";
       } else {
-        els.geminiPill.textContent = "GEMINI_API_KEY / GEMINI_MODEL not configured";
-        els.geminiPill.className = "pill pill-muted";
+        els.aiStatusPill.textContent = "Local AI model not configured (fixture mode)";
+        els.aiStatusPill.className = "pill pill-muted";
       }
     } catch (_err) {
-      els.geminiPill.textContent = "Offline";
+      els.aiStatusPill.textContent = "Offline";
+    }
+
+    try {
+      const mRes = await apiJson("/api/models");
+      const models = mRes.models || [];
+      els.modelSelect.innerHTML =
+        '<option value="">Default active</option>' +
+        models
+          .map(
+            (m) =>
+              '<option value="' +
+              escapeHtml(m.dir_name) +
+              '"' +
+              (m.ready ? "" : " disabled") +
+              ">" +
+              escapeHtml(m.id) +
+              (m.ready ? "" : " (weights missing)") +
+              "</option>"
+          )
+          .join("");
+    } catch (_err) {
+      els.modelSelect.innerHTML = '<option value="">Default active</option>';
     }
 
     try {
@@ -959,7 +1349,36 @@
   });
 
   els.reviewFormWrap.querySelectorAll("[data-field]").forEach((input) => {
+    const field = input.getAttribute("data-field");
     input.addEventListener("input", recomputeDirty);
+    input.addEventListener("mouseenter", () => highlightField(field));
+    input.addEventListener("mouseleave", () => highlightField(null));
+    input.addEventListener("focus", () => highlightField(field, { scrollToPage: true }));
+  });
+
+  els.btnPrevPage.addEventListener("click", () => {
+    if (state.previewPage > 1 && state.selectedDoc) {
+      state.previewPage -= 1;
+      renderPreview(state.selectedDoc);
+    }
+  });
+  els.btnNextPage.addEventListener("click", () => {
+    if (state.selectedDoc && state.previewPage < state.selectedDoc.page_count) {
+      state.previewPage += 1;
+      renderPreview(state.selectedDoc);
+    }
+  });
+  els.btnZoomOut.addEventListener("click", () => {
+    state.previewZoom = Math.max(60, state.previewZoom - 15);
+    if (state.selectedDoc) renderPreview(state.selectedDoc);
+  });
+  els.btnZoomIn.addEventListener("click", () => {
+    state.previewZoom = Math.min(200, state.previewZoom + 15);
+    if (state.selectedDoc) renderPreview(state.selectedDoc);
+  });
+  els.toggleBboxes.addEventListener("change", () => {
+    state.showBoxes = Boolean(els.toggleBboxes.checked);
+    renderBboxOverlay(state.selectedDoc);
   });
 
   els.confirmCheckbox.addEventListener("change", updateActionStates);
@@ -991,6 +1410,8 @@
         body: JSON.stringify({
           expected_revision: doc.revision,
           provider: els.providerSelect.value,
+          ...(els.providerSelect.value === "local_ai" && els.modelSelect.value ? { model: els.modelSelect.value } : {}),
+          ...(els.providerSelect.value === "local_ai" && els.ocrModeSelect.value ? { ocr_mode: els.ocrModeSelect.value } : {}),
         }),
       });
       const updated = res.document;
@@ -1158,7 +1579,19 @@
   });
 
   els.btnRefreshErp.addEventListener("click", refreshErpDrafts);
+  els.btnExportFeedback.addEventListener("click", async () => {
+    try {
+      const res = await apiJson("/api/feedback/export", { method: "POST" });
+      showToast(
+        "Exported " + res.count + " approved document(s) (" + res.edited_count + " edited) to JSONL for retraining.",
+        "success"
+      );
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  });
   els.btnRefreshReports.addEventListener("click", refreshReportsList);
+  els.btnCompareReports.addEventListener("click", renderCompareReports);
   els.reportSelect.addEventListener("change", () => {
     loadReportDetail(els.reportSelect.value);
   });

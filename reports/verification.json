@@ -1,27 +1,44 @@
 {
-  "verified_at": "2026-12-13T14:35:46+07:00",
-  "project": "AI Invoice Intake & Review",
+  "verified_at": "2026-12-16T21:20:00+07:00",
+  "project": "AI Invoice Intake & Review — Pure-AI Local Document KIE (v2.0)",
   "python_environment": {
     "virtualenv": ".venv",
-    "python_version": "3.14.5",
-    "dependencies_source": "requirements.txt"
+    "python_version": "3.12.10",
+    "dependencies_sources": [
+      "requirements.txt",
+      "requirements-inference.txt",
+      "requirements-train.txt"
+    ],
+    "gpu_hardware": "NVIDIA GeForce GTX 1650 Ti (4 GB VRAM, CUDA 12.6)"
   },
   "checks": {
     "offline_unit_and_integration_tests": {
       "command": ".venv\\Scripts\\python.exe -m unittest discover -s tests -v",
-      "passed": 68,
+      "passed": 87,
       "failed": 0,
       "status": "passed",
       "scope": [
-        "strict Pydantic schema and Gemini responseSchema contract",
-        "Decimal ROUND_HALF_UP monetary/quantity validation and business rules",
-        "FixtureProvider and GeminiProvider HTTP MockTransport (retries, 400 non-retry, MAX_TOKENS, SAFETY block, invalid JSON, schema errors)",
-        "SQLite BEGIN IMMEDIATE transactions, optimistic revision 409 conflicts, recover/discarded late attempt, Layer-1 SHA-256 and Layer-2 business key deduplication, idempotent ERP draft export and rollback",
-        "FastAPI file inspection (PDF/PNG/JPEG magic bytes, <= 10 MiB, <= 10 PDF pages, <= 20M pixels) and HTTP endpoints",
-        "60-file synthetic dataset, run_batch non-overwrite, and evaluate metrics"
+        "strict Pydantic v2 schema with bbox/confidence/source evidence grounding",
+        "Decimal ROUND_HALF_UP monetary/quantity validation, low_confidence_field warnings, and business_key rules",
+        "Hybrid PyMuPDF + RapidOCR ingestion, OCR space-drop & full-width punctuation splitting, deterministic normalizer without back-calculation",
+        "Shared lexical/geometry features, exact Viterbi CRF decoding, constrained average-linkage row clustering",
+        "FixtureProvider and LocalAIProvider (no silent fallback, error taxonomy, diagnostics)",
+        "Leak-free Synth v2 generator anti-leakage checks, PyMuPDF bbox alignment, exact masked partial-label CE, LinearChainCRF, and BiLSTM-CRF ONNX export + runtime roundtrip",
+        "SQLite BEGIN IMMEDIATE transactions, optimistic revision 409 conflicts, recover/discarded late attempt, Layer-1/Layer-2 deduplication, idempotent ERP export, active-learning feedback JSONL export",
+        "FastAPI file inspection, /api/models, /api/documents/{id}/pages/{page}, /api/reports/compare, and static UI serving",
+        "Frozen 60-file synthetic-v1.0 dataset, run_batch non-overwrite, Hungarian line alignment, calibration ECE/Brier"
+      ]
+    },
+    "live_local_ai_smoke_test": {
+      "model": "lilt-roberta-en-v1",
+      "status": "passed",
+      "verified_documents": [
+        "demo/demo-007.pdf (pdf_text -> total=458.75, 2 line items, 20 grounded bbox evidence items, 0 blocking errors)",
+        "demo/demo-001.png (RapidOCR -> total=274.00, 2 line items, 20 grounded bbox evidence items, 0 blocking errors)"
       ]
     },
     "dataset_integrity": {
+      "frozen_benchmark": "synthetic-v1.0",
       "total_documents": 60,
       "pdf_count": 52,
       "png_count": 8,
@@ -30,35 +47,91 @@
       "test_count": 15,
       "test_layouts": ["receipt"],
       "supplier_overlap_between_dev_and_test": 0,
-      "gold_records_validated": 60
+      "synth_v2_leakage_checks_passed": true,
+      "synth_v2_counts": {
+        "train": 6000,
+        "val": 800,
+        "ood_test": 500,
+        "paired_eval_files": 198
+      }
     },
-    "simulated_evaluation": {
-      "test_split_report": "reports/fixture-test-evaluation.json",
-      "test_critical_header_all_correct": "10/15",
-      "test_all_scored_fields_correct": "7/15",
-      "dev_split_report": "reports/fixture-dev-evaluation.json",
-      "dev_schema_pass": "43/45",
-      "note": "Fixture results test the defect-detection workflow and scorer; they do not represent real AI model accuracy."
+    "local_ai_benchmarks": {
+      "comparison_report": "reports/model-comparison.md",
+      "bilstm_crf_v1_dev_auto": {
+        "report": "reports/bilstm-v1-dev-auto-evaluation.json",
+        "schema_pass": "45/45",
+        "critical_header_all_correct": "37/45",
+        "all_scored_fields_correct": "28/45",
+        "macro_f1": 0.988,
+        "line_cell_accuracy": 0.9837,
+        "null_hallucinations": "0/104",
+        "latency_p50_ms": 41.0
+      },
+      "lilt_roberta_en_v1_dev_auto": {
+        "report": "reports/lilt-v1-dev-auto-evaluation.json",
+        "schema_pass": "45/45",
+        "critical_header_all_correct": "33/45",
+        "all_scored_fields_correct": "33/45",
+        "macro_f1": 0.9855,
+        "line_cell_accuracy": 0.997,
+        "null_hallucinations": "0/104",
+        "ece": 0.0077,
+        "latency_p50_ms": 293.0
+      },
+      "bilstm_crf_v1_test_auto": {
+        "report": "reports/bilstm-v1-test-auto-evaluation.json",
+        "schema_pass": "15/15",
+        "critical_header_all_correct": "9/15",
+        "all_scored_fields_correct": "5/15",
+        "macro_f1": 0.8866,
+        "line_cell_accuracy": 0.64,
+        "latency_p50_ms": 39.0
+      },
+      "lilt_roberta_en_v1_test_auto": {
+        "report": "reports/lilt-v1-test-auto-evaluation.json",
+        "schema_pass": "15/15",
+        "business_valid": "15/15",
+        "critical_header_all_correct": "14/15",
+        "all_scored_fields_correct": "13/15",
+        "macro_f1": 0.9931,
+        "line_cell_accuracy": 0.9911,
+        "null_hallucinations": "0/33",
+        "ece": 0.0083,
+        "latency_p50_ms": 303.0
+      },
+      "lilt_roberta_en_v1_ood_test": {
+        "report": "reports/lilt-v1-ood-test-evaluation.json",
+        "schema_pass": "99/99",
+        "all_scored_fields_correct": "46/99",
+        "clean_pdf_all_scored": "38/50 (38/40 excl. bare-$ L26)",
+        "scan_png_critical_header": "19/49",
+        "macro_f1": 0.8732
+      }
     },
     "javascript_syntax": {
       "command": "node --check static/app.js",
       "status": "passed"
     },
     "browser_e2e_verification": {
-      "engine": "Playwright + Chrome headless",
+      "engine": "Playwright + Chromium headless",
+      "specs": 8,
       "console_errors": 0,
       "page_errors": 0,
       "status": "passed",
       "verified_flows": [
+        "Interactive SVG bounding-box overlay, confidence badges, click-to-focus, toggle boxes, and side-by-side report comparator",
         "demo-001.png upload -> extract -> confirm -> approve -> export",
         "demo-007.pdf upload -> extract -> 0.01 USD mismatch block -> edit -> dirty approve lock -> save with reason -> approve -> export -> idempotent replay -> SHA-256 duplicate upload",
         "demo-011.pdf upload -> extract -> wrong supplier corrected with reason while original_data preserved",
-        "Evaluation reports viewer tab displaying fixture-test-evaluation.json (10/15 and 7/15)"
+        "Fixture and archived Gemini evaluation reports viewer",
+        "Out-of-bounds evidence page validation and correction",
+        "Two-tab optimistic concurrency revision conflict dialog"
       ]
     }
   },
-  "honest_boundaries_not_tested_live": [
-    "Real Gemini API calls have not been executed in this check (GEMINI_API_KEY and GEMINI_MODEL were not configured in the environment); the Gemini adapter is verified offline via httpx.MockTransport.",
+  "honest_boundaries": [
+    "Local lilt-roberta-en-v1 weights were fine-tuned on GTX 1650 Ti (4 GB VRAM) with embeddings + bottom 8 layers frozen on 2,400 synth_v2 docs; full unfrozen 12-layer training on 8,000+ docs + CORD-v2 is provided in ml/notebooks/train_colab.ipynb.",
+    "Heavily skewed/blurred scans (scan_medium/scan_heavy) remain OCR-bound and would benefit from deskew preprocessing plus OCR-stream & DocILE training.",
     "No external ERP integration, email/Drive ingestion, user authentication/RBAC, or background worker queue is implemented."
   ]
 }

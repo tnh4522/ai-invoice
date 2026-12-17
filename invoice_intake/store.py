@@ -1149,3 +1149,41 @@ class InvoiceStore:
         with self._read_conn() as conn:
             rows = conn.execute("SELECT * FROM erp_drafts ORDER BY created_at DESC").fetchall()
             return [self._row_to_draft_dict(r) for r in rows]
+
+    def export_feedback_samples(self, *, edited_only: bool = False) -> list[dict[str, Any]]:
+        """Export approved/exported documents (and original vs corrected JSON) for active learning."""
+        with self._read_conn() as conn:
+            rows = conn.execute(
+                """
+                SELECT id, filename, sha256, storage_path, mime_type, page_count, status,
+                       original_data_json, current_data_json, approved_at, approved_by
+                FROM documents
+                WHERE status IN ('approved', 'exported')
+                  AND current_data_json IS NOT NULL
+                ORDER BY approved_at DESC, updated_at DESC
+                """
+            ).fetchall()
+            samples: list[dict[str, Any]] = []
+            for row in rows:
+                original = json.loads(row["original_data_json"]) if row["original_data_json"] else None
+                current = json.loads(row["current_data_json"])
+                was_edited = original != current
+                if edited_only and not was_edited:
+                    continue
+                samples.append(
+                    {
+                        "document_id": row["id"],
+                        "filename": row["filename"],
+                        "sha256": row["sha256"],
+                        "storage_path": row["storage_path"],
+                        "mime_type": row["mime_type"],
+                        "page_count": row["page_count"],
+                        "status": row["status"],
+                        "was_edited": was_edited,
+                        "approved_at": row["approved_at"],
+                        "approved_by": row["approved_by"],
+                        "original_prediction": original,
+                        "verified_gold": current,
+                    }
+                )
+            return samples

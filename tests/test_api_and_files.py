@@ -1,4 +1,4 @@
-"""FastAPI TestClient tests for file validation, HTTP endpoints, demo scripts, and Gemini error handling."""
+"""FastAPI TestClient tests for file validation, HTTP endpoints, page rendering, and local AI handling."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from PIL import Image
 from reportlab.pdfgen import canvas
 
 from invoice_intake.api import MAX_UPLOAD_BYTES, create_app
-from invoice_intake.provider import FixtureProvider, GeminiProvider
+from invoice_intake.provider import FixtureProvider, LocalAIProvider
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -76,18 +76,62 @@ class TestApiAndFiles(unittest.TestCase):
         samples = client.get("/api/demo-samples").json()["samples"]
         self.assertEqual(len(samples), 3)
 
-    def test_web_app_uses_selected_key_without_exposing_it(self) -> None:
-        settings = {
-            "GEMINI_KEY_INDEX": "2", "GEMINI_API_KEY_1": "first-secret",
-            "GEMINI_API_KEY_2": "second-secret", "GEMINI_MODEL": "example-model",
-        }
-        with patch.dict("os.environ", settings):
-            client = self._client()
-            health = client.get("/api/health")
-            self.assertTrue(health.json()["gemini_configured"])
-            self.assertEqual(health.json()["gemini_model"], "example-model")
-            self.assertNotIn("secret", health.text)
-            self.assertEqual(client.app.state.providers["gemini"].api_key, "second-secret")
+    def test_models_page_render_compare_and_feedback_endpoints(self) -> None:
+        models_root = self.tmp_path / "models"
+        m_dir = models_root / "demo-lilt"
+        m_dir.mkdir(parents=True)
+        (m_dir / "config.json").write_text(json.dumps({"architecture": "lilt_multihead"}), encoding="utf-8")
+        (m_dir / "model_card.json").write_text(
+            json.dumps({"model_id": "demo-lilt", "architecture": "lilt_multihead", "license": "MIT"}),
+            encoding="utf-8",
+        )
+        (m_dir / "model.onnx").write_bytes(b"placeholder")
+        with patch.dict("os.environ", {"INVOICE_INTAKE_DATA_DIR": str(self.tmp_path)}):
+            app = create_app(
+                db_path=self.tmp_path / "api2.sqlite3",
+                storage_dir=self.tmp_path / "uploads2",
+                reports_dir=ROOT / "reports",
+                demo_dir=ROOT / "demo",
+                models_dir=models_root,
+                model_dir=m_dir,
+            )
+            client = TestClient(app)
+            health = client.get("/api/health").json()
+            self.assertEqual(health["local_ai_model"], "demo-lilt")
+            self.assertIn("local_ai", health["available_providers"])
+            self.assertNotIn("gemini", health["available_providers"])
+
+            models = client.get("/api/models").json()
+            self.assertEqual(models["total"], 1)
+            self.assertTrue(models["models"][0]["ready"])
+
+            up = client.post("/api/documents", files={"file": ("two.pdf", make_pdf_bytes(2), "application/pdf")})
+            doc_id = up.json()["document"]["id"]
+            p1 = client.get(f"/api/documents/{doc_id}/pages/1")
+            self.assertEqual(p1.status_code, 200)
+            self.assertEqual(p1.headers["content-type"], "image/png")
+            self.assertTrue(p1.content.startswith(b"\x89PNG"))
+            self.assertEqual(client.get(f"/api/documents/{doc_id}/pages/3").status_code, 404)
+
+            rep_list = client.get("/api/reports").json()["reports"]
+            names = [r["name"] for r in rep_list]
+            self.assertIn("archived/gemini-dev-v1-part4-evaluation.json", names)
+            cmp = client.get(
+                "/api/reports/compare",
+                params={
+                    "a": "archived/gemini-dev-v1-part4-evaluation.json",
+                    "b": "fixture-dev-evaluation.json",
+                },
+            )
+            self.assertEqual(cmp.status_code, 200)
+            self.assertIn("all_scored_rate", cmp.json()["metrics"])
+
+            self.assertEqual(client.get("/api/reports/../../README.md").status_code, 404)
+            self.assertEqual(client.get("/api/reports/..%2FREADME.md").status_code, 400)
+
+            fb = client.post("/api/feedback/export")
+            self.assertEqual(fb.status_code, 200)
+            self.assertEqual(fb.json()["count"], 0)
 
     def test_upload_validation_rejects_bad_files_and_accepts_pdf_png_jpeg(self) -> None:
         client = self._client()
@@ -337,14 +381,9 @@ class TestApiAndFiles(unittest.TestCase):
         self.assertEqual(dup.json()["document"]["id"], doc_id)
         self.assertEqual(dup.json()["document"]["status"], "exported")
 
-    def test_gemini_failure_does_not_fallback_to_fixture(self) -> None:
-        gemini = GeminiProvider(
-            api_key="k",
-            model="m",
-            transport=httpx.MockTransport(lambda _r: httpx.Response(500, text="server err")),
-            sleep_fn=lambda _s: None,
-        )
-        client = self._client(providers={"fixture": FixtureProvider(), "gemini": gemini})
+    def test_local_ai_failure_does_not_fallback_to_fixture(self) -> None:
+        local_unconfigured = LocalAIProvider(model_dir=None)
+        client = self._client(providers={"fixture": FixtureProvider(), "local_ai": local_unconfigured})
         up = client.post(
             "/api/documents",
             files={"file": ("demo-001.png", (ROOT / "demo" / "demo-001.png").read_bytes(), "image/png")},
@@ -353,15 +392,15 @@ class TestApiAndFiles(unittest.TestCase):
 
         ext = client.post(
             f"/api/documents/{doc['id']}/extract",
-            json={"expected_revision": doc["revision"], "provider": "gemini"},
+            json={"expected_revision": doc["revision"], "provider": "local_ai"},
         )
         self.assertEqual(ext.status_code, 200)
         failed_doc = ext.json()["document"]
         self.assertEqual(failed_doc["status"], "failed")
         self.assertIsNone(failed_doc["current_data"])
-        self.assertEqual(failed_doc["extraction_runs"][0]["provider"], "gemini")
-        self.assertEqual(failed_doc["extraction_runs"][0]["error_code"], "http_500")
-        self.assertEqual(failed_doc["extraction_runs"][0]["attempts"], 3)
+        self.assertEqual(failed_doc["extraction_runs"][0]["provider"], "local_ai")
+        self.assertEqual(failed_doc["extraction_runs"][0]["error_code"], "model_not_configured")
+        self.assertEqual(failed_doc["extraction_runs"][0]["attempts"], 0)
 
 
 if __name__ == "__main__":

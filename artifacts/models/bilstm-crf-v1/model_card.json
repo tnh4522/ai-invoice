@@ -1,0 +1,182 @@
+{
+  "model_id": "bilstm-crf-v1",
+  "architecture": "bilstm_crf",
+  "backbone": null,
+  "license": "MIT (trained from scratch, zero pretrained weights)",
+  "commercial_safe": true,
+  "parameters_total": 3294306,
+  "parameters_trainable": 3294306,
+  "trained_at": "2026-12-16T10:18:14+00:00",
+  "training_duration_seconds": 1969.26,
+  "hardware": "NVIDIA GeForce GTX 1650 Ti",
+  "torch_version": "2.14.1+cu126",
+  "git_commit": "2baff5859725d588567cd18a971a75d848c015e4",
+  "dataset_version": "synth-v2.0",
+  "train_documents": 6000,
+  "val_documents": 800,
+  "hyperparameters": {
+    "epochs": 12,
+    "batch_size": 32,
+    "grad_accum": 1,
+    "lr": 0.0025,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.08,
+    "max_length": 512,
+    "doctype_weight": 0.3,
+    "row_weight": 0.5,
+    "aug_prob": 0.5,
+    "seed": 42,
+    "use_row_head": true,
+    "use_crf": true
+  },
+  "best_epoch": 7,
+  "best_val_metrics": {
+    "val_loss": 0.00953,
+    "val_micro_f1": 0.9975,
+    "val_macro_f1": 0.999,
+    "val_precision": 0.9988,
+    "val_recall": 0.9962,
+    "val_doctype_acc": 0.9988,
+    "val_row_pair_f1": 0.996,
+    "val_seqeval_pages": 822,
+    "val_per_entity": {
+      "CURRENCY": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 480
+      },
+      "DUE_DATE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 612
+      },
+      "INVOICE_DATE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 800
+      },
+      "INVOICE_NUMBER": {
+        "precision": 0.9938,
+        "recall": 0.9988,
+        "f1-score": 0.9963,
+        "support": 800
+      },
+      "LINE_DESC": {
+        "precision": 0.9955,
+        "recall": 0.9839,
+        "f1-score": 0.9897,
+        "support": 5168
+      },
+      "LINE_DISCOUNT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 993
+      },
+      "LINE_QTY": {
+        "precision": 1.0,
+        "recall": 0.997,
+        "f1-score": 0.9985,
+        "support": 4057
+      },
+      "LINE_TOTAL": {
+        "precision": 0.9998,
+        "recall": 1.0,
+        "f1-score": 0.9999,
+        "support": 4057
+      },
+      "LINE_UNIT_PRICE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4057
+      },
+      "SHIPPING_TOTAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 476
+      },
+      "SUBTOTAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 800
+      },
+      "SUPPLIER_NAME": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 800
+      },
+      "SUPPLIER_TAX_ID": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 646
+      },
+      "TAX_TOTAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 703
+      },
+      "TOTAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 800
+      }
+    }
+  },
+  "labels": [
+    "O",
+    "B-SUPPLIER_NAME",
+    "I-SUPPLIER_NAME",
+    "B-SUPPLIER_TAX_ID",
+    "I-SUPPLIER_TAX_ID",
+    "B-INVOICE_NUMBER",
+    "I-INVOICE_NUMBER",
+    "B-INVOICE_DATE",
+    "I-INVOICE_DATE",
+    "B-DUE_DATE",
+    "I-DUE_DATE",
+    "B-CURRENCY",
+    "I-CURRENCY",
+    "B-SUBTOTAL",
+    "I-SUBTOTAL",
+    "B-TAX_TOTAL",
+    "I-TAX_TOTAL",
+    "B-SHIPPING_TOTAL",
+    "I-SHIPPING_TOTAL",
+    "B-TOTAL",
+    "I-TOTAL",
+    "B-LINE_DESC",
+    "I-LINE_DESC",
+    "B-LINE_QTY",
+    "I-LINE_QTY",
+    "B-LINE_UNIT_PRICE",
+    "I-LINE_UNIT_PRICE",
+    "B-LINE_DISCOUNT",
+    "I-LINE_DISCOUNT",
+    "B-LINE_TOTAL",
+    "I-LINE_TOTAL"
+  ],
+  "export": {
+    "onnx_fp32_file": "model.onnx",
+    "onnx_fp32_mb": 11.56,
+    "onnx_fp32_sha256": "6b1e810d77181e070a9018f5001650dde95d88250698103fcc90473ee4448ea9",
+    "max_bio_logit_diff": 4.77e-06,
+    "max_doctype_logit_diff": 2.4e-07,
+    "opset": 17,
+    "row_head_onnx_file": "row_head.onnx",
+    "row_head_mb": 1.03,
+    "row_head_sha256": "b1f7b3d2f067baee71f516c192a0f1f5afb248704e24b9677488c84c274ae363",
+    "onnx_int8_file": "model_int8.onnx",
+    "onnx_int8_mb": 2.94,
+    "onnx_int8_sha256": "f57e0c26a1795dafc306f586917a0dcb5971bea179d3b8a3eff5b93b3cdb1041"
+  }
+}

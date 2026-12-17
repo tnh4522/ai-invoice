@@ -30,9 +30,7 @@ def main() -> int:
             "INVOICE_INTAKE_DB": str(Path(data_dir) / "invoice_intake.sqlite3"),
             "INVOICE_INTAKE_STORAGE_DIR": str(Path(data_dir) / "uploads"),
             "INVOICE_INTAKE_PROVIDER": "fixture",
-            "GEMINI_API_KEY": "",
-            "GEMINI_KEY_INDEX": "",
-            "GEMINI_MODEL": "",
+            "LOCAL_AI_MODEL_DIR": "",
             "PYTHONIOENCODING": "utf-8",
         }
         return subprocess.run(

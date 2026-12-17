@@ -1,0 +1,10 @@
+{
+  "bio_temperature": 0.8561,
+  "doctype_temperature": 0.66,
+  "row_temperature": 1.8191,
+  "row_threshold": 0.8,
+  "val_bio_ece_before": 0.0073,
+  "val_bio_ece_after": 0.0113,
+  "val_bio_nll_before": 0.1508,
+  "val_bio_nll_after": 0.1458
+}

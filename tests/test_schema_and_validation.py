@@ -7,7 +7,7 @@ import unittest
 
 from pydantic import ValidationError
 
-from invoice_intake.schema import EvidenceItem, InvoiceExtraction, LineItem, gemini_response_schema
+from invoice_intake.schema import EvidenceItem, InvoiceExtraction, LineItem, contract_json_schema
 from invoice_intake.validation import (
     compute_business_key,
     parse_strict_iso_date,
@@ -84,12 +84,36 @@ class TestSchemaAndValidation(unittest.TestCase):
         with self.assertRaises(ValidationError):
             EvidenceItem.model_validate({"field": "total", "page": True, "quote": "Total"})
 
-    def test_gemini_response_schema_uses_openapi_subset(self) -> None:
-        schema = gemini_response_schema()
-        self.assertEqual(schema["type"], "OBJECT")
-        self.assertNotIn("additionalProperties", schema)
+    def test_contract_json_schema_and_evidence_grounding_validation(self) -> None:
+        schema = contract_json_schema()
+        self.assertIn("properties", schema)
         self.assertIn("total", schema["required"])
-        self.assertEqual(schema["properties"]["tax_total"]["nullable"], True)
+        self.assertFalse(schema.get("additionalProperties", True))
+
+        valid_ev = EvidenceItem.model_validate(
+            {
+                "field": "total",
+                "page": 1,
+                "quote": "Total USD 274.00",
+                "bbox": [100, 200, 300, 240],
+                "confidence": 1,  # JS JSON.stringify(1.0) round-trip
+                "source": "pdf_text",
+            }
+        )
+        self.assertEqual(valid_ev.confidence, 1.0)
+        self.assertEqual(valid_ev.bbox, [100, 200, 300, 240])
+
+        for bad in (
+            {"field": "total", "page": 1, "quote": "x", "bbox": [10, 20, 5, 30]},
+            {"field": "total", "page": 1, "quote": "x", "bbox": [0, 0, 1001, 10]},
+            {"field": "total", "page": 1, "quote": "x", "bbox": [0, 0, 10]},
+            {"field": "total", "page": 1, "quote": "x", "confidence": 1.5},
+            {"field": "total", "page": 1, "quote": "x", "confidence": True},
+            {"field": "total", "page": 1, "quote": "x", "confidence": "0.9"},
+            {"field": "total", "page": 1, "quote": "x", "source": "gemini"},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValidationError):
+                EvidenceItem.model_validate(bad)
 
     def test_money_and_quantity_format_limits(self) -> None:
         for ok_money in ("0", "0.0", "0.00", "274.00", "123456789012.99"):

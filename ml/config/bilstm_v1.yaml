@@ -1,0 +1,17 @@
+model_id: bilstm-crf-v1
+arch: bilstm_crf
+data_dir: data/ml_datasets/v2
+output_dir: artifacts/models/bilstm-crf-v1
+epochs: 12
+batch_size: 32
+grad_accum: 1
+lr: 0.0025
+weight_decay: 0.01
+warmup_ratio: 0.08
+doctype_weight: 0.3
+row_weight: 0.5
+use_row_head: true
+use_crf: true
+aug_prob: 0.5
+patience: 4
+seed: 42

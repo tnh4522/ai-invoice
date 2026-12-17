@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Invoice Intake &amp; Review</title>
+  <title>AI Invoice Intake &amp; Review — Pure-AI Local KIE</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232563eb'/><text x='16' y='21' text-anchor='middle' font-size='14' font-family='sans-serif' font-weight='bold' fill='white'>AI</text></svg>">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
@@ -13,18 +13,31 @@
       <div class="brand-mark">AI</div>
       <div>
         <h1>AI Invoice Intake &amp; Review</h1>
-        <p class="subtitle">USD Purchase Invoice Intake • Decimal Arithmetic Validation • Review &amp; ERP Draft Export</p>
+        <p class="subtitle">Offline Pure-AI Document KIE (ONNX) • Decimal Arithmetic Validation • Review &amp; ERP Draft Export</p>
       </div>
     </div>
     <div class="topbar-controls">
       <label class="provider-picker">
         <span>Provider:</span>
         <select id="provider-select">
-          <option value="fixture">fixture (simulated default)</option>
-          <option value="gemini">gemini (REST API)</option>
+          <option value="fixture">fixture (simulated)</option>
+          <option value="local_ai">local_ai (ONNX offline)</option>
         </select>
       </label>
-      <span id="gemini-status-pill" class="pill pill-muted">Checking configuration...</span>
+      <label class="provider-picker" id="model-picker-wrap">
+        <span>Model:</span>
+        <select id="model-select" aria-label="Select local AI model">
+          <option value="">Default active</option>
+        </select>
+      </label>
+      <label class="provider-picker" id="ocr-picker-wrap">
+        <span>OCR:</span>
+        <select id="ocr-mode-select" aria-label="Select OCR mode">
+          <option value="auto">auto (PDF text / OCR)</option>
+          <option value="force">force OCR (all pages)</option>
+        </select>
+      </label>
+      <span id="ai-status-pill" class="pill pill-muted">Checking local AI...</span>
       <a class="btn btn-ghost" href="/docs" target="_blank" rel="noopener">API Docs</a>
     </div>
   </header>
@@ -65,8 +78,23 @@
 
     <section class="panel preview-panel">
       <div class="panel-header">
-        <h2>Source Document</h2>
-        <span id="preview-meta" class="meta-text">No document selected</span>
+        <div>
+          <h2>Source Document</h2>
+          <span id="preview-meta" class="meta-text">No document selected</span>
+        </div>
+        <div id="preview-toolbar" class="preview-toolbar hidden">
+          <button id="btn-prev-page" type="button" class="btn btn-sm btn-ghost" aria-label="Previous page">Prev</button>
+          <span id="preview-page-label" class="meta-text">1 / 1</span>
+          <button id="btn-next-page" type="button" class="btn btn-sm btn-ghost" aria-label="Next page">Next</button>
+          <button id="btn-zoom-out" type="button" class="btn btn-sm btn-ghost" aria-label="Zoom out">-</button>
+          <span id="preview-zoom-label" class="meta-text">100%</span>
+          <button id="btn-zoom-in" type="button" class="btn btn-sm btn-ghost" aria-label="Zoom in">+</button>
+          <label class="toggle-boxes">
+            <input id="toggle-bboxes" type="checkbox" checked>
+            <span>Boxes</span>
+          </label>
+          <a id="btn-open-raw" class="btn btn-sm btn-ghost" href="#" target="_blank" rel="noopener">Raw</a>
+        </div>
       </div>
       <div id="preview-container" class="preview-body">
         <div class="empty-state">Select or upload an invoice to view the original file.</div>
@@ -113,50 +141,50 @@
 
         <h3 class="section-title">Header Fields</h3>
         <div class="form-grid">
-          <label>
-            <span>document_type</span>
-            <input data-field="document_type" type="text" placeholder="invoice">
-          </label>
-          <label>
-            <span>currency</span>
-            <input data-field="currency" type="text" placeholder="USD">
-          </label>
-          <label class="span-2">
-            <span>supplier_name</span>
-            <input data-field="supplier_name" type="text" placeholder="Supplier legal or trading name">
-          </label>
-          <label>
-            <span>supplier_tax_id</span>
-            <input data-field="supplier_tax_id" type="text" placeholder="null">
-          </label>
-          <label>
-            <span>invoice_number</span>
-            <input data-field="invoice_number" type="text" placeholder="Invoice number (preserve leading zeros)">
-          </label>
-          <label>
-            <span>invoice_date</span>
-            <input data-field="invoice_date" type="text" placeholder="YYYY-MM-DD">
-          </label>
-          <label>
-            <span>due_date</span>
-            <input data-field="due_date" type="text" placeholder="YYYY-MM-DD or null">
-          </label>
-          <label>
-            <span>subtotal</span>
-            <input data-field="subtotal" type="text" placeholder="0.00">
-          </label>
-          <label>
-            <span>tax_total</span>
-            <input data-field="tax_total" type="text" placeholder="null">
-          </label>
-          <label>
-            <span>shipping_total</span>
-            <input data-field="shipping_total" type="text" placeholder="null">
-          </label>
-          <label>
-            <span>total</span>
-            <input data-field="total" type="text" placeholder="0.00">
-          </label>
+          <div class="field-group">
+            <div class="field-label-row"><label for="field-document_type">document_type</label><span class="conf-slot" data-conf-for="document_type"></span></div>
+            <input id="field-document_type" data-field="document_type" type="text" placeholder="invoice">
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="field-currency">currency</label><span class="conf-slot" data-conf-for="currency"></span></div>
+            <input id="field-currency" data-field="currency" type="text" placeholder="USD">
+          </div>
+          <div class="field-group span-2">
+            <div class="field-label-row"><label for="field-supplier_name">supplier_name</label><span class="conf-slot" data-conf-for="supplier_name"></span></div>
+            <input id="field-supplier_name" data-field="supplier_name" type="text" placeholder="Supplier legal or trading name">
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="field-supplier_tax_id">supplier_tax_id</label><span class="conf-slot" data-conf-for="supplier_tax_id"></span></div>
+            <input id="field-supplier_tax_id" data-field="supplier_tax_id" type="text" placeholder="null">
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="field-invoice_number">invoice_number</label><span class="conf-slot" data-conf-for="invoice_number"></span></div>
+            <input id="field-invoice_number" data-field="invoice_number" type="text" placeholder="Invoice number (preserve leading zeros)">
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="field-invoice_date">invoice_date</label><span class="conf-slot" data-conf-for="invoice_date"></span></div>
+            <input id="field-invoice_date" data-field="invoice_date" type="text" placeholder="YYYY-MM-DD">
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="field-due_date">due_date</label><span class="conf-slot" data-conf-for="due_date"></span></div>
+            <input id="field-due_date" data-field="due_date" type="text" placeholder="YYYY-MM-DD or null">
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="field-subtotal">subtotal</label><span class="conf-slot" data-conf-for="subtotal"></span></div>
+            <input id="field-subtotal" data-field="subtotal" type="text" placeholder="0.00">
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="field-tax_total">tax_total</label><span class="conf-slot" data-conf-for="tax_total"></span></div>
+            <input id="field-tax_total" data-field="tax_total" type="text" placeholder="null">
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="field-shipping_total">shipping_total</label><span class="conf-slot" data-conf-for="shipping_total"></span></div>
+            <input id="field-shipping_total" data-field="shipping_total" type="text" placeholder="null">
+          </div>
+          <div class="field-group">
+            <div class="field-label-row"><label for="field-total">total</label><span class="conf-slot" data-conf-for="total"></span></div>
+            <input id="field-total" data-field="total" type="text" placeholder="0.00">
+          </div>
         </div>
 
         <div class="line-items-header">
@@ -207,6 +235,7 @@
     <div id="tab-erp" class="tab-content">
       <div class="erp-toolbar">
         <button id="btn-refresh-erp" type="button" class="btn btn-sm btn-ghost">Refresh ERP Drafts</button>
+        <button id="btn-export-feedback" type="button" class="btn btn-sm btn-secondary">Export Active-Learning Feedback</button>
       </div>
       <div id="erp-content" class="empty-state">No ERP drafts yet.</div>
     </div>
@@ -217,8 +246,15 @@
           <span>Select evaluation report:</span>
           <select id="report-select"></select>
         </label>
+        <label>
+          <span>Compare against (baseline A):</span>
+          <select id="report-compare-select"></select>
+        </label>
+        <button id="btn-compare-reports" type="button" class="btn btn-sm btn-primary">Compare</button>
         <button id="btn-refresh-reports" type="button" class="btn btn-sm btn-ghost">Refresh List</button>
+        <span id="report-download-links" class="report-links"></span>
       </div>
+      <div id="reports-compare-content" class="hidden" style="margin-bottom: 16px;"></div>
       <div id="reports-content" class="empty-state">Select a JSON report file from the reports/ directory.</div>
     </div>
   </section>
